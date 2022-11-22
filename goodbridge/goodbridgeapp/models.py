@@ -30,7 +30,7 @@ class Outsourcer(models.Model):
 
 class JobPost(models.Model):
     outsourcer = models.ForeignKey(Outsourcer, on_delete=models.CASCADE)
-    title = models.CharField(max_length=256, )
+    title = models.CharField(max_length=256, default="DEFAULT")
     work = models.CharField(max_length=256, help_text="Type of work")
     location = models.CharField(max_length=256)
     hourlyRate = models.DecimalField(max_digits=10, decimal_places=2)
