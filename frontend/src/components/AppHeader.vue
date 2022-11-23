@@ -2,7 +2,7 @@
     <header>
               <nav class="navbar">
 
-                  <img style="width:100px;border-radius:50%;" src="../assets/Logo.png">
+                  <img style="width:80px;border-radius:50%;" src="../assets/Logo.png">
 
                   <ul class="nav-menu">
                       <li class="nav-item custom-header-li">
@@ -74,9 +74,15 @@ header {
 list-style: none;
 }
 
+a:-webkit-any-link{
+color: white;
+text-decoration: none;
+font-size: larger;
+}
+
 .navbar {
 
-min-height: 100px;
+min-height: 70px;
 display: flex;
 justify-content: space-between;
 align-items: center;
@@ -106,6 +112,7 @@ font-size: 20px;
 transition: 0.5s;
 color: #080808;
 }
+
 
 .hamburger {
 display: none;
@@ -141,23 +148,22 @@ background-color: #080808;
 
 .nav-menu {
   position: fixed;
-  left: -100%;
+  display: none;
   top: 70px;
-  gap: 0;
+  width: 50%;
   flex-direction: column;
   background-color: #2EAD84;
-  width: 100%;
-  text-align: center;
+  text-align: left;
   transition: 0.3s;
-
+  right: 0px;
 }
 
 .nav-item {
-  margin: 16px 0;
+  margin: 20px;
 }
 
-.nav-menu:active {
-  left: 0;
+.nav-menu.active {
+  display: block;
 }
 }
 
