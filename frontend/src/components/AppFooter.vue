@@ -17,7 +17,7 @@
 <style scoped>
 footer{
     position:fixed;
-    bottom: 0;
+    bottom: 1rem;
     width: 100%;
     height: 5rem;
     padding-top: 0rem;
