@@ -16,18 +16,13 @@
 
 <style scoped>
 footer{
-    position:fixed;
-    bottom: 1rem;
+    position: relative;
     width: 100%;
-    height: 5rem;
-    padding-top: 0rem;
 }
 
 .copyright {
 
-
-    margin-top: 0rem;
-    padding: 1.5rem 0 1rem 0;
+    padding: 0;
     background-color: #F9680A;
     color: white;
     font-weight: normal;
