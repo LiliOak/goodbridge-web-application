@@ -1,16 +1,16 @@
 <template>
-  <body class="hello">
+  <body class="main">
   <div class="container">
       <h1 class="bolded">Connecting mission-driven professionals for the modern world of work.</h1>
       <button class="my-button-Login">Login</button>
       <button class="my-button-SignUp">Sign-Up</button>
-  </div>
+    </div>
 </body>
 </template>
 
 <script>
 export default {
-  name: 'HelloWorld',
+  name: 'Main',
   data() {
     return {
       msg: 'Welcome to Your Vue.js App',
@@ -26,15 +26,17 @@ export default {
   font-size:xxx-large;
 }
 .container{
-  height: 450px;
-  border-width: 2px;
-  width: 100%;
-  display: flex;
+  height: 430px;
+  width: 70%;
+  margin-right: 15%;
+  margin-left: 15%;
+  margin-top: 30px;
+  padding: 30px;
+
+  display:flex;
   flex-direction: column;
-  max-width: 1400px;
-  margin: 100px auto;
+
   background: #F5EAE7;
-  border-radius: 10px;
   align-items: center;
 }
 .my-button-Login{
@@ -65,7 +67,7 @@ body {
   margin: 0px;
   padding: 0px;
 }
-.hello{
+.main{
   display: flex;
   height: 1200px;
 }
@@ -83,4 +85,5 @@ li {
 a {
   color: #42b983;
 }
+
 </style>
