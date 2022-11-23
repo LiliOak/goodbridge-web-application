@@ -12,7 +12,6 @@ class SocialValueTests(TestCase):
 class UserTests(TestCase):
 
     def setUp(self):
-        
         User.objects.create(firstname="John", surname="Doe",
                             location="UK", email="this@this.com", timeDiff="01:00")
 
@@ -40,7 +39,6 @@ class UserTests(TestCase):
                                         SocialValue.objects.get(socialValueName="value 2")])
 
     def testUserCreation(self):
-
         user = User.objects.get(firstname="John")
 
         self.assertEqual(user.email, "this@this.com")
@@ -69,7 +67,6 @@ class UserTests(TestCase):
 class JobTests(TestCase):
 
     def setUp(self):
-
         User.objects.create(firstname="Adam", surname="Adamson",
                             location="US", email="that@that.com", timeDiff="01:00")
 
@@ -90,14 +87,12 @@ class JobTests(TestCase):
 
 
     def testJobPostCreation(self):
-
         test_job_post = JobPost.objects.get(work="this is work")
 
         self.assertEqual(test_job_post.outsourcer.user.firstname, "Adam")
         self.assertEqual(test_job_post.location, "test location")
 
     def testUserJob(self):
-        
         user_job = UserJob.objects.get(userJobName="test name")
         job_post_id = user_job.jobPosts.values()[0]["id"]
         post = JobPost.objects.get(id=job_post_id)
@@ -109,6 +104,18 @@ class JobTests(TestCase):
         self.assertEqual(user_job.userJobName, "test name")
         self.assertEqual(float(post.hourlyRate), 5.89)
         self.assertEqual(user.firstname, "Adam")
+        
+    def testSkill(self):
+        user_job = UserJob.objects.get(userJobName="test name")
+        Skill.objects.create(skillName="this is a skill",userJob=user_job)
+        skill = Skill.objects.get(skillName="this is a skill")
+        skill_job = skill.userJob
+
+        self.assertIsNotNone(skill)
+        self.assertIsNotNone(skill_job)
+
+        self.assertEqual(skill_job.userJobName, "test name")
+
         
 
 
