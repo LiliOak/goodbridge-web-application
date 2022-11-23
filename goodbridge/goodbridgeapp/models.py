@@ -6,7 +6,7 @@ class SocialValue(models.Model):
     socialValueName = models.CharField(max_length=128)
 
     def __str__(self):
-        return self.name
+        return self.socialValueName
 
 class User(models.Model):
     firstname = models.CharField(max_length=128)
