@@ -35,7 +35,6 @@ class UserTests(TestCase):
 
         Outsourcer.objects.create(user=user_adam)
         outsourcer_adam = Outsourcer.objects.get(user=user_adam)
-        print(outsourcer_adam.user.firstname)
         outsourcer_adam.freelancers.add(user_john.id) # doesn't seem to work
         outsourcer_adam.socialValues.set([SocialValue.objects.get(socialValueName="value 1"),
                                         SocialValue.objects.get(socialValueName="value 2")])
@@ -67,13 +66,29 @@ class UserTests(TestCase):
 
     #     self.assertEqual(adams_freelancers[0]["firstname"], "John")
 
-# class JobTests(TestCase):
+class JobTests(TestCase):
 
-#     def setUp(self):
-#         JobPost.objects.create()
+    def setUp(self):
 
-#     def testJobPostCreation(self):
+        User.objects.create(firstname="Adam", surname="Adamson",
+                            location="US", email="that@that.com", timeDiff="01:00")
+
+        user_adam = User.objects.get(firstname="Adam")
+        Outsourcer.objects.create(user=user_adam)
         
+        JobPost.objects.create(outsourcer=Outsourcer.objects.get(user=user_adam),
+                                work="this is work",
+                                location="test location",
+                                hourlyRate="5.89",
+                                description="this is a description",
+                                createdAt="23/11/2022")
+
+    def testJobPostCreation(self):
+        test_job_post = JobPost.objects.get(work="this is work")
+
+        self.assertEqual(test_job_post.outsourcer.user.firstname, "Adam")
+        self.assertEqual(test_job_post.location, "test location")
+
     
 
     
