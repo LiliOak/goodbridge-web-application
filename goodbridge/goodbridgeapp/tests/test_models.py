@@ -83,11 +83,35 @@ class JobTests(TestCase):
                                 description="this is a description",
                                 createdAt="23/11/2022")
 
+        UserJob.objects.create(userJobName="test name")
+        user_job = UserJob.objects.get(userJobName="test name")
+        user_job.jobPosts.set([JobPost.objects.get(hourlyRate="5.89")])
+        user_job.users.set([user_adam])
+
+
     def testJobPostCreation(self):
+
         test_job_post = JobPost.objects.get(work="this is work")
 
         self.assertEqual(test_job_post.outsourcer.user.firstname, "Adam")
         self.assertEqual(test_job_post.location, "test location")
+
+    def testUserJob(self):
+        
+        user_job = UserJob.objects.get(userJobName="test name")
+        job_post_id = user_job.jobPosts.values()[0]["id"]
+        post = JobPost.objects.get(id=job_post_id)
+        user_id = user_job.users.values()[0]["id"]
+        user = User.objects.get(id=user_id)
+
+        self.assertEqual(str(user_job), "test name")
+        self.assertIsNotNone(user_job)
+        self.assertEqual(user_job.userJobName, "test name")
+        self.assertEqual(float(post.hourlyRate), 5.89)
+        self.assertEqual(user.firstname, "Adam")
+        
+
+
 
     
 
