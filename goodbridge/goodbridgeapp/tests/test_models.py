@@ -117,9 +117,22 @@ class JobTests(TestCase):
         self.assertEqual(skill_job.userJobName, "test name")
 
         
+class FriendMatchTests(TestCase):
 
+    def setUp(self):
+        User.objects.create(firstname="John", surname="Doe",
+                            location="UK", email="this@this.com", timeDiff="01:00")
 
+        User.objects.create(firstname="Adam", surname="Adamson",
+                            location="US", email="that@that.com", timeDiff="01:00")
+        
+        user_john = User.objects.get(firstname="John")
+        user_adam = User.objects.get(firstname="Adam")
 
-    
+        FriendMatch.objects.create(user1=user_john, user2=user_adam)
 
-    
+    def testFriendMatch(self):
+        user_john = User.objects.get(firstname="John")
+        friend_match = FriendMatch.objects.get(user1=user_john)
+        self.assertEqual(friend_match.user1.firstname, "John")
+        self.assertEqual(friend_match.user2.firstname, "Adam")
