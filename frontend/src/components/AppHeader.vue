@@ -31,7 +31,6 @@
                       <span class="bar"></span>
                       <span class="bar"></span>
                       <span class="bar"></span>
-                      <span class="bar"></span>
                   </div>
               </nav>
           </header>
@@ -62,12 +61,9 @@ box-sizing: border-box;
 }
 
 header {
-
-  position: -webkit-sticky;
  position:sticky;
- top: -1px;
+ top: 0px;
  background-color:#2EAD84;
-
 }
 
 .custom-header-li {
@@ -88,6 +84,7 @@ justify-content: space-between;
 align-items: center;
 padding-left: 1rem;
 padding-right: 1rem;
+
 
 }
 
@@ -121,12 +118,12 @@ cursor: pointer;
 
 .bar {
 display: block;
-width: 25px;
+width: 30px;
 height: 3px;
-margin: 5px auto;
+margin: 5px;
 -webkit-transition: all 0.3s ease-in-out;
 transition: all 0.3s ease-in-out;
-background-color: #080808;
+background-color: #F5EAE7;
 }
 
 @media(max-width:767px) {
