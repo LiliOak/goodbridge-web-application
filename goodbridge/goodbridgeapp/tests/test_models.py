@@ -34,7 +34,7 @@ class UserTests(TestCase):
 
         Outsourcer.objects.create(user=user_adam)
         outsourcer_adam = Outsourcer.objects.get(user=user_adam)
-        outsourcer_adam.freelancers.add(user_john.id) # doesn't seem to work
+        outsourcer_adam.freelancers.add(freelancer_john.id) # expects freelancer.id
         outsourcer_adam.socialValues.set([SocialValue.objects.get(socialValueName="value 1"),
                                         SocialValue.objects.get(socialValueName="value 2")])
 
@@ -53,16 +53,18 @@ class UserTests(TestCase):
         self.assertEqual(freelancer.user.firstname, "John")
         self.assertEqual(freelancer.user.values.values()[1]["socialValueName"], "value 2")
 
-    # def testOutsourcerCreation(self):
-    #     user_john = User.objects.get(firstname="John")
-    #     user_adam = User.objects.get(firstname="Adam")
-    #     outsourcer_adam = Outsourcer.objects.get(user=user_adam)
+    def testOutsourcerCreation(self):
+        user_john = User.objects.get(firstname="John")
+        user_adam = User.objects.get(firstname="Adam")
+        outsourcer_adam = Outsourcer.objects.get(user=user_adam)
+        freelancer_john = Freelancer.objects.get(user=user_john)
 
-    #     self.assertEqual(outsourcer_adam.user.firstname, "Adam")
-    #     adams_freelancers = outsourcer_adam.freelancers.all() # this returns an empty query set??
-    #     #print(values_list)
+        self.assertEqual(outsourcer_adam.user.firstname, "Adam")
+        adams_freelancers = outsourcer_adam.freelancers.all() # this returns an empty query set??
 
-    #     self.assertEqual(adams_freelancers[0]["firstname"], "John")
+        self.assertEqual(adams_freelancers.count(), 1)
+        user = adams_freelancers[0]
+        self.assertEqual(user, freelancer_john)
 
 class JobTests(TestCase):
 
