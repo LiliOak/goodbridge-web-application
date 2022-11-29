@@ -27,7 +27,7 @@
                           </a>
                       </li>
                   </ul>
-                  <div id="hamburger-down" class="hamburger">
+                  <div v-on:click="toggleMenu" class="hamburger">
                       <span class="bar"></span>
                       <span class="bar"></span>
                       <span class="bar"></span>
@@ -38,14 +38,17 @@
 
 <script>
 export default {
-  setup() {
-    document.getElementById('hamburger-down').addEventListener('click', () => {
+  methods: {
+    toggleMenu() {
       const hamburger = document.querySelector('.hamburger');
       const navMenu = document.querySelector('.nav-menu');
 
       hamburger.classList.toggle('active');
       navMenu.classList.toggle('active');
-    });
+    },
+  },
+
+  setup() {
   },
 };
 
