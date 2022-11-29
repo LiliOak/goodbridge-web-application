@@ -1,6 +1,6 @@
 <template>
   <body class="main">
-  <div class="container">
+  <div class="container-one">
       <h1 class="bolded">Connecting mission-driven professionals for the modern world of work.</h1>
       <div class="button-container">
         <button class="my-button-Login">Login</button>
@@ -10,14 +10,23 @@
       </div>
   </div>
   <div class="container">
+    <h1 class="bolded">GoodBridge is more than Dating.</h1>
+    <div class="row">
+  <div class="column">
+    <img src="../assets/Pictures/1.jpg" alt="" style="width:100%">
+  </div>
+  <div class="column">
+    <img src="../assets/Pictures/2.jpg" alt="" style="width:100%">
+  </div>
+
+</div>
 
   </div>
+
   <div class="container">
 
   </div>
-  <div class="container">
 
-  </div>
   </body>
 </template>
 
@@ -35,14 +44,30 @@ export default {
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
 .bolded{
-  font-weight: bolder;
-  font-size:4vw;
+  margin-top: 0;
+  font-weight: bold;
+  font-size:3vw;
+}
+.container-one{
+  height: 30vw;
+  width: 70%;
+  margin-right: 10%;
+  margin-left: 10%;
+  margin-top: 30px;
+  padding: 30px;
+
+  display:flex;
+  flex-direction: column;
+
+
+  background: #F5EAE7;
+  align-items: center;
 }
 .container{
   height: 40vw;
   width: 70%;
-  margin-right: 15%;
-  margin-left: 15%;
+  margin-right: 10%;
+  margin-left: 10%;
   margin-top: 30px;
   padding: 30px;
 
@@ -107,4 +132,21 @@ li {
 a {
   color: #42b983;
 }
+
+/*Second div*/
+.row {
+  display: flex;
+}
+
+.column {
+  flex: 33.33%;
+  padding: 5px;
+}
+@media screen and (max-width: 500px) {
+  .column {
+    width: 100%;
+  }
+}
+
+
 </style>
