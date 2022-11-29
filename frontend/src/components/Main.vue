@@ -3,10 +3,10 @@
   <div class="container-one">
       <h1 class="bolded">Connecting mission-driven professionals for the modern world of work.</h1>
       <div class="button-container">
-        <button class="my-button-Login">Login</button>
+        <button  class="my-button-Login"><router-link to='./Login'>Login</router-link></button>
       </div>
       <div class="button-container">
-        <button class="my-button-SignUp">Sign-Up</button>
+        <button class="my-button-SignUp"><router-link to='./Sign-Up'>Sign-Up</router-link></button>
       </div>
   </div>
   <div class="container">
@@ -32,7 +32,7 @@
 
 <script>
 export default {
-  name: 'Main',
+  name: 'main',
   data() {
     return {
       msg: 'Welcome to Your Vue.js App',
