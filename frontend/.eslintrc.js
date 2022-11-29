@@ -46,6 +46,7 @@ module.exports = {
     }],
     // allow debugger during development
     'no-debugger': process.env.NODE_ENV === 'production' ? 'error' : 'off',
-    'linebreak-style': ['error', process.platform === 'win32' ? 'windows' : 'unix']
+    'linebreak-style': ['error', process.platform === 'win32' ? 'windows' : 'unix'],
+    'max-len' : 'off'
   }
 }
