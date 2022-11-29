@@ -27,7 +27,7 @@
                           </a>
                       </li>
                   </ul>
-                  <div class="hamburger">
+                  <div id="hamburger-down" class="hamburger">
                       <span class="bar"></span>
                       <span class="bar"></span>
                       <span class="bar"></span>
@@ -39,7 +39,7 @@
 <script>
 export default {
   setup() {
-    window.addEventListener('click', () => {
+    document.getElementById('hamburger-down').addEventListener('click', () => {
       const hamburger = document.querySelector('.hamburger');
       const navMenu = document.querySelector('.nav-menu');
 
