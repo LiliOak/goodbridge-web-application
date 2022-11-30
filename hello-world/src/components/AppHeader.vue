@@ -2,32 +2,32 @@
     <header>
               <nav class="navbar">
 
-                  <img style="width:80px;border-radius:50%;" src="../assets/Logo.png">
+                  <img style="width:80px;border-radius:50%;" src="../assets/logo.png">
 
                   <ul class="nav-menu">
                       <li class="nav-item custom-header-li">
                           <a href="">
-                              <i class="fas fa-home"></i><router-link to="/">Home</router-link>
+                            <font-awesome-icon class='icon' icon="fa-solid fa-house" /><router-link to="/">Home</router-link>
                           </a>
                       </li>
                       <li class="nav-item custom-header-li">
                           <a href="/about-us">
-                              <i class="fas fa-home"></i><router-link to="/About-Us">About-Us</router-link>
+                            <font-awesome-icon class='icon' icon="fa-solid fa-circle-info" /><router-link to="/about">About-Us</router-link>
                           </a>
                       </li>
                       <li class="nav-item custom-header-li">
                           <a href="/How it Works">
-                              <i class="fas fa-home"></i><router-link to="/How-It_Works">How-It-Works</router-link>
+                            <font-awesome-icon class='icon' icon="fa-solid fa-question" /><router-link to="/howItWorks">How-It-Works</router-link>
                           </a>
                       </li>
 
                       <li class="nav-item custom-header-li">
                           <a href="/contact Us">
-                              <i class="fas fa-home"></i><router-link to="/Contact-Us">Contact-Us</router-link>
+                            <font-awesome-icon class='icon' icon="fa-solid fa-envelope" /><router-link to="/contactUs">Contact-Us</router-link>
                           </a>
                       </li>
                   </ul>
-                  <div class="hamburger">
+                  <div v-on:click="toggleMenu" class="hamburger">
                       <span class="bar"></span>
                       <span class="bar"></span>
                       <span class="bar"></span>
@@ -38,14 +38,14 @@
 
 <script>
 export default {
-  setup() {
-    window.addEventListener('click', () => {
+  methods: {
+    toggleMenu() {
       const hamburger = document.querySelector('.hamburger');
       const navMenu = document.querySelector('.nav-menu');
 
       hamburger.classList.toggle('active');
       navMenu.classList.toggle('active');
-    });
+    },
   },
 };
 
@@ -64,6 +64,11 @@ header {
  position:sticky;
  top: 0px;
  background-color:#2EAD84;
+}
+
+.icon {
+  margin-right: 3px;
+  margin-bottom: 3px;
 }
 
 .custom-header-li {
