@@ -1,9 +1,9 @@
 <template>
     <header>
               <nav class="navbar">
-
+                  <router-link to="/">
                   <img style="width:80px;border-radius:50%;" src="../assets/logo.png">
-
+                </router-link>
                   <ul class="nav-menu">
                       <li class="nav-item custom-header-li">
                           <a href="">
