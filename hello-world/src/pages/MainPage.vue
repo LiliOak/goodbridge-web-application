@@ -56,8 +56,8 @@ export default {
 .container-one {
   height: 30vw;
   width: 70%;
-  margin-right: 10%;
-  margin-left: 10%;
+  margin-right: auto;
+  margin-left: auto;
   margin-top: 30px;
   padding: 30px;
 
@@ -72,8 +72,8 @@ export default {
 .container {
   height: 40vw;
   width: 70%;
-  margin-right: 10%;
-  margin-left: 10%;
+  margin-right: auto;
+  margin-left: auto;
   margin-top: 30px;
   padding: 30px;
 
