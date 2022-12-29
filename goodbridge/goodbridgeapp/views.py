@@ -29,7 +29,7 @@ def users(request):
         # parse the incoming information
         data = JSONParser().parse(request)
         # instanciate with the serializer
-        serializer = UserSerializer(context={'request': request}, data=data, default=default_serializer)
+        serializer = UserSerializer(context={'request': request}, data=data)
         # check if the sent information is okay
         if serializer.is_valid():
             # if okay, save it on the database
