@@ -2,12 +2,17 @@ from django.test import TestCase
 from goodbridgeapp.models import *
 
 # Create your tests here.
+
+
 class SocialValueTests(TestCase):
 
-    def test_social_value_prints_correctly(self):
+    def setUp(self):
         social_value = SocialValue.objects.create(social_value_name="value 1")
 
+    def testPrint(self):
+        social_value = SocialValue.objects.get(social_value_name="value 1")
         self.assertEqual(str(social_value), "value 1")
+
 
 class UserTests(TestCase):
 
@@ -69,6 +74,7 @@ class UserTests(TestCase):
         user = adams_freelancers[0]
         self.assertEqual(user, freelancer_john)
 
+
 class JobTests(TestCase):
 
     def setUp(self):
@@ -91,7 +97,6 @@ class JobTests(TestCase):
         UserJob.objects.create(user_job_name="test name")
         user_job = UserJob.objects.get(user_job_name="test name")
         user_job.users.set([user_adam])
-
 
     def testJobPostCreation(self):
         test_job_post = JobPost.objects.get(work_type="this is work")
