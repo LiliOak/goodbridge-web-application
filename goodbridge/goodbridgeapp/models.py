@@ -24,7 +24,8 @@ class Location(models.Model):
     location = models.CharField(
         max_length=15,
         choices=LOCATION_CHOICES,
-        default=EU
+        default=EU,
+        unique=True
     )
 
 class SocialValue(models.Model):
@@ -37,7 +38,7 @@ class User(models.Model):
     firstname = models.CharField(max_length=128)
     surname = models.CharField(max_length=128)
     email = models.EmailField(max_length=70, blank=True, unique=True)
-    location = models.OneToOneField(Location, on_delete=models.CASCADE)
+    location = models.ForeignKey(Location, on_delete=models.CASCADE)
     timezone = TimeZoneField(default='UTC', choices=[(tz, tz) for tz in pytz.all_timezones])
     time_diff_tolerance = models.TimeField(auto_now=False, auto_now_add=False, help_text="The allowable matching time difference")
     values = models.ManyToManyField(SocialValue)

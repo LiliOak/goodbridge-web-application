@@ -4,11 +4,13 @@
         <GoBackButton />
       </div>
     </body>
+    <CreateUsers />
     <GetUsers />
 </template>
 
 <script setup>
 import GetUsers from '@/components/GetUsers';
+import CreateUsers from "@/components/CreateUsers";
 import GoBackButton from '@/components/GoBackButton';
 </script>
 <style scoped>
