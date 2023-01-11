@@ -14,19 +14,19 @@
             <div class='image'>
               <img src="../assets/icons/google.png" />
             </div>
-            <p>Login using Google</p>
+            <p>Login using Google!</p>
           </div>
           <div class="button">
             <div class='image'>
               <img src="../assets/icons/apple.png" />
             </div>
-            <p>Login using Apple</p>
+            <p>Login using Apple!</p>
           </div>
           <div class="button">
             <div class='image'>
               <img src="../assets/icons/facebook.png" />
             </div>
-            <p>Login using Facebook</p>
+            <p>Login using Facebook!</p>
           </div>
           <div class="button">
             <div class='image'>
