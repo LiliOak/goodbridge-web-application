@@ -1,5 +1,4 @@
 <template>
-
   <body>
     <div class="row top-row">
       <GoBackButton />
@@ -34,6 +33,12 @@
               <img src="../assets/icons/email.png" />
             </div>
             <p>Login with Email</p>
+          </div>
+          <div class="button">
+            <div class='image'>
+              <img src="../assets/icons/email.png" />
+            </div>
+            <p><router-link to="/users">Users</router-link></p>
           </div>
         </div>
       </div>
