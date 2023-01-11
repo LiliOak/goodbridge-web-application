@@ -32,7 +32,7 @@
             <div class='image'>
               <img src="../assets/icons/email.png" />
             </div>
-            <p>Login with Email</p>
+            <p><router-link to="/login/email">Login with Email</router-link></p>
           </div>
           <div class="button">
             <div class='image'>

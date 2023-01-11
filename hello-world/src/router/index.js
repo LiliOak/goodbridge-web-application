@@ -3,6 +3,7 @@ import MainPage from '@/pages/MainPage';
 import LoginPage from '@/pages/LoginPage';
 import SignupPage from '@/pages/SignupPage';
 import UsersPage from '@/pages/UsersPage';
+import LoginWithEmailPage from '@/pages/LoginWithEmailPage';
 
 export default createRouter({
   history: createWebHistory(),
@@ -26,6 +27,11 @@ export default createRouter({
       path: '/users',
       name: 'UsersPage',
       component: UsersPage
+    },
+    {
+      path: '/login/email',
+      name: 'LoginWithEmailPage',
+      component: LoginWithEmailPage
     }
   ],
 });
