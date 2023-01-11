@@ -6,7 +6,7 @@
     <div class="row">
       <div class="container">
         <div class="row text-row">
-          <h2>Login</h2>
+          <h1>Login</h1>
         </div>
         <div class="row buttons-row">
           <form>
@@ -16,7 +16,7 @@
             <label for="password1">Password:</label>
             <input type="password" id="password1" name="password1"><br><br>
 
-            <input type="submit" value="Sign Up">
+            <input type="submit" value="Login">
           </form>
           
         </div>
@@ -34,12 +34,23 @@ import GoBackButton from '@/components/GoBackButton';
 h2 {
   margin-top: 20px;
 }
+label{
+  display: inline-block;
+  float: left;
+  clear: left;
+  width: 250px;
+  text-align: center;
+}
+input{
+  display: inline-block;
+  
+}
 
 .button {
   display: flex;
   margin: 0 auto;
-  width: 290px;
-  height: 50px;
+  width: 500px;
+  height: 250px;
   background: #F9680A;
   border-radius: 10px;
   margin-top: 20px;
@@ -75,7 +86,7 @@ max-height: 100%;
 .container {
   background: #F5EAE7;
   height: 500px;
-  width: 330px;
+  width: 500px;
   margin: 0 auto;
   border-radius: 10px;
   padding-top: 15px;
@@ -90,18 +101,23 @@ input[type="email"],
 input[type="password"] {
   padding: 10px;
   margin-bottom: 20px;
-  width: 200px;
+  width: 150px;
   border-radius: 5px;
   border: 1px solid gray;
 }
 
 input[type="submit"] {
-  background-color: blue;
-  color: white;
+  margin-bottom: 2rem;
+  margin-top: 1rem;
   padding: 10px 20px;
-  border-radius: 5px;
-  border: none;
+  background: #F9680A;
+  font-size: 1.5vw;
   cursor: pointer;
+  width: 15vw;
+  height: 3.5vw;
+  border-radius: 10px;
+  border: none;
+  color: white;
 }
 
 </style>

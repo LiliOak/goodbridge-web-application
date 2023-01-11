@@ -7,7 +7,7 @@
     <div class="row">
       <div class="container">
         <div class="row text-row">
-          <h3>Sign Up</h3>
+          <h1>Sign Up</h1>
         </div>
         <form>
           <label for="email">Email:</label>
@@ -35,6 +35,18 @@ import GoBackButton from '@/components/GoBackButton';
 h2 {
   margin-top: 20px;
 }
+label{
+  display: inline-block;
+  float: left;
+  clear: left;
+  width: 250px;
+  text-align: center;
+}
+input{
+  display: inline-block;
+  
+}
+
 
 .button {
   display: flex;
@@ -67,7 +79,7 @@ h2 {
 .container {
   background: #F5EAE7;
   height: 500px;
-  width: 330px;
+  width: 500px;
   margin: 0 auto;
   border-radius: 10px;
   padding: 15px 20px;
@@ -88,11 +100,16 @@ input[type="password"] {
 }
 
 input[type="submit"] {
-  background-color: blue;
-  color: white;
+  margin-bottom: 2rem;
+  margin-top: 1rem;
   padding: 10px 20px;
-  border-radius: 5px;
-  border: none;
+  background: #F9680A;
+  font-size: 1.5vw;
   cursor: pointer;
+  width: 15vw;
+  height: 3.5vw;
+  border-radius: 10px;
+  border: none;
+  color: white;
 }
 </style>
