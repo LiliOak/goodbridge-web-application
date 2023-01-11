@@ -7,19 +7,20 @@
     <div class="row">
       <div class="container">
         <div class="row text-row">
-          <h3>Are you here to meet like minded people (GoodFriends) or to find work (GoodWorks)?</h3>
+          <h3>Sign Up</h3>
         </div>
-        <div class="row buttons-row">
-          <div class="button">
-            <p>GoodFriends</p>
-          </div>
-          <div class="button">
-            <p>GoodWorks</p>
-          </div>
-          <div class="button">
-            <p>Both</p>
-          </div>
-        </div>
+        <form>
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email"><br><br>
+          
+          <label for="password1">Password:</label>
+          <input type="password" id="password1" name="password1"><br><br>
+
+          <label for="password2">Confirm Password:</label>
+          <input type="password" id="password2" name="password2"><br><br>
+
+          <input type="submit" value="Sign Up">
+        </form>
       </div>
     </div>
   </body>
@@ -70,5 +71,28 @@ h2 {
   margin: 0 auto;
   border-radius: 10px;
   padding: 15px 20px;
+}
+
+label {
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+input[type="email"],
+input[type="password"] {
+  padding: 10px;
+  margin-bottom: 20px;
+  width: 200px;
+  border-radius: 5px;
+  border: 1px solid gray;
+}
+
+input[type="submit"] {
+  background-color: blue;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
 }
 </style>
