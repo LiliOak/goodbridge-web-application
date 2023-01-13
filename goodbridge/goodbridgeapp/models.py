@@ -84,6 +84,7 @@ class SocialValue(models.Model):
         return self.social_value_name
 
 class User(models.Model):
+    user = models.OneToOneField(CustomUser, on_delete=models.CASCADE)
     firstname = models.CharField(max_length=128)
     surname = models.CharField(max_length=128)
     location = models.ForeignKey(Location, on_delete=models.CASCADE)

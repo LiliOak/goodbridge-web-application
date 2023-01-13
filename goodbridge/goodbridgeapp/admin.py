@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 
-from .models import CustomUser
+from .models import CustomUser, User
 from .forms import CustomUserCreationForm, CustomUserChangeForm
 
 
@@ -28,5 +28,10 @@ class CustomUserAdmin(BaseUserAdmin):
     filter_horizontal = ()
 
 
+class UserAdmin(admin.ModelAdmin):
+    list_display = ('user', 'firstname', 'surname', 'location')
+
+
+admin.site.register(User, UserAdmin)
 admin.site.register(CustomUser, CustomUserAdmin)
 
