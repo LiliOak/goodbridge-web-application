@@ -1,5 +1,4 @@
 <template>
-
   <body>
     <div class="row top-row">
       <GoBackButton />
@@ -9,15 +8,15 @@
         <div class="row text-row">
           <h1>Sign Up</h1>
         </div>
-        <form>
+        <form @submit.prevent="submitForm">
           <label for="email">Email:</label>
-          <input type="email" id="email" name="email"><br><br>
+          <input type="email" id="email" name="email" v-model="email"><br><br>
           
           <label for="password1">Password:</label>
-          <input type="password" id="password1" name="password1"><br><br>
+          <input type="password" id="password1" name="password1" v-model="password"><br><br>
 
           <label for="password2">Confirm Password:</label>
-          <input type="password" id="password2" name="password2"><br><br>
+          <input type="password" id="password2" name="password2" v-model="password2"><br><br>
 
           <input type="submit" value="Sign Up">
         </form>
@@ -28,6 +27,37 @@
 
 <script setup>
 import GoBackButton from '@/components/GoBackButton';
+</script>
+
+<script>
+  import axios from "axios";
+  export default {
+    name: 'SignUp',
+    data() {
+      return {
+        email: '',
+        password: '',
+        password2: ''
+      }
+    },
+    methods: {
+      submitForm() {
+        const formData = {
+          email: this.email,
+          password: this.password,
+          password2: this.password2,
+        }
+        axios.post("/api/register/", formData)
+            .then(response => {
+              console.log(response)
+              this.$router.push('/')
+            })
+            .catch(error => {
+              console.log(error)
+            })
+      }
+    }
+  }
 </script>
 
 

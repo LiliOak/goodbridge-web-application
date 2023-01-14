@@ -9,12 +9,12 @@
           <h1>Login</h1>
         </div>
         <div class="row buttons-row">
-          <form>
+          <form @submit.prevent="submitForm">
             <label for="email">Email:</label>
-            <input type="email" id="email" name="email"><br><br>
+            <input type="email" id="email" name="email" v-model="email"><br><br>
             
             <label for="password1">Password:</label>
-            <input type="password" id="password1" name="password1"><br><br>
+            <input type="password" id="password1" name="password1" v-model="password"><br><br>
 
             <input type="submit" value="Login">
           </form>
@@ -28,7 +28,47 @@
 <script setup>
 import GoBackButton from '@/components/GoBackButton';
 </script>
+<script>
+import axios from "axios";
+export default {
+  name: 'LogIn',
+  data() {
+    return {
+      email: '',
+      password: ''
+    }
+  },
+  methods: {
+    submitForm() {
+      axios.defaults.headers.common['Authorization'] = ''
+      localStorage.removeItem("access")
 
+      const formData = {
+          email: this.email,
+          password: this.password,
+        }
+      axios.post("api/login/", formData)
+          .then(response => {
+            console.log(response)
+            const access = response.data.access
+            const refresh = response.data.refresh
+
+            this.$store.commit('setAccess', access)
+            this.$store.commit('setRefresh', refresh)
+
+            axios.defaults.headers.common['Authorization'] = "JWT " + access
+            localStorage.setItem("access", access)
+            localStorage.setItem("refresh", refresh)
+
+            this.$router.push("/")
+          })
+          .catch(error => {
+            console.log(error)
+          })
+    }
+  }
+}
+</script>
 
 <style scoped>
 h2 {
