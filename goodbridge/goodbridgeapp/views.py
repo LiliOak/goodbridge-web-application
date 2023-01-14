@@ -1,10 +1,20 @@
 from django.shortcuts import render
+from django.utils.decorators import method_decorator
 from rest_framework.parsers import JSONParser
+from rest_framework.response import Response
+from rest_framework.views import APIView
 from django.views.decorators.csrf import csrf_exempt
 from django.http import HttpResponse, JsonResponse
-from .serializers import UserGetSerializer, UserCreateSerializer
+from .serializers import UserGetSerializer, UserCreateSerializer, UserAuthSerializer
 from .models import User
-from rest_framework.utils import encoders
+
+
+class RegisterView(APIView):
+    def post(self, request):
+        serializer = UserAuthSerializer(data=request.data, context={'request': request})
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return JsonResponse(serializer.data)
 
 
 @csrf_exempt

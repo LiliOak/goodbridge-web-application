@@ -5,6 +5,7 @@ import pytz
 from django.contrib.auth.models import (
     BaseUserManager, AbstractBaseUser, PermissionsMixin
 )
+from django.contrib.auth.hashers import make_password
 
 
 class CustomUserManager(BaseUserManager):
@@ -16,7 +17,7 @@ class CustomUserManager(BaseUserManager):
             email=email,
             **extra_fields
         )
-        user.set_password(password)
+        user.set_password(make_password(password))
         # uses the default db to save
         user.save(using=self._db)
         return user

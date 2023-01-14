@@ -1,6 +1,19 @@
 import pytz
 from rest_framework import serializers
-from .models import User, Location
+from .models import User, Location, CustomUser
+from django.utils import timezone
+
+
+class UserAuthSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CustomUser
+        fields = ["id", "email", "password"]
+
+    def create(self, validated_data):
+        customUser = CustomUser.objects.create_user(email=validated_data['email'])
+        customUser.set_password(validated_data['password'])
+        customUser.save()
+        return customUser
 
 
 class UserCreateSerializer(serializers.HyperlinkedModelSerializer):
