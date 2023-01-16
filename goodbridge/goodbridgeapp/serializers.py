@@ -1,3 +1,5 @@
+import datetime
+
 import pytz
 from rest_framework import serializers
 from .models import User, Location, CustomUser
@@ -21,12 +23,15 @@ class UserCreateSerializer(serializers.HyperlinkedModelSerializer):
 
     class Meta:
         model = User
-        fields = ('id', 'firstname', 'surname', 'email', 'time_diff_tolerance', 'location',)
+        fields = ('firstname', 'surname', 'time_diff_tolerance', 'location',)
 
     def create(self, validated_data):
         location_data = validated_data.pop('location')
+        email_data = self.context.get('request').data.get('email')
+        time_diff_data = validated_data.pop('time_diff_tolerance')
+        user_object = CustomUser.objects.get(email=email_data)
         location = Location.objects.get(location=location_data)
-        user = User.objects.create(location=location, **validated_data)
+        user = User.objects.create(user=user_object, location=location, time_diff_tolerance=time_diff_data, **validated_data)
         return user
 
 

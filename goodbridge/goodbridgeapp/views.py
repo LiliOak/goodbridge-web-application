@@ -1,12 +1,12 @@
-from django.shortcuts import render
-from django.utils.decorators import method_decorator
+from django.shortcuts import redirect
 from rest_framework.parsers import JSONParser
-from rest_framework.response import Response
 from rest_framework.views import APIView
 from django.views.decorators.csrf import csrf_exempt
 from django.http import HttpResponse, JsonResponse
 from .serializers import UserGetSerializer, UserCreateSerializer, UserAuthSerializer
 from .models import User
+import json
+import pytz
 
 
 class RegisterView(APIView):
@@ -16,6 +16,18 @@ class RegisterView(APIView):
         serializer.save()
         return JsonResponse(serializer.data)
 
+
+class Timezones(APIView):
+    def get(self, request):
+        return JsonResponse(json.dumps(pytz.all_timezones), safe=False)
+
+
+class RegisterUserInfoView(APIView):
+    def post(self, request):
+        serializer = UserCreateSerializer(data=request.data, context={'request': request})
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return JsonResponse(serializer.data)
 
 @csrf_exempt
 def users(request):
