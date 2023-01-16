@@ -40,8 +40,19 @@ import GoBackButton from '@/components/GoBackButton';
         password2: ''
       }
     },
+    watch: {
+      email: {
+        handler() {
+          localStorage.setItem('email',JSON.stringify(this.email))
+        },
+        deep: true
+      }
+    },
     methods: {
-      submitForm() {
+      async submitForm() {
+        axios.defaults.headers.common['Authorization'] = ''
+        localStorage.removeItem("access")
+        localStorage.removeItem("refresh")
         const formData = {
           email: this.email,
           password: this.password,
@@ -50,7 +61,35 @@ import GoBackButton from '@/components/GoBackButton';
         axios.post("/api/register/", formData)
             .then(response => {
               console.log(response)
-              this.$router.push('/')
+              this.logIn()
+            })
+            .catch(error => {
+              console.log(error)
+            })
+      },
+      async logIn() {
+        axios.defaults.headers.common['Authorization'] = ''
+        localStorage.removeItem("access")
+
+        const formData = {
+            email: this.email,
+            password: this.password,
+          }
+
+        axios.post("api/login/", formData)
+            .then(response => {
+              console.log(response)
+              const access = response.data.access
+              const refresh = response.data.refresh
+
+              this.$store.commit('setAccess', access)
+              this.$store.commit('setRefresh', refresh)
+
+              axios.defaults.headers.common['Authorization'] = "JWT " + access
+              localStorage.setItem("access", access)
+              localStorage.setItem("refresh", refresh)
+
+              this.$router.push("/info")
             })
             .catch(error => {
               console.log(error)
@@ -74,7 +113,7 @@ label{
 }
 input{
   display: inline-block;
-  
+
 }
 
 

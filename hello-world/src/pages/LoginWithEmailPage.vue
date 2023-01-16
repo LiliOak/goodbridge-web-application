@@ -39,7 +39,7 @@ export default {
     }
   },
   methods: {
-    submitForm() {
+    async submitForm() {
       axios.defaults.headers.common['Authorization'] = ''
       localStorage.removeItem("access")
 
