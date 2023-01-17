@@ -18,6 +18,12 @@
           <label for="password2">Confirm Password:</label>
           <input type="password" id="password2" name="password2" v-model="password2"><br><br>
 
+          <div>
+              <li v-for="error in errors" v-bind:key="error">
+                {{ error }}
+              </li>
+          </div>
+
           <input type="submit" value="Sign Up">
         </form>
       </div>
@@ -37,7 +43,8 @@ import GoBackButton from '@/components/GoBackButton';
       return {
         email: '',
         password: '',
-        password2: ''
+        password2: '',
+        errors: {},
       }
     },
     watch: {
@@ -64,8 +71,15 @@ import GoBackButton from '@/components/GoBackButton';
               this.logIn()
             })
             .catch(error => {
-              console.log(error)
+              this.errors = error.response.data.non_field_errors
+              this.clear()
+              console.log(this.errors)
             })
+      },
+      clear() {
+        this.email = ''
+        this.password = ''
+        this.password2 = ''
       },
       async logIn() {
         axios.defaults.headers.common['Authorization'] = ''

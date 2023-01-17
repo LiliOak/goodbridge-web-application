@@ -2,6 +2,8 @@ import datetime
 
 import pytz
 from rest_framework import serializers
+from django.core import exceptions
+import django.contrib.auth.password_validation as validators
 from .models import User, Location, CustomUser
 from django.utils import timezone
 
@@ -10,6 +12,28 @@ class UserAuthSerializer(serializers.ModelSerializer):
     class Meta:
         model = CustomUser
         fields = ["id", "email", "password"]
+
+    def validate(self, data):
+        """
+        Perform details validation
+        """
+        password = data.get('password')
+        password2 = self.context.get('request').data.get('password2')
+        user = CustomUser(**data)
+        errors = []
+
+        try:
+            validators.validate_password(password=password, user=user)
+        except exceptions.ValidationError as e:
+            errors = list(e.messages)
+
+        if password != password2:
+            errors.append("The passwords do not match!")
+
+        if errors:
+            raise serializers.ValidationError(errors)
+
+        return super(UserAuthSerializer, self).validate(data)
 
     def create(self, validated_data):
         customUser = CustomUser.objects.create_user(email=validated_data['email'])
