@@ -66,8 +66,7 @@ import GoBackButton from '@/components/GoBackButton';
           password2: this.password2,
         }
         axios.post("/api/register/", formData)
-            .then(response => {
-              console.log(response)
+            .then(() => {
               this.logIn()
             })
             .catch(error => {
@@ -92,7 +91,6 @@ import GoBackButton from '@/components/GoBackButton';
 
         axios.post("api/login/", formData)
             .then(response => {
-              console.log(response)
               const access = response.data.access
               const refresh = response.data.refresh
 

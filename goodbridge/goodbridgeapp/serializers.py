@@ -44,18 +44,21 @@ class UserAuthSerializer(serializers.ModelSerializer):
 
 class UserCreateSerializer(serializers.HyperlinkedModelSerializer):
     location = serializers.CharField()
+    timezone = serializers.CharField()
 
     class Meta:
         model = User
-        fields = ('firstname', 'surname', 'time_diff_tolerance', 'location',)
+        fields = ('firstname', 'surname', 'timezone', 'time_diff_tolerance', 'location',)
 
     def create(self, validated_data):
         location_data = validated_data.pop('location')
+        timezone_data = validated_data.pop('timezone')
+        timezone = pytz.timezone(timezone_data)
         email_data = self.context.get('request').data.get('email')
         time_diff_data = validated_data.pop('time_diff_tolerance')
         user_object = CustomUser.objects.get(email=email_data)
         location = Location.objects.get(location=location_data)
-        user = User.objects.create(user=user_object, location=location, time_diff_tolerance=time_diff_data, **validated_data)
+        user = User.objects.create(user=user_object, location=location, timezone=timezone, time_diff_tolerance=time_diff_data, **validated_data)
         return user
 
 
