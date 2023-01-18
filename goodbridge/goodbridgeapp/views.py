@@ -7,6 +7,7 @@ from django.core import serializers
 from django.forms.models import model_to_dict
 from .serializers import UserGetSerializer, UserCreateSerializer, UserAuthSerializer
 from .models import User, CustomUser
+import json
 
 import json
 import pytz
@@ -65,13 +66,13 @@ class RetrieveUserView(APIView):
         print(custom_user)
 
         user = User.objects.get(user=custom_user)
-
-        # data = model_to_dict(user, fields=('id', 'firstname', 'surname', 'time_diff_tolerance', 'timezone', 'location'))
+        dict_user = model_to_dict(user, fields=('id', 'firstname', 'surname', 'time_diff_tolerance', 'timezone', 'location'))
+        serialized = json.dumps(dict_user, indent=4, sort_keys=True, default=str)
         # #serialized_obj = serializers.serialize('json', [ user, ])
         # serializer = UserGetSerializer(data=data)
         # serializer.is_valid(raise_exception=True)
 
-        return JsonResponse(user, safe=False)
+        return JsonResponse(serialized, safe=False)
         # if serializer.is_valid():
         #     # if okay, save it on the database
         #     serializer.save()
