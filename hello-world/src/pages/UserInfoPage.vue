@@ -86,7 +86,7 @@ import GoBackButton from '@/components/GoBackButton';
             }
             axios.post("/api/userinfo/", formData)
               .then(() => {
-                this.$router.push('/')
+                this.$router.push('/landing_page')
               })
               .catch(error => {
                 console.log(error)
