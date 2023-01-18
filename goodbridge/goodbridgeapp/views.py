@@ -1,12 +1,13 @@
 from django.shortcuts import redirect
 from rest_framework.parsers import JSONParser
 from rest_framework.views import APIView
+from rest_framework.response import Response
 from django.views.decorators.csrf import csrf_exempt
 from django.http import HttpResponse, JsonResponse
 from django.core import serializers
 from django.forms.models import model_to_dict
 from .serializers import UserGetSerializer, UserCreateSerializer, UserAuthSerializer
-from .models import User, CustomUser
+from .models import User, CustomUser, Location
 import json
 
 import json
@@ -63,21 +64,16 @@ class RetrieveUserView(APIView):
     def post(self, request):
         user_email = request.data.get('email')
         custom_user = CustomUser.objects.get(email=user_email)
-        print(custom_user)
-
         user = User.objects.get(user=custom_user)
         dict_user = model_to_dict(user, fields=('id', 'firstname', 'surname', 'time_diff_tolerance', 'timezone', 'location'))
-        serialized = json.dumps(dict_user, indent=4, sort_keys=True, default=str)
-        # #serialized_obj = serializers.serialize('json', [ user, ])
-        # serializer = UserGetSerializer(data=data)
-        # serializer.is_valid(raise_exception=True)
 
-        return JsonResponse(serialized, safe=False)
-        # if serializer.is_valid():
-        #     # if okay, save it on the database
-        #     serializer.save()
-        #     # provide a Json Response with the data that was saved
-        #     return JsonResponse(serializer.initial_data, status=201)
-        #     # provide a Json Response with the necessary error information
-        # return JsonResponse(serializer.errors, status=201)
+        timezone = dict_user.get('timezone')
+        dict_user['timezone'] = str(timezone)
+        location_id = dict_user.get('location')
+        dict_user['location'] = Location.objects.get(id=location_id).location
+        time_difference = dict_user.get('time_diff_tolerance')
+        dict_user['time_diff_tolerance'] = str(time_difference)
+
+        return Response(dict_user)
+
 
