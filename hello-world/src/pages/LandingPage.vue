@@ -1,10 +1,7 @@
 <template>
     <div class="hello">
-      <h1>Hello, you are logged in!</h1> 
+      <h1>Hello {{ received_user.firstname }}, you are logged in!</h1> 
       <br>
-      <h2> {{ user_email }}</h2>
-      <br>
-      <h3>{{ received_user }}</h3>
     </div>
 
   </template>
@@ -49,7 +46,7 @@
             this.user_email = localStorage.getItem("email")
       
             axios.post("/api/retrieve_user/", {'email': this.user_email}).then(response => {
-              console.log(response.data)
+              this.received_user = response.data;
             })
           } catch(error){
             console.log(error);
