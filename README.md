@@ -30,3 +30,27 @@ default-character-set = utf8
 - writing your mysql password in the password field
 8. Then run `python manage.py migrate`, this should create the initial database. Typing in `use goodbridge;` in the mysql client.
 9. Then we need to make the app migrations by running `python manage.py makemigrations goodbridgeapp` and run the migrations one more time.
+
+<br />
+
+# Reset MySQL
+    
+1. Open Windows Command Prompt by typing "cmd" in the Start menu.
+2. Open mysql client by typing `mysql -u root -p` and then your password.
+3. Check existing databases by typing `show databases;`. `goodbridge` should be present.
+4. To drop `goodbridge`, type in
+```
+drop database goodbridge;
+```
+5. Check existing databases once more to make sure the `goodbridge` is deleted.
+6. Then create the new database
+```
+create database goodbridge;
+```
+7. Check if `goodbridge` is present again.
+8. Open your application terminal and run:
+```
+python manage.py migrate
+python manage.py makemigrations
+python manage.py migrate
+```
