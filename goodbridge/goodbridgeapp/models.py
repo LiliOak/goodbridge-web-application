@@ -1,6 +1,56 @@
+from django.utils import timezone
 from django.db import models
 from timezone_field import TimeZoneField
 import pytz
+from django.contrib.auth.models import (
+    BaseUserManager, AbstractBaseUser, PermissionsMixin
+)
+from django.contrib.auth.hashers import make_password
+
+
+class CustomUserManager(BaseUserManager):
+    use_in_migrations = True
+
+    def _create_user(self, email, password, **extra_fields):
+        email = self.normalize_email(email)
+        user = self.model(
+            email=email,
+            **extra_fields
+        )
+        user.set_password(password)
+        # uses the default db to save
+        user.save(using=self._db)
+        return user
+
+    def create_user(self, email, password=None, **extra_fields):
+        extra_fields.setdefault('is_staff', False)
+        extra_fields.setdefault('is_superuser', False)
+        return self._create_user(email, password, **extra_fields)
+
+    def create_superuser(self, email, password=None, **extra_fields):
+        extra_fields.setdefault('is_staff', True)
+        extra_fields.setdefault('is_superuser', True)
+
+        if extra_fields.get('is_staff') is not True:
+            raise ValueError('Superuser must have is_staff=True.')
+        if extra_fields.get('is_superuser') is not True:
+            raise ValueError('Superuser must have is_superuser=True.')
+
+        return self._create_user(email, password, **extra_fields)
+
+
+class CustomUser(AbstractBaseUser, PermissionsMixin):
+    email = models.EmailField(max_length=255, verbose_name='email address', unique=True)
+    date_joined = models.DateTimeField(default=timezone.now())
+    last_login = models.DateTimeField(null=True)
+    is_staff = models.BooleanField(default=False)
+    is_active = models.BooleanField(default=True)
+
+    objects = CustomUserManager()
+
+    USERNAME_FIELD = 'email'
+    REQUIRED_FIELDS = []
+
 
 class Location(models.Model):
     AF = 'AFRICA'
@@ -35,9 +85,9 @@ class SocialValue(models.Model):
         return self.social_value_name
 
 class User(models.Model):
+    user = models.OneToOneField(CustomUser, on_delete=models.CASCADE)
     firstname = models.CharField(max_length=128)
     surname = models.CharField(max_length=128)
-    email = models.EmailField(max_length=70, blank=True, unique=True)
     location = models.ForeignKey(Location, on_delete=models.CASCADE)
     timezone = TimeZoneField(default='UTC', choices=[(tz, tz) for tz in pytz.all_timezones])
     time_diff_tolerance = models.TimeField(auto_now=False, auto_now_add=False, help_text="The allowable matching time difference")

@@ -1,8 +1,8 @@
 <template>
-    <body>
       <div class="row top-row">
         <GoBackButton />
       </div>
+    <body>
     </body>
     <CreateUsers />
     <GetUsers />
@@ -13,6 +13,7 @@ import GetUsers from '@/components/GetUsers';
 import CreateUsers from "@/components/CreateUsers";
 import GoBackButton from '@/components/GoBackButton';
 </script>
+
 <style scoped>
   body {
     margin: 0px;
