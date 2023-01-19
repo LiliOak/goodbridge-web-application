@@ -50,7 +50,7 @@ import GoBackButton from '@/components/GoBackButton';
     watch: {
       email: {
         handler() {
-          localStorage.setItem('email',JSON.stringify(this.email))
+          localStorage.setItem('email',this.email)
         },
         deep: true
       }

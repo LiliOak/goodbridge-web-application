@@ -74,7 +74,7 @@ import GoBackButton from '@/components/GoBackButton';
           async submitForm() {
             let email = null
             if (localStorage.getItem("email")){
-              email = JSON.parse(localStorage.getItem("email"))
+              email = localStorage.getItem("email")
             }
             const formData = {
               firstname: this.firstname,
@@ -86,7 +86,7 @@ import GoBackButton from '@/components/GoBackButton';
             }
             axios.post("/api/userinfo/", formData)
               .then(() => {
-                this.$router.push('/')
+                this.$router.push('/landing_page')
               })
               .catch(error => {
                 console.log(error)

@@ -30,6 +30,6 @@
         font-size: 40px;
         position: relative;
         top: 4px;
-        color: white;
+
     }
 </style>

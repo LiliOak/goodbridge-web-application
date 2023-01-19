@@ -59,8 +59,9 @@ export default {
             axios.defaults.headers.common['Authorization'] = "JWT " + access
             localStorage.setItem("access", access)
             localStorage.setItem("refresh", refresh)
+            localStorage.setItem("email", this.email)
 
-            this.$router.push("/")
+            this.$router.push("/landing_page")
           })
           .catch(() => {
             console.log("Just an error")
