@@ -78,8 +78,11 @@ class Location(models.Model):
         unique=True
     )
 
+    def __str__(self):
+        return self.location
+
 class SocialValue(models.Model):
-    social_value_name = models.CharField(max_length=128)
+    social_value_name = models.CharField(max_length=128, unique=True)
 
     def __str__(self):
         return self.social_value_name
@@ -108,7 +111,7 @@ class Outsourcer(models.Model):
     social_values = models.ManyToManyField(SocialValue)
 
 class UserJob(models.Model):
-    user_job_name = models.CharField(max_length=128)
+    user_job_name = models.CharField(max_length=128, unique=True)
     users = models.ManyToManyField(User)
 
     def __str__(self):
@@ -118,11 +121,11 @@ class JobPost(models.Model):
     outsourcer = models.ForeignKey(Outsourcer, on_delete=models.CASCADE)
     title = models.CharField(max_length=256, default="DEFAULT")
     work_type = models.CharField(max_length=256, help_text="Type of work")
-    location = models.OneToOneField(Location, on_delete=models.CASCADE)
+    location = models.ForeignKey(Location, on_delete=models.CASCADE)
     hourly_rate = models.DecimalField(max_digits=10, decimal_places=2)
     description = models.TextField(blank=False)
     created_at = models.DateTimeField(auto_now_add=True)
-    applicants = models.ManyToManyField(UserJob)
+    roles = models.ManyToManyField(UserJob)
 
 class Skill(models.Model):
     skill_name = models.CharField(max_length=128)
@@ -137,5 +140,6 @@ class Skill(models.Model):
 # All the others were implemented by adding a m-to-m field
 
 class FriendMatch(models.Model):
-    user1 = models.OneToOneField(User, primary_key=True, on_delete=models.CASCADE, related_name='user1')
+    id = models.AutoField(primary_key=True)
+    user1 = models.OneToOneField(User, on_delete=models.CASCADE, related_name='user1')
     user2 = models.OneToOneField(User, on_delete=models.CASCADE, related_name='user2')
