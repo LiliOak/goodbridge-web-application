@@ -1,5 +1,5 @@
 from django.urls import path, include
-from .views import RegisterView, RegisterUserInfoView, users, Timezones, RetrieveUserView
+from .views import RegisterView, RegisterUserInfoView, Timezones, RetrieveUserView
 from rest_framework_simplejwt.views import (
     TokenObtainPairView,
     TokenRefreshView,
