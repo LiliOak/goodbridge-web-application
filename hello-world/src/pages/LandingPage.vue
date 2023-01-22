@@ -2,7 +2,7 @@
     <div class="hello">
       <h1>Hello {{ received_user.firstname }}, you are logged in!</h1> 
       <br>
-      <h2> <a href="/my_profile_basic">My Profile</a></h2>
+      <h2> <router-link to="/my_profile_basic">My Profile</router-link></h2>
     </div>
 
   </template>
@@ -48,7 +48,11 @@
       
             axios.post("/api/retrieve_user/", {'email': this.user_email}).then(response => {
               this.received_user = response.data;
-              return this.received_user;
+
+              console.log(this.received_user);
+
+              localStorage.setItem("user", JSON.stringify(this.received_user));
+              
             })
           } catch(error){
             console.log(error);
@@ -56,10 +60,7 @@
         }
       },
     created(){
-      let user_details = this.getUser();
-      console.log(user_details);
-      console.log(user_details.data);
-      console.log(user_details.firstname);
+      this.getUser();
     }
   }
 </script>

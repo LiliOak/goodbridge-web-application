@@ -3,14 +3,13 @@
       <div class="box">
         <h1>My Profile</h1>
         <ul>
-          <li>Fistname: Robert Downey Jr.</li>
-          <li>Surname: Downey Jr.</li>
-          <li>Email: 50 years</li>
-          <li>Date Joined: xxx</li>
-          <li>Location: xxx</li>
-          <li>Time Zone: xxx</li>
-          <li>Allowable Time Difference: xxx</li>
-            </ul>
+          <li>Firstname: {{ user.firstname }} </li>
+          <li>Surname: {{ user.surname }}</li>
+          <li>Email: {{ email }}</li>
+          <li>Location: {{ user.location }}</li>
+          <li>Timezone: {{ user.timezone }}</li>
+          <li>Allowable Time Difference: {{user.time_diff_tolerance}}</li>
+        </ul>
       </div>
     </div>
 
@@ -68,29 +67,27 @@
   </style>
 
 <script>
-  import axios from 'axios'
   export default {
     data() {
           return {
-              user_email: '',
-              received_user: ''
+              user: '',
+              email: ''
           }
       },
       methods: {
-        async getUser(){
-          try {
-            this.user_email = localStorage.getItem("email")
-      
-            axios.post("/api/retrieve_user/", {'email': this.user_email}).then(response => {
-              this.received_user = response.data;
-            })
-          } catch(error){
-            console.log(error);
-          }
+        displayUser(){
+          this.user = JSON.parse(localStorage.getItem("user"));
+          this.email = localStorage.getItem("email");
+          console.log(this.user);
+        },
+        fixUserLocation(){
+          this.user.location = this.user.location.toLowerCase();
+          this.user.location =  this.user.location.charAt(0).toUpperCase() + this.user.location.slice(1)
         }
       },
-    created(){
-      this.getUser();
-    }
+      created(){
+        this.displayUser();
+        this.fixUserLocation();
+      }
   }
 </script>
