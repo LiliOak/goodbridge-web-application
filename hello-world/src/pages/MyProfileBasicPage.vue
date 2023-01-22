@@ -23,10 +23,6 @@
 
   }
 
-  *{
-    box-sizing: border-box;
-  }
-
   ul{
     list-style: none;
   }
@@ -37,8 +33,11 @@
     font-size: 20px;
     padding: 30px 30px;
     border-radius: 20px;
+    margin-top: 10px;
+    margin-bottom: 10px;
   }
 
+  /* For when we have profile pictures, this will make it look nice */
   .box img{
     border-radius: 50%;
     border: 2px solid rgb(0, 0, 0);
@@ -52,16 +51,6 @@
 
   .box{
     width: 100%;
-  }
-
-  .About{
-    width: 100%;
-    margin: 0;
-    margin-top: 20px;
-  }
-
-  .About h1{
-    text-align: center;
   }
 
   </style>
