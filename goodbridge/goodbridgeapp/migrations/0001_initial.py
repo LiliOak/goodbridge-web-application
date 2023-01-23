@@ -114,7 +114,8 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name='FriendMatch',
             fields=[
-                ('user1', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, primary_key=True, related_name='user1', serialize=False, to='goodbridgeapp.user')),
+                ('id', models.BigAutoField(auto_created=False, primary_key=True, serialize=False, verbose_name='ID')),
+                ('user1', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, related_name='user1', serialize=False, to='goodbridgeapp.user')),
                 ('user2', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, related_name='user2', to='goodbridgeapp.user')),
             ],
         ),
