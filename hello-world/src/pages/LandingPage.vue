@@ -33,7 +33,7 @@
   </style>
 
 <script>
-  import axios from 'axios'
+  import {GetUser} from '@/lib'
   export default {
     data() {
           return {
@@ -45,14 +45,10 @@
         async getUser(){
           try {
             this.user_email = localStorage.getItem("email")
-      
-            axios.post("/api/retrieve_user/", {'email': this.user_email}).then(response => {
-              this.received_user = response.data;
-
+            GetUser(this.user_email).then(response => {
+              this.received_user = response
               console.log(this.received_user);
-
               localStorage.setItem("user", JSON.stringify(this.received_user));
-              
             })
           } catch(error){
             console.log(error);

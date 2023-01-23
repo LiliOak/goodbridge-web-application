@@ -2,7 +2,6 @@ import { createRouter, createWebHistory } from 'vue-router';
 import MainPage from '@/pages/MainPage';
 import LoginPage from '@/pages/LoginPage';
 import SignupPage from '@/pages/SignupPage';
-import UsersPage from '@/pages/UsersPage';
 import LoginWithEmailPage from '@/pages/LoginWithEmailPage';
 import UserInfoPage from '@/pages/UserInfoPage';
 import LandingPage from '@/pages/LandingPage';
@@ -25,11 +24,6 @@ export default createRouter({
       path: '/signup',
       name: 'SignupPage',
       component: SignupPage,
-    },
-    {
-      path: '/users',
-      name: 'UsersPage',
-      component: UsersPage
     },
     {
       path: '/login/email',

@@ -34,12 +34,6 @@
             </div>
             <p><router-link to="/login/email">Login with Email</router-link></p>
           </div>
-          <div class="button">
-            <div class='image'>
-              <img src="../assets/icons/email.png" />
-            </div>
-            <p><router-link to="/users">Users</router-link></p>
-          </div>
         </div>
       </div>
     </div>
