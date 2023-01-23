@@ -42,6 +42,8 @@
 </template>
 
 <script>
+import {Logout} from "@/lib";
+
 export default {
   data() {
     return {
@@ -57,12 +59,8 @@ export default {
       navMenu.classList.toggle('active');
     },
     Logout() {
-      const states = ["access", "refresh", "email", "isAuthenticated"];
-      states.forEach((state) => {
-        localStorage.removeItem(state)
-      })
-      this.$store.commit('resetState')
-    },
+      Logout()
+    }
   },
 };
 

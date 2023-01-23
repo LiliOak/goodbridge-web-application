@@ -31,3 +31,11 @@ export async function GetUser(email) {
     const response = await axios.post("/api/retrieve_user/", {'email': email})
     return response.data
 }
+
+export async function Logout() {
+      const states = ["access", "refresh", "email", "isAuthenticated"];
+      states.forEach((state) => {
+        localStorage.removeItem(state)
+      })
+      store.commit('resetState')
+}
