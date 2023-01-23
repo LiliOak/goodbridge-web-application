@@ -78,11 +78,16 @@ class Location(models.Model):
         unique=True
     )
 
+    def __str__(self):
+        return self.location
+
+
 class SocialValue(models.Model):
-    social_value_name = models.CharField(max_length=128)
+    social_value_name = models.CharField(max_length=128, unique=True)
 
     def __str__(self):
         return self.social_value_name
+
 
 class User(models.Model):
     user = models.OneToOneField(CustomUser, on_delete=models.CASCADE)
@@ -96,46 +101,70 @@ class User(models.Model):
     def __str__(self):
         return f"{self.firstname} {self.surname}"
 
+
 class Freelancer(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, unique=True)
     # company = models.CharField(max_length=256)
     # hourly_rate = models.DecimalField(max_digits=10, decimal_places=2)
     # cv = models.FileField(upload_to='')
 
+
 class Outsourcer(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, unique=True)
-    freelancers = models.ManyToManyField(Freelancer)
     social_values = models.ManyToManyField(SocialValue)
 
+
 class UserJob(models.Model):
-    user_job_name = models.CharField(max_length=128)
-    users = models.ManyToManyField(User)
+    user_job_name = models.CharField(max_length=128, unique=True)
 
     def __str__(self):
         return self.user_job_name
+
 
 class JobPost(models.Model):
     outsourcer = models.ForeignKey(Outsourcer, on_delete=models.CASCADE)
     title = models.CharField(max_length=256, default="DEFAULT")
     work_type = models.CharField(max_length=256, help_text="Type of work")
-    location = models.OneToOneField(Location, on_delete=models.CASCADE)
+    location = models.ForeignKey(Location, on_delete=models.CASCADE)
     hourly_rate = models.DecimalField(max_digits=10, decimal_places=2)
     description = models.TextField(blank=False)
     created_at = models.DateTimeField(auto_now_add=True)
-    applicants = models.ManyToManyField(UserJob)
+    roles = models.ManyToManyField(UserJob)
+
 
 class Skill(models.Model):
-    skill_name = models.CharField(max_length=128)
+    skill_name = models.CharField(max_length=128, unique=True)
     user_job = models.ForeignKey(UserJob, on_delete=models.CASCADE)
 
     def __str__(self):
         return self.skill_name
+
+
+class WorkMatch(models.Model):
+    freelancer = models.ForeignKey(Freelancer, on_delete=models.CASCADE)
+    outsourcer= models.ForeignKey(Outsourcer, on_delete=models.CASCADE)
+    job_post = models.ForeignKey(JobPost, on_delete=models.CASCADE)
+
+
+class SkillSet(models.Model):
+    STATUSES = (
+        ("FREE", 'Freelancer'),
+        ("OUT", 'Outsourcer'),
+    )
+
+    user_id = models.ForeignKey(User, on_delete=models.CASCADE)
+    user_status = models.CharField(max_length=20, choices=STATUSES, default='FREE')
+    user_job = models.ForeignKey(UserJob, on_delete=models.CASCADE)
+    skill = models.ForeignKey(Skill, on_delete=models.CASCADE)
+    required = models.BooleanField(verbose_name='Required')
 
 # Many-to-many relationships
 
 # This is the only many-to-many relationship that had to be separated in a different table.
 # All the others were implemented by adding a m-to-m field
 
+
 class FriendMatch(models.Model):
-    user1 = models.OneToOneField(User, primary_key=True, on_delete=models.CASCADE, related_name='user1')
+    id = models.AutoField(primary_key=True)
+    user1 = models.OneToOneField(User, on_delete=models.CASCADE, related_name='user1')
     user2 = models.OneToOneField(User, on_delete=models.CASCADE, related_name='user2')
