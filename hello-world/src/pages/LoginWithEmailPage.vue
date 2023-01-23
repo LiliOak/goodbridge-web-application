@@ -42,19 +42,23 @@ export default {
     async submitForm() {
       axios.defaults.headers.common['Authorization'] = ''
       localStorage.removeItem("access")
+      localStorage.setItem("isAuthenticated", JSON.parse('false'))
 
       const formData = {
           email: this.email,
           password: this.password,
         }
-      axios.post("api/login/", formData)
+      await axios.post("api/login/", formData)
           .then(response => {
-            console.log(response)
             const access = response.data.access
             const refresh = response.data.refresh
+            if (access !== '') {
+              localStorage.setItem("isAuthenticated", JSON.parse('true'))
+            }
 
             this.$store.commit('setAccess', access)
             this.$store.commit('setRefresh', refresh)
+            this.$store.commit('setAuth', true)
 
             axios.defaults.headers.common['Authorization'] = "JWT " + access
             localStorage.setItem("access", access)

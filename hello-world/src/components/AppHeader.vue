@@ -11,20 +11,25 @@
                           </a>
                       </li>
                       <li class="nav-item custom-header-li">
-                          <a href="/about-us">
+                          <a href="">
                             <font-awesome-icon class='icon' icon="fa-solid fa-circle-info" /><router-link to="/about">About-Us</router-link>
                           </a>
                       </li>
                       <li class="nav-item custom-header-li">
-                          <a href="/How it Works">
+                          <a href="">
                             <font-awesome-icon class='icon' icon="fa-solid fa-question" /><router-link to="/howItWorks">How-It-Works</router-link>
                           </a>
                       </li>
 
                       <li class="nav-item custom-header-li">
-                          <a href="/contact Us">
+                          <a href="">
                             <font-awesome-icon class='icon' icon="fa-solid fa-envelope" /><router-link to="/contactUs">Contact-Us</router-link>
                           </a>
+                      </li>
+                      <li class="nav-item custom-header-li" v-if="isAuthenticated">
+                        <a href="">
+                          <font-awesome-icon class='icon' icon="fa-solid fa-sign-out" /><router-link to="/" @click="Logout">Log out</router-link>
+                        </a>
                       </li>
                   </ul>
                   <div v-on:click="toggleMenu" class="hamburger">
@@ -38,6 +43,11 @@
 
 <script>
 export default {
+  data() {
+    return {
+      isAuthenticated: localStorage.getItem("isAuthenticated"),
+    }
+  },
   methods: {
     toggleMenu() {
       const hamburger = document.querySelector('.hamburger');
@@ -45,6 +55,13 @@ export default {
 
       hamburger.classList.toggle('active');
       navMenu.classList.toggle('active');
+    },
+    Logout() {
+      const states = ["access", "refresh", "email", "isAuthenticated"];
+      states.forEach((state) => {
+        localStorage.removeItem(state)
+      })
+      this.$store.commit('resetState')
     },
   },
 };

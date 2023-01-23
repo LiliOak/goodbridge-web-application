@@ -1,6 +1,6 @@
 <template>
-  <AppHeader></AppHeader>
-  <router-view />
+  <AppHeader :key="headerKey"></AppHeader>
+  <router-view :forceRerender="forceRerender" />
   <AppFooter></AppFooter>
 </template>
 
@@ -11,6 +11,11 @@ import AppFooter from './components/AppFooter';
 import axios from "axios";
 export default {
   name: 'App',
+  data() {
+    return {
+      headerKey: 0,
+    }
+  },
   components: {
     AppHeader,
     AppFooter,
@@ -38,7 +43,6 @@ export default {
       }
       axios.post("/api/login/refresh/", accessData)
           .then(response => {
-            console.log(response)
             const access = response.data.access
             localStorage.setItem("access", access)
             this.$store.commit('setAccess', access)
@@ -46,6 +50,9 @@ export default {
           .catch(error => {
             console.log(error)
           })
+    },
+    forceRerender() {
+      this.headerKey += 1;
     }
   }
 };
