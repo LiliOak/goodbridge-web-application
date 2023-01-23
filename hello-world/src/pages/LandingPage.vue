@@ -2,6 +2,11 @@
     <div class="hello">
       <h1>Hello {{ received_user.firstname }}, you are logged in!</h1> 
       <br>
+      <div class="button"><h2><Router-Link to="/login/email/Goodfriend">GoodFriends Form</Router-Link></h2></div>
+      <br>
+      <div class="button"><h2><Router-Link to="/login/email/Goodwork">GoodWork Form</Router-Link></h2></div>
+      <br>
+      <div class="button"><h2><Router-Link to="/login/email/GoodworkGoodfriend">GoodWork & GoodFriends</Router-Link></h2></div>
     </div>
 
   </template>
@@ -29,6 +34,27 @@
   a {
     color: #42b983;
   }
+  .button
+{
+  display: flex;
+  margin: 0 auto;
+  background:#F9680A;
+  border-radius: 10px;
+  width: 350px;
+  height: 50px;
+  padding:0.5em;
+  text-align: center;
+  position:relative;
+}
+    h2 {
+      font-weight: bold;
+      vertical-align: center;
+      text-align: center;
+      margin-top: auto;
+      margin-bottom: auto;
+      margin-left: auto;
+      margin-right: auto;
+    }
   </style>
 
 <script>

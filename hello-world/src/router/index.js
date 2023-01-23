@@ -6,6 +6,7 @@ import UsersPage from '@/pages/UsersPage';
 import LoginWithEmailPage from '@/pages/LoginWithEmailPage';
 import UserInfoPage from '@/pages/UserInfoPage';
 import LandingPage from '@/pages/LandingPage';
+import GoodFriendPage from '@/pages/GoodFriendPage';
 
 export default createRouter({
   history: createWebHistory(),
@@ -44,6 +45,11 @@ export default createRouter({
       path: '/landing_page',
       name: 'LandingPage',
       component: LandingPage
+    },
+    {
+      path:'/login/email/goodfriend',
+      name:'GoodFriendPage',
+      component:GoodFriendPage
     }
   ],
 });
