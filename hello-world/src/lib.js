@@ -12,8 +12,8 @@ export function Login(props, routeTo) {
               store.commit('setRefresh', refresh)
 
               axios.defaults.headers.common['Authorization'] = "JWT " + access
-              if (!access) {
-                  localStorage.setItem("isAuthenticated", JSON.parse('false'));
+              if (access) {
+                  localStorage.setItem("isAuthenticated", JSON.parse('true'));
               }
 
               localStorage.setItem("access", access)
