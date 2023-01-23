@@ -7,7 +7,7 @@
       <div class="container">
         <div class="row text-row">
           <h2>Login</h2>
-          <h3>Or sign up <a href="/signup">here</a></h3>
+          <h3>Or sign up here</h3>
         </div>
         <div class="row buttons-row">
           <div class="button">
