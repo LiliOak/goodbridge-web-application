@@ -29,7 +29,6 @@ export default {
     else {
       axios.defaults.headers.common['Authorization'] = ''
     }
-    localStorage.removeItem('email')
   },
   mounted() {
     setInterval(() => {
