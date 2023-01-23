@@ -5,6 +5,7 @@ import SignupPage from '@/pages/SignupPage';
 import LoginWithEmailPage from '@/pages/LoginWithEmailPage';
 import UserInfoPage from '@/pages/UserInfoPage';
 import LandingPage from '@/pages/LandingPage';
+import MyProfileBasic from '@/pages/MyProfileBasicPage';
 
 export default createRouter({
   history: createWebHistory(),
@@ -38,6 +39,11 @@ export default createRouter({
       path: '/landing_page',
       name: 'LandingPage',
       component: LandingPage
+    },
+    {
+      path: '/my_profile_basic',
+      name: 'MyProfileBasic',
+      component: MyProfileBasic
     }
   ],
 });
