@@ -33,15 +33,7 @@
   </template>
 
   <style scoped>
-  body {
-    margin: 0;
-    padding: 0;
 
-  }
-
-  ul{
-    list-style: none;
-  }
   .box{
     display: table;
     align-items:center;
@@ -51,6 +43,7 @@
     border-radius: 20px;
     margin-top: 10px;
     margin-bottom: 10px;
+    width: 100%;
   }
 
   /* For when we have profile pictures, this will make it look nice */
@@ -60,19 +53,12 @@
     height: 250px;
     width: 250px;
   }
-  .container{
-    margin: auto;
-    text-align: center;
-  }
 
   table{
     margin: auto;
     text-align: center;
   }
 
-  .box{
-    width: 100%;
-  }
   </style>
 
 <script>
