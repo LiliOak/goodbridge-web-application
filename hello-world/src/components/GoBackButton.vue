@@ -1,10 +1,20 @@
-<template>
-    <div class="box">
-        <router-link to="/">
-            <font-awesome-icon class='icon' icon="fa-solid fa-arrow-left" />
-        </router-link>
-    </div>
+<template lang="html">
+  <div class="box">
+    <button @click="goBack">
+      <font-awesome-icon class='icon' icon="fa-solid fa-arrow-left" />
+    </button>
+  </div>
 </template>
+
+<script>
+  export default {
+    methods: {
+      goBack() {
+        this.$router.go(-1)
+      }
+    }
+  }
+</script>
 
 <style scoped>
     .box {
@@ -20,6 +30,6 @@
         font-size: 40px;
         position: relative;
         top: 4px;
-        color: white;
+
     }
 </style>

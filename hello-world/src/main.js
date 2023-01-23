@@ -1,6 +1,9 @@
 import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router'
+import axios from "axios"
+import store from './store'
+
 /* import the fontawesome core */
 import { library } from '@fortawesome/fontawesome-svg-core'
 
@@ -12,5 +15,5 @@ import { faHouse, faCircleInfo, faQuestion, faEnvelope, faArrowLeft} from '@fort
 
 /* add icons to the library */
 library.add(faHouse, faCircleInfo, faQuestion, faEnvelope, faArrowLeft)
-
-createApp(App).use(router).component('font-awesome-icon', FontAwesomeIcon).mount('#app')
+axios.defaults.baseURL = "http://127.0.0.1:8000"
+createApp(App).use(store).use(router, axios).component('font-awesome-icon', FontAwesomeIcon).mount('#app')
