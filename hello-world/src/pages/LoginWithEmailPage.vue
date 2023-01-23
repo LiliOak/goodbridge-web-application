@@ -30,6 +30,7 @@ import GoBackButton from '@/components/GoBackButton';
 </script>
 <script>
 import axios from "axios";
+import {Login} from "@/lib";
 export default {
   name: 'LogIn',
   data() {
@@ -47,25 +48,7 @@ export default {
           email: this.email,
           password: this.password,
         }
-      axios.post("api/login/", formData)
-          .then(response => {
-            console.log(response)
-            const access = response.data.access
-            const refresh = response.data.refresh
-
-            this.$store.commit('setAccess', access)
-            this.$store.commit('setRefresh', refresh)
-
-            axios.defaults.headers.common['Authorization'] = "JWT " + access
-            localStorage.setItem("access", access)
-            localStorage.setItem("refresh", refresh)
-            localStorage.setItem("email", this.email)
-
-            this.$router.push("/landing_page")
-          })
-          .catch(() => {
-            console.log("Just an error")
-          })
+      Login(formData, '/landing_page')
     }
   }
 }
