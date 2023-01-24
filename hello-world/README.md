@@ -1,4 +1,4 @@
-# client
+# hello-world
 
 ## Project setup
 ```
