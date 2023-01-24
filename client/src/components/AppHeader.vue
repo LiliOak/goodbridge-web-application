@@ -7,28 +7,28 @@
                   <ul class="nav-menu">
                       <li class="nav-item custom-header-li">
                           <a href="">
-                            <font-awesome-icon class='icon' icon="fa-solid fa-house" /><router-link to="/">Home</router-link>
+                            <router-link to="/"><font-awesome-icon class='icon' icon="fa-solid fa-house" />Home</router-link>
                           </a>
                       </li>
                       <li class="nav-item custom-header-li">
                           <a href="">
-                            <font-awesome-icon class='icon' icon="fa-solid fa-circle-info" /><router-link to="/about">About-Us</router-link>
+                            <router-link to="/about"><font-awesome-icon class='icon' icon="fa-solid fa-circle-info" />About-Us</router-link>
                           </a>
                       </li>
                       <li class="nav-item custom-header-li">
                           <a href="">
-                            <font-awesome-icon class='icon' icon="fa-solid fa-question" /><router-link to="/howItWorks">How-It-Works</router-link>
+                            <router-link to="/howItWorks"><font-awesome-icon class='icon' icon="fa-solid fa-question" />How-It-Works</router-link>
                           </a>
                       </li>
 
                       <li class="nav-item custom-header-li">
                           <a href="">
-                            <font-awesome-icon class='icon' icon="fa-solid fa-envelope" /><router-link to="/contactUs">Contact-Us</router-link>
+                            <router-link to="/contactUs"><font-awesome-icon class='icon' icon="fa-solid fa-envelope" />Contact-Us</router-link>
                           </a>
                       </li>
                       <li class="nav-item custom-header-li" v-if="isAuthenticated">
                         <a href="">
-                          <font-awesome-icon class='icon' icon="fa-solid fa-sign-out" /><router-link to="/" @click="Logout">Log out</router-link>
+                          <router-link to="/" @click="Logout"><font-awesome-icon class='icon' icon="fa-solid fa-sign-out" />Log out</router-link>
                         </a>
                       </li>
                   </ul>
@@ -83,7 +83,6 @@ header {
 
 .icon {
   margin-right: 3px;
-  margin-bottom: 3px;
 }
 
 .custom-header-li {
