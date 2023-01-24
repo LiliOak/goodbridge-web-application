@@ -84,6 +84,7 @@ import GoBackButton from '@/components/GoBackButton';
       async logIn() {
         axios.defaults.headers.common['Authorization'] = ''
         localStorage.removeItem("access")
+        localStorage.setItem("isAuthenticated", JSON.parse('false'))
 
         const formData = {
             email: this.email,

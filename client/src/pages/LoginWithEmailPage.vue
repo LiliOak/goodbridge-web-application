@@ -43,11 +43,13 @@ export default {
     async submitForm() {
       axios.defaults.headers.common['Authorization'] = ''
       localStorage.removeItem("access")
+      localStorage.setItem("isAuthenticated", JSON.parse('false'))
 
       const formData = {
           email: this.email,
           password: this.password,
         }
+
       Login(formData, '/landing_page')
     }
   }

@@ -12,10 +12,13 @@ export function Login(props, routeTo) {
               store.commit('setRefresh', refresh)
 
               axios.defaults.headers.common['Authorization'] = "JWT " + access
+              if (access) {
+                  localStorage.setItem("isAuthenticated", JSON.parse('true'));
+              }
 
-                localStorage.setItem("access", access)
-                localStorage.setItem("refresh", refresh)
-                localStorage.setItem("email", props.email)
+              localStorage.setItem("access", access)
+              localStorage.setItem("refresh", refresh)
+              localStorage.setItem("email", props.email)
 
               router.push(routeTo)
             })
@@ -27,4 +30,12 @@ export function Login(props, routeTo) {
 export async function GetUser(email) {
     const response = await axios.post("/api/retrieve_user/", {'email': email})
     return response.data
+}
+
+export async function Logout() {
+      const states = ["access", "refresh", "email", "isAuthenticated"];
+      states.forEach((state) => {
+        localStorage.removeItem(state)
+      })
+      store.commit('resetState')
 }
