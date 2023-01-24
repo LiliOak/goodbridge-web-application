@@ -2,9 +2,6 @@
     <div class="hello">
       <h1>Hello {{ received_user.firstname }}, you are logged in!</h1> 
       <br>
-      <h2>
-        <router-link to="/my_profile">My Profile</router-link>
-      </h2>
     </div>
 
 </template>
