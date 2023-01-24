@@ -37,11 +37,14 @@ export default {
   },
   methods: {
     getAccess() {
+      if (!localStorage.getItem("access")) return;
+
       const accessData = {
         refresh: this.$store.state.refresh
       }
       axios.post("/api/login/refresh/", accessData)
           .then(response => {
+            console.log(response)
             const access = response.data.access
             localStorage.setItem("access", access)
             this.$store.commit('setAccess', access)
