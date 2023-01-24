@@ -49,7 +49,10 @@
                       <li class="nav-item custom-header-li" v-if="isAuthenticated">
                         <a href="">
                           <router-link to="/my_profile">
-                            <font-awesome-icon icon="fa-solid fa-user" /></router-link>
+                            <font-awesome-icon icon="fa-solid fa-user" />
+                            Profile
+                          </router-link>
+                            
                         </a>
                       </li>
                   </ul>
