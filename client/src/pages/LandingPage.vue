@@ -7,7 +7,7 @@
       </h2>
     </div>
 
-  </template>
+</template>
 
 
   <style scoped>
@@ -43,8 +43,11 @@
               received_user: ''
           }
       },
-      methods: {
-        async getUser(){
+    props: ['forceRerender'],
+    methods: {
+      async getUser(){
+        const isAuthenticated = localStorage.getItem("isAuthenticated")
+        if (isAuthenticated) {
           try {
             this.user_email = localStorage.getItem("email")
             GetUser(this.user_email).then(response => {
@@ -54,9 +57,11 @@
             console.log(error);
           }
         }
-      },
+      }
+    },
     created(){
+      this.forceRerender()
       this.getUser();
-    }
+    },
   }
 </script>
