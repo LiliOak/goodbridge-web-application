@@ -2,8 +2,9 @@ import axios from "axios";
 import store from '@/store/index.js';
 import router from '@/router/index.js'
 
-export function Login(props, routeTo) {
-    axios.post("api/login/", props)
+export async function Login(props, routeTo) {
+    let errors = null;
+    await axios.post("api/login/", props)
         .then(response => {
               const access = response.data.access
               const refresh = response.data.refresh
@@ -23,8 +24,9 @@ export function Login(props, routeTo) {
               router.push(routeTo)
             })
             .catch(error => {
-              console.log(error)
+              errors = error.response.data.detail;
             })
+    return errors;
 }
 
 export async function GetUser(email) {
