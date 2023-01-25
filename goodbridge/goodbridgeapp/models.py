@@ -95,7 +95,7 @@ class User(models.Model):
     surname = models.CharField(max_length=128)
     location = models.ForeignKey(Location, on_delete=models.CASCADE)
     timezone = TimeZoneField(default='UTC', choices=[(tz, tz) for tz in pytz.all_timezones])
-    time_diff_tolerance = models.TimeField(auto_now=False, auto_now_add=False, help_text="The allowable matching time difference")
+    time_diff_tolerance = models.TimeField(auto_now=False, null=True, auto_now_add=False, help_text="The allowable matching time difference")
     values = models.ManyToManyField(SocialValue)
 
     def __str__(self):

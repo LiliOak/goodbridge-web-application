@@ -37,14 +37,12 @@ class RetrieveUserView(APIView):
         user_email = request.data.get('email')
         custom_user = CustomUser.objects.get(email=user_email)
         user = User.objects.get(user=custom_user)
-        dict_user = model_to_dict(user, fields=('id', 'firstname', 'surname', 'time_diff_tolerance', 'timezone', 'location'))
+        dict_user = model_to_dict(user, fields=('id', 'firstname', 'surname', 'timezone', 'location'))
 
         timezone = dict_user.get('timezone')
         dict_user['timezone'] = str(timezone)
         location_id = dict_user.get('location')
         dict_user['location'] = Location.objects.get(id=location_id).location
-        time_difference = dict_user.get('time_diff_tolerance')
-        dict_user['time_diff_tolerance'] = str(time_difference)
 
         return Response(dict_user)
 
