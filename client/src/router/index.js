@@ -6,13 +6,14 @@ import LoginWithEmailPage from '@/pages/LoginWithEmailPage';
 import UserInfoPage from '@/pages/UserInfoPage';
 import LandingPage from '@/pages/LandingPage';
 import ContactUsPage from '@/pages/ContactUsPage';
+import MyProfilePage from '@/pages/MyProfilePage';
 
 function checkAuthentication(to, from, next) {
   const isAuthenticated = localStorage.getItem("isAuthenticated")
   if (isAuthenticated) {
     next()
   }
-  else { next('/') }
+  else { next('/')}
 }
 
 function beforeEnterHome(to, from, next) {
@@ -58,11 +59,22 @@ export default createRouter({
       name: 'LandingPage',
       component: LandingPage,
       beforeEnter: checkAuthentication,
+<<<<<<< client/src/router/index.js
     },
     {
       path: '/contact_us',
       name: 'ContactUsPage',
       component: ContactUsPage,
+=======
+
+    },
+    {
+      path: '/my_profile',
+      name: 'MyProfilePage',
+      component: MyProfilePage,
+      beforeEnter: checkAuthentication,
+
+>>>>>>> client/src/router/index.js
     }
   ],
 });
