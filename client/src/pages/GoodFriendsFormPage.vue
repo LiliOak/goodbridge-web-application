@@ -2,18 +2,7 @@
   <h1>GoodFriends Form</h1>
     <div class="container">  
       <form>
-        <div>
-          <label for="name">First Name:</label>
-          <input type="text" v-model="firstname" placeholder="Firstname" />
-        </div>
-        <div>
-          <label for="name">Surname:</label>
-          <input type="text" v-model="surname" placeholder="Surname" />
-        </div>
-        <div>
-          <label for="email">E-mail Address:</label>
-          <input type="email" v-model="email" placeholder="Email" />
-        </div>
+        
         <div>
           <label for="currentEmployment">Choose your Employment Status:</label>
           <select v-model="selectedStatus">
@@ -24,6 +13,7 @@
             <option>Unemployed</option>
           </select><br>
         </div>
+
         <div>
           <label for="location">Choose your Location:</label>
           <select v-model="selectedLocation">
@@ -66,7 +56,7 @@
         </div>
         <div>
           <label for="value">Choose your most important value:</label>
-          <select v-model="selectedValue">
+          <select v-model="selectedValue" >
             <option disabled value="" id="value">Please select one</option>
             <option>Feminism</option>
             <option>Homelessness</option>
@@ -104,6 +94,9 @@
   }
   </script>
   <style scoped>
+  h1{
+    padding-top: 3rem;
+  }
   form {
     display: flex;
     flex-direction: column;
@@ -111,6 +104,7 @@
     align-items: center;
     width: 350px;
     padding: 10px;
+    height: 500px;
     
   }
   input {
@@ -158,6 +152,7 @@
   option{
     text-align: center;
   }
+
   
 </style>
 

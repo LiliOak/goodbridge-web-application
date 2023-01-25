@@ -148,6 +148,7 @@ background-color: #F5EAE7;
 @media(max-width:767px) {
 .hamburger {
   display: block;
+  z-index: 10000;
 }
 
 .hamburger.active .bar:nth-child(2) {
@@ -182,6 +183,5 @@ background-color: #F5EAE7;
   display: block;
 }
 }
-
 
 </style>

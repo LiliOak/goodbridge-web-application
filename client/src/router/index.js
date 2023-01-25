@@ -5,6 +5,7 @@ import SignupPage from '@/pages/SignupPage';
 import LoginWithEmailPage from '@/pages/LoginWithEmailPage';
 import UserInfoPage from '@/pages/UserInfoPage';
 import LandingPage from '@/pages/LandingPage';
+import GoodFriendsFormPage from '@/pages/GoodFriendsFormPage'
 
 function checkAuthentication(to, from, next) {
   const isAuthenticated = localStorage.getItem("isAuthenticated")
@@ -56,6 +57,12 @@ export default createRouter({
       path: '/landing_page',
       name: 'LandingPage',
       component: LandingPage,
+      beforeEnter: checkAuthentication,
+    },
+    {
+      path: '/goodfriends_form',
+      name: 'GoodfriendsFormPage',
+      component: GoodFriendsFormPage,
       beforeEnter: checkAuthentication,
     }
   ],

@@ -2,9 +2,9 @@
     <div class="hello">
       <h1>Hello {{ received_user.firstname }}, you are logged in!</h1> 
       <br>
-      <div class="button"><h2><Router-Link to="/login/email/Goodfriend">GoodFriends Form</Router-Link></h2></div>
+      <div class="button"><h2><Router-Link to="/goodfriends_form">GoodFriends Form</Router-Link></h2></div>
       <br>
-      <div class="button"><h2><Router-Link to="/login/email/Goodwork">GoodWork Form</Router-Link></h2></div>
+      <div class="button"><h2><Router-Link to="/goodworks_form">GoodWork Form</Router-Link></h2></div>
       <br>
       <div class="button"><h2><Router-Link to="/login/email/GoodworkGoodfriend">GoodWork & GoodFriends</Router-Link></h2></div>
     </div>
