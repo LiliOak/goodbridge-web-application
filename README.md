@@ -50,7 +50,6 @@ create database goodbridge;
 7. Check if `goodbridge` is present again.
 8. Open your application terminal and run:
 ```
-python manage.py migrate
-python manage.py makemigrations
+python manage.py makemigrations goodbridgeapp
 python manage.py migrate
 ```

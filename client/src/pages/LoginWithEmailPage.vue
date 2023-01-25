@@ -16,6 +16,12 @@
             <label for="password1">Password:</label>
             <input type="password" id="password1" name="password1" v-model="password"><br><br>
 
+            <div id="errors">
+              <li v-for="error in errors" v-bind:key="error">
+                {{ error }}
+              </li>
+            </div>
+
             <input type="submit" value="Login">
           </form>
           
@@ -30,42 +36,27 @@ import GoBackButton from '@/components/GoBackButton';
 </script>
 <script>
 import axios from "axios";
+import {Login} from "@/lib";
 export default {
   name: 'LogIn',
   data() {
     return {
       email: '',
-      password: ''
+      password: '',
+      errors: {}
     }
   },
   methods: {
     async submitForm() {
       axios.defaults.headers.common['Authorization'] = ''
       localStorage.removeItem("access")
+      localStorage.setItem("isAuthenticated", JSON.parse('false'))
 
       const formData = {
           email: this.email,
           password: this.password,
         }
-      axios.post("api/login/", formData)
-          .then(response => {
-            console.log(response)
-            const access = response.data.access
-            const refresh = response.data.refresh
-
-            this.$store.commit('setAccess', access)
-            this.$store.commit('setRefresh', refresh)
-
-            axios.defaults.headers.common['Authorization'] = "JWT " + access
-            localStorage.setItem("access", access)
-            localStorage.setItem("refresh", refresh)
-            localStorage.setItem("email", this.email)
-
-            this.$router.push("/landing_page")
-          })
-          .catch(() => {
-            console.log("Just an error")
-          })
+      this.errors = [await Login(formData, '/landing_page')]
     }
   }
 }
@@ -86,27 +77,10 @@ input{
   display: inline-block;
   
 }
-
-.button {
-  display: flex;
-  margin: 0 auto;
-  width: 500px;
-  height: 250px;
-  background: #F9680A;
-  border-radius: 10px;
-  margin-top: 20px;
-  justify-content: left;
+#errors {
+  display: inline-block;
+  text-align: left;
 }
-
-.image {
-  width: 30px;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  margin: 0 15px;
-
-}
-
 img {
 max-width: 100%;
 max-height: 100%;

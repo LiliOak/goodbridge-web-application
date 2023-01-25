@@ -18,7 +18,7 @@
           <label for="password2">Confirm Password:</label>
           <input type="password" id="password2" name="password2" v-model="password2"><br><br>
 
-          <div>
+          <div id="errors">
               <li v-for="error in errors" v-bind:key="error">
                 {{ error }}
               </li>
@@ -37,6 +37,7 @@ import GoBackButton from '@/components/GoBackButton';
 
 <script>
   import axios from "axios";
+  import {Login} from "@/lib";
   export default {
     name: 'SignUp',
     data() {
@@ -70,7 +71,12 @@ import GoBackButton from '@/components/GoBackButton';
               this.logIn()
             })
             .catch(error => {
-              this.errors = error.response.data.non_field_errors
+              this.errors = error.response.data.email ? error.response.data.email : error.response.data.non_field_errors;
+              Object.keys(this.errors).forEach(key => {
+                let value = this.errors[key];
+                value = value ? value[0].toUpperCase() + value.slice(1) : "";
+                this.errors[key] = value;
+              })
               this.clear()
               console.log(this.errors)
             })
@@ -83,29 +89,14 @@ import GoBackButton from '@/components/GoBackButton';
       async logIn() {
         axios.defaults.headers.common['Authorization'] = ''
         localStorage.removeItem("access")
+        localStorage.setItem("isAuthenticated", JSON.parse('false'))
 
         const formData = {
             email: this.email,
             password: this.password,
           }
 
-        axios.post("api/login/", formData)
-            .then(response => {
-              const access = response.data.access
-              const refresh = response.data.refresh
-
-              this.$store.commit('setAccess', access)
-              this.$store.commit('setRefresh', refresh)
-
-              axios.defaults.headers.common['Authorization'] = "JWT " + access
-              localStorage.setItem("access", access)
-              localStorage.setItem("refresh", refresh)
-
-              this.$router.push("/info")
-            })
-            .catch(error => {
-              console.log(error)
-            })
+        Login(formData, '/info')
       }
     }
   }
@@ -127,24 +118,10 @@ input{
   display: inline-block;
 
 }
-
-
-.button {
-  display: flex;
-  margin: 0 auto;
-  width: 200px;
-  height: 50px;
-  background: #F9680A;
-  border-radius: 10px;
-  margin-top: 25px;
-  justify-content: center;
+#errors{
+  display: inline-block;
+  text-align: left;
 }
-
-.button:first-child {
-  margin-top: 50px;
-}
-
-
 .button>p {
   font-size: 20px;
   position: relative;

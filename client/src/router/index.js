@@ -2,11 +2,25 @@ import { createRouter, createWebHistory } from 'vue-router';
 import MainPage from '@/pages/MainPage';
 import LoginPage from '@/pages/LoginPage';
 import SignupPage from '@/pages/SignupPage';
-import UsersPage from '@/pages/UsersPage';
 import LoginWithEmailPage from '@/pages/LoginWithEmailPage';
 import UserInfoPage from '@/pages/UserInfoPage';
 import LandingPage from '@/pages/LandingPage';
-import GoodFriendPage from '@/pages/GoodFriendPage';
+
+function checkAuthentication(to, from, next) {
+  const isAuthenticated = localStorage.getItem("isAuthenticated")
+  if (isAuthenticated) {
+    next()
+  }
+  else { next('/') }
+}
+
+function beforeEnterHome(to, from, next) {
+  const isAuthenticated = localStorage.getItem("isAuthenticated")
+  if (isAuthenticated) {
+    next('/landing_page')
+  }
+  else { next() }
+}
 
 export default createRouter({
   history: createWebHistory(),
@@ -15,6 +29,7 @@ export default createRouter({
       path: '/',
       name: 'MainPage',
       component: MainPage,
+      beforeEnter: beforeEnterHome,
     },
     {
       path: '/login',
@@ -27,29 +42,21 @@ export default createRouter({
       component: SignupPage,
     },
     {
-      path: '/users',
-      name: 'UsersPage',
-      component: UsersPage
-    },
-    {
       path: '/login/email',
       name: 'LoginWithEmailPage',
-      component: LoginWithEmailPage
+      component: LoginWithEmailPage,
     },
     {
       path: '/info',
       name: 'UserInfoPage',
-      component: UserInfoPage
+      component: UserInfoPage,
+      beforeEnter: checkAuthentication
     },
     {
       path: '/landing_page',
       name: 'LandingPage',
-      component: LandingPage
-    },
-    {
-      path:'/login/email/goodfriend',
-      name:'GoodFriendPage',
-      component:GoodFriendPage
+      component: LandingPage,
+      beforeEnter: checkAuthentication,
     }
   ],
 });

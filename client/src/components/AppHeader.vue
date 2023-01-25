@@ -7,24 +7,29 @@
                   <ul class="nav-menu">
                       <li class="nav-item custom-header-li">
                           <a href="">
-                            <font-awesome-icon class='icon' icon="fa-solid fa-house" /><router-link to="/">Home</router-link>
+                            <router-link to="/"><font-awesome-icon class='icon' icon="fa-solid fa-house" />Home</router-link>
                           </a>
                       </li>
                       <li class="nav-item custom-header-li">
-                          <a href="/about-us">
-                            <font-awesome-icon class='icon' icon="fa-solid fa-circle-info" /><router-link to="/about">About-Us</router-link>
+                          <a href="">
+                            <router-link to="/about"><font-awesome-icon class='icon' icon="fa-solid fa-circle-info" />About-Us</router-link>
                           </a>
                       </li>
                       <li class="nav-item custom-header-li">
-                          <a href="/How it Works">
-                            <font-awesome-icon class='icon' icon="fa-solid fa-question" /><router-link to="/howItWorks">How-It-Works</router-link>
+                          <a href="">
+                            <router-link to="/howItWorks"><font-awesome-icon class='icon' icon="fa-solid fa-question" />How-It-Works</router-link>
                           </a>
                       </li>
 
                       <li class="nav-item custom-header-li">
-                          <a href="/contact Us">
-                            <font-awesome-icon class='icon' icon="fa-solid fa-envelope" /><router-link to="/contactUs">Contact-Us</router-link>
+                          <a href="">
+                            <router-link to="/contactUs"><font-awesome-icon class='icon' icon="fa-solid fa-envelope" />Contact-Us</router-link>
                           </a>
+                      </li>
+                      <li class="nav-item custom-header-li" v-if="isAuthenticated">
+                        <a href="">
+                          <router-link to="/" @click="Logout"><font-awesome-icon class='icon' icon="fa-solid fa-sign-out" />Log out</router-link>
+                        </a>
                       </li>
                   </ul>
                   <div v-on:click="toggleMenu" class="hamburger">
@@ -37,7 +42,14 @@
 </template>
 
 <script>
+import {Logout} from "@/lib";
+
 export default {
+  data() {
+    return {
+      isAuthenticated: localStorage.getItem("isAuthenticated"),
+    }
+  },
   methods: {
     toggleMenu() {
       const hamburger = document.querySelector('.hamburger');
@@ -46,6 +58,9 @@ export default {
       hamburger.classList.toggle('active');
       navMenu.classList.toggle('active');
     },
+    Logout() {
+      Logout()
+    }
   },
 };
 
@@ -68,7 +83,6 @@ header {
 
 .icon {
   margin-right: 3px;
-  margin-bottom: 3px;
 }
 
 .custom-header-li {

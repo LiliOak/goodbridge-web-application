@@ -1,15 +1,9 @@
-from django.shortcuts import redirect
-from rest_framework.parsers import JSONParser
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from django.views.decorators.csrf import csrf_exempt
 from django.http import HttpResponse, JsonResponse
-from django.core import serializers
 from django.forms.models import model_to_dict
 from .serializers import UserGetSerializer, UserCreateSerializer, UserAuthSerializer
 from .models import User, CustomUser, Location
-import json
-
 import json
 import pytz
 
@@ -33,28 +27,6 @@ class RegisterUserInfoView(APIView):
         serializer.is_valid(raise_exception=True)
         serializer.save()
         return JsonResponse(serializer.data)
-
-@csrf_exempt
-def users(request):
-    if request.method == 'GET':
-        # get all the tasks
-        users = User.objects.all()
-        # serialize the task data
-        serializer = UserGetSerializer(users, context={'request': request}, many=True)
-        # return a Json response
-        return JsonResponse(serializer.data, safe=False)
-    elif request.method == 'POST':
-        # parse the incoming information
-        data = JSONParser().parse(request)
-        serializer = UserCreateSerializer(data=data, context={'request': request})
-        # check if the sent information is okay
-        if serializer.is_valid():
-            # if okay, save it on the database
-            serializer.save()
-            # provide a Json Response with the data that was saved
-            return JsonResponse(serializer.data, status=201)
-            # provide a Json Response with the necessary error information
-        return JsonResponse(serializer.errors, status=201)
 
 
 def index(request):

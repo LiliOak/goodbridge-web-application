@@ -9,7 +9,7 @@
       <div class="button"><h2><Router-Link to="/login/email/GoodworkGoodfriend">GoodWork & GoodFriends</Router-Link></h2></div>
     </div>
 
-  </template>
+</template>
 
 
   <style scoped>
@@ -58,7 +58,7 @@
   </style>
 
 <script>
-  import axios from 'axios'
+  import {GetUser} from '@/lib'
   export default {
     data() {
           return {
@@ -66,21 +66,25 @@
               received_user: ''
           }
       },
-      methods: {
-        async getUser(){
+    props: ['forceRerender'],
+    methods: {
+      async getUser(){
+        const isAuthenticated = localStorage.getItem("isAuthenticated")
+        if (isAuthenticated) {
           try {
             this.user_email = localStorage.getItem("email")
-      
-            axios.post("/api/retrieve_user/", {'email': this.user_email}).then(response => {
-              this.received_user = response.data;
+            GetUser(this.user_email).then(response => {
+              this.received_user = response
             })
           } catch(error){
             console.log(error);
           }
         }
-      },
+      }
+    },
     created(){
+      this.forceRerender()
       this.getUser();
-    }
+    },
   }
 </script>

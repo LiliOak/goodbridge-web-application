@@ -42,6 +42,10 @@
 <script>
 export default {
   name: 'MainPage',
+  props: ['forceRerender'],
+  created() {
+    this.forceRerender()
+  }
 };
 </script>
 
