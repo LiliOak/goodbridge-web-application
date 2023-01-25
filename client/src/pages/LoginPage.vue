@@ -7,32 +7,32 @@
       <div class="container">
         <div class="row text-row">
           <h2>Login</h2>
-          <h3>Or sign up <a href="/signup">here</a></h3>
+          <h3>Or sign up <a href="/signup" style="text-decoration: none;">here</a></h3>
         </div>
         <div class="row buttons-row">
           <div class="button">
             <div class='image'>
               <img src="../assets/icons/google.png" />
             </div>
-            <p>Login using Google!</p>
+            <p class="login">Login using Google!</p>
           </div>
           <div class="button">
             <div class='image'>
               <img src="../assets/icons/apple.png" />
             </div>
-            <p>Login using Apple!</p>
+            <p class="login">Login using Apple!</p>
           </div>
           <div class="button">
             <div class='image'>
               <img src="../assets/icons/facebook.png" />
             </div>
-            <p>Login using Facebook!</p>
+            <p class="login">Login using Facebook!</p>
           </div>
           <div class="button">
             <div class='image'>
               <img src="../assets/icons/email.png" />
             </div>
-            <p><router-link to="/login/email">Login with Email</router-link></p>
+            <p><router-link to="/login/email" class="login" style="bottom: 4px;">Login with Email!</router-link></p>
           </div>
         </div>
       </div>
@@ -67,7 +67,6 @@ h2 {
   display: flex;
   align-items: center;
   margin: 0 15px;
-
 }
 
 img {
@@ -75,12 +74,14 @@ max-width: 100%;
 max-height: 100%;
 
 }
-.button>p {
+
+.login{
   font-size: 20px;
   position: relative;
   bottom: 7px;
   margin-left: 5px;
   color: white;
+  text-decoration: none;
 }
 
 .top-row {
