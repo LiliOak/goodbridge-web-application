@@ -1,15 +1,9 @@
-from django.shortcuts import redirect
-from rest_framework.parsers import JSONParser
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from django.views.decorators.csrf import csrf_exempt
 from django.http import HttpResponse, JsonResponse
-from django.core import serializers
 from django.forms.models import model_to_dict
 from .serializers import UserGetSerializer, UserCreateSerializer, UserAuthSerializer
 from .models import User, CustomUser, Location
-import json
-
 import json
 import pytz
 
