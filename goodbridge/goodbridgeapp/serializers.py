@@ -4,7 +4,7 @@ import pytz
 from rest_framework import serializers
 from django.core import exceptions
 import django.contrib.auth.password_validation as validators
-from .models import User, Location, CustomUser
+from .models import User, Location, CustomUser, SocialValue
 from django.utils import timezone
 
 
@@ -55,9 +55,15 @@ class UserCreateSerializer(serializers.HyperlinkedModelSerializer):
         timezone_data = validated_data.pop('timezone')
         timezone = pytz.timezone(timezone_data)
         email_data = self.context.get('request').data.get('email')
+
         user_object = CustomUser.objects.get(email=email_data)
         location = Location.objects.get(location=location_data)
         user = User.objects.create(user=user_object, location=location, timezone=timezone, **validated_data)
+
+        social_values = self.context.get('request').data.get('values')
+        for value in social_values:
+            value_object = SocialValue.objects.get(social_value_name=value)
+            user.values.add(value_object.id)
         return user
 
 

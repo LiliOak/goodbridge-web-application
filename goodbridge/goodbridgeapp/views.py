@@ -2,8 +2,9 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from django.http import HttpResponse, JsonResponse
 from django.forms.models import model_to_dict
-from .serializers import UserGetSerializer, UserCreateSerializer, UserAuthSerializer
-from .models import User, CustomUser, Location
+from .serializers import UserCreateSerializer, UserAuthSerializer
+from .models import User, CustomUser, Location, SocialValue
+from django.core import serializers
 import json
 import pytz
 
@@ -16,9 +17,11 @@ class RegisterView(APIView):
         return JsonResponse(serializer.data)
 
 
-class Timezones(APIView):
+class InfoData(APIView):
     def get(self, request):
-        return JsonResponse(json.dumps(pytz.all_timezones), safe=False)
+        values = serializers.serialize("json", SocialValue.objects.all())
+        data = {'timezones': json.dumps(pytz.all_timezones), 'values': values}
+        return JsonResponse(data, safe=False)
 
 
 class RegisterUserInfoView(APIView):

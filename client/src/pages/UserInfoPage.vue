@@ -35,6 +35,10 @@
             </option>
           </select><br>
 
+          <label for="values">Choose your interests</label>
+          <multiselect v-model="selectedValues" :options=values :multiple="true">
+          </multiselect>
+
           <input type="submit" value="Sign Up">
         </form>
       </div>
@@ -43,6 +47,8 @@
 </template>
 <script setup>
 import GoBackButton from '@/components/GoBackButton';
+import Multiselect from 'vue-multiselect';
+
 </script>
 
 <script>
@@ -54,15 +60,23 @@ import GoBackButton from '@/components/GoBackButton';
               firstname: '',
               surname: '',
               selectedLocation: '',
-              timezone: ''
+              timezone: '',
+              values: [],
+              selectedValues: []
           }
       },
       methods: {
-          async getTimezones() {
+          async getInfoData() {
               try {
-                const response = await axios.get('/api/timezones/');
-                this.timezones = response.data;
-                this.timezones = this.timezones.replace(/[["\]]/g, '').split(',')
+                const response = await axios.get('/api/infodata/');
+                let responseValues = JSON.parse(response.data.values);
+
+                Object.keys(responseValues).forEach(key => {
+                  this.values.push(responseValues[key]['fields']['social_value_name'])
+                })
+
+                this.timezones = response.data.timezones;
+                this.timezones = this.timezones.replace(/[["\]]/g, '').split(',');
               } catch (error) {
                   console.log(error);
               }
@@ -77,7 +91,8 @@ import GoBackButton from '@/components/GoBackButton';
               surname: this.surname,
               location: this.selectedLocation,
               timezone: this.timezone,
-              email: email
+              email: email,
+              values: this.selectedValues
             }
             axios.post("/api/userinfo/", formData)
               .then(() => {
@@ -89,8 +104,7 @@ import GoBackButton from '@/components/GoBackButton';
           },
       },
       created() {
-          this.getTimezones();
-
+          this.getInfoData();
       }
   }
 </script>
@@ -108,7 +122,6 @@ label{
 }
 input{
   display: inline-block;
-
 }
 
 .button>p {
@@ -138,7 +151,7 @@ label {
 }
 
 input[type="text"],
-input[type="number"], select {
+input[type="number"], select, multi-select {
   padding: 10px;
   margin-bottom: 20px;
   width: 200px;
