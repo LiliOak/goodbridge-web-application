@@ -7,28 +7,52 @@
                   <ul class="nav-menu">
                       <li class="nav-item custom-header-li">
                           <a href="">
-                            <router-link to="/"><font-awesome-icon class='icon' icon="fa-solid fa-house" />Home</router-link>
+                            <router-link to="/">
+                              <font-awesome-icon class='icon' icon="fa-solid fa-house" />
+                              Home
+                            </router-link>
                           </a>
                       </li>
                       <li class="nav-item custom-header-li">
                           <a href="">
-                            <router-link to="/about"><font-awesome-icon class='icon' icon="fa-solid fa-circle-info" />About-Us</router-link>
+                            <router-link to="/about">
+                              <font-awesome-icon class='icon' icon="fa-solid fa-circle-info" />
+                                About-Us
+                            </router-link>
                           </a>
                       </li>
                       <li class="nav-item custom-header-li">
                           <a href="">
-                            <router-link to="/howItWorks"><font-awesome-icon class='icon' icon="fa-solid fa-question" />How-It-Works</router-link>
+                            <router-link to="/howItWorks">
+                              <font-awesome-icon class='icon' icon="fa-solid fa-question" />
+                              How-It-Works
+                            </router-link>
                           </a>
                       </li>
 
                       <li class="nav-item custom-header-li">
                           <a href="">
-                            <router-link to="/contactUs"><font-awesome-icon class='icon' icon="fa-solid fa-envelope" />Contact-Us</router-link>
+                            <router-link to="/contactUs">
+                              <font-awesome-icon class='icon' icon="fa-solid fa-envelope" />
+                              Contact-Us
+                            </router-link>
                           </a>
                       </li>
                       <li class="nav-item custom-header-li" v-if="isAuthenticated">
                         <a href="">
-                          <router-link to="/" @click="Logout"><font-awesome-icon class='icon' icon="fa-solid fa-sign-out" />Log out</router-link>
+                          <router-link to="/" @click="Logout">
+                            <font-awesome-icon class='icon' icon="fa-solid fa-sign-out" />
+                            Log out
+                          </router-link>
+                        </a>
+                      </li>
+                      <li class="nav-item custom-header-li" v-if="isAuthenticated">
+                        <a href="">
+                          <router-link to="/my_profile">
+                            <font-awesome-icon icon="fa-solid fa-user" />
+                            Profile
+                          </router-link>
+                            
                         </a>
                       </li>
                   </ul>
