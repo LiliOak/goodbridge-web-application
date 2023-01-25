@@ -1,8 +1,5 @@
 <template>
   <body>
-    <div class="row top-row">
-      <GoBackButton />
-    </div>
     <div class="row">
       <div class="container">
         <div class="row text-row">
@@ -46,7 +43,6 @@
   </body>
 </template>
 <script setup>
-import GoBackButton from '@/components/GoBackButton';
 import Multiselect from 'vue-multiselect';
 
 </script>

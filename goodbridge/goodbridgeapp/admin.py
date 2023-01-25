@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 
-from .models import CustomUser, User
+from .models import CustomUser, User, SocialValue
 from .forms import CustomUserCreationForm, CustomUserChangeForm
 
 
@@ -31,7 +31,11 @@ class CustomUserAdmin(BaseUserAdmin):
 class UserAdmin(admin.ModelAdmin):
     list_display = ('user', 'firstname', 'surname', 'location')
 
+class SocialValueAdmin(admin.ModelAdmin):
+    list_display = ('social_value_name',)
+
 
 admin.site.register(User, UserAdmin)
 admin.site.register(CustomUser, CustomUserAdmin)
+admin.site.register(SocialValue, SocialValueAdmin)
 
