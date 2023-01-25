@@ -35,9 +35,6 @@
             </option>
           </select><br>
 
-          <label for="tolerance">Time difference tolerance (between 0h and 12h):</label>
-          <input type="time" id="tolerance" min="00:00" max="12:00" v-model="time_diff_tolerance" required>
-
           <input type="submit" value="Sign Up">
         </form>
       </div>
@@ -57,8 +54,7 @@ import GoBackButton from '@/components/GoBackButton';
               firstname: '',
               surname: '',
               selectedLocation: '',
-              timezone: '',
-              time_diff_tolerance: ''
+              timezone: ''
           }
       },
       methods: {
@@ -81,7 +77,6 @@ import GoBackButton from '@/components/GoBackButton';
               surname: this.surname,
               location: this.selectedLocation,
               timezone: this.timezone,
-              time_diff_tolerance: this.time_diff_tolerance,
               email: email
             }
             axios.post("/api/userinfo/", formData)
