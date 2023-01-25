@@ -23,7 +23,7 @@
 
                       <li class="nav-item custom-header-li">
                           <a href="">
-                            <router-link to="/contactUs"><font-awesome-icon class='icon' icon="fa-solid fa-envelope" />Contact-Us</router-link>
+                            <router-link to="/contact_us"><font-awesome-icon class='icon' icon="fa-solid fa-envelope" />Contact-Us</router-link>
                           </a>
                       </li>
                       <li class="nav-item custom-header-li" v-if="isAuthenticated">
