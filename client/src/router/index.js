@@ -59,22 +59,17 @@ export default createRouter({
       name: 'LandingPage',
       component: LandingPage,
       beforeEnter: checkAuthentication,
-<<<<<<< client/src/router/index.js
     },
     {
       path: '/contact_us',
       name: 'ContactUsPage',
       component: ContactUsPage,
-=======
-
     },
     {
       path: '/my_profile',
       name: 'MyProfilePage',
       component: MyProfilePage,
       beforeEnter: checkAuthentication,
-
->>>>>>> client/src/router/index.js
     }
   ],
 });
