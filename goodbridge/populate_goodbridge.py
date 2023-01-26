@@ -393,7 +393,8 @@ def add_work_match(dictionary):
     freelancer = Freelancer.objects.get(user=corresponding_user)
     work_match = WorkMatch.objects.get_or_create(freelancer=freelancer,
                                                  outsourcer=dictionary["outsourcer"],
-                                                 job_post=dictionary["job_post"])[0]
+                                                 job_post=dictionary["job_post"],
+                                                 status="N/A")[0]
 
     work_match.save()
     return work_match
