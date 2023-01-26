@@ -51,7 +51,7 @@ class UserCreateSerializer(serializers.HyperlinkedModelSerializer):
         fields = ('firstname', 'surname', 'timezone', 'location',)
 
     def create(self, validated_data):
-        location_data = validated_data.pop('location')
+        location_data = validated_data.pop('location').upper().replace(' ', '_')
         timezone_data = validated_data.pop('timezone')
         timezone = pytz.timezone(timezone_data)
         email_data = self.context.get('request').data.get('email')
