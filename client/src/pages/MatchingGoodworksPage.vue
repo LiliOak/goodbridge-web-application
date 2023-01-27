@@ -2,14 +2,14 @@
   <body class="main">
   #TODO add profile picture
     <div class="container">
-      <h3> {{jobpost.title}} </h3>
-      {{jobpost.worktype}}
-      {{jobpost.description}}
-      {{jobpost.hourlyrate}}
-      {{jobpost.location}}
-      Job post uploaded by {{jobpost.outsourcer}} #link to profile
+      <h3> {{job_context_dict.title}} </h3>
+      {{job_context_dict.worktype}}
+      {{job_context_dict.description}}
+      {{job_context_dict.hourly_rate}}
+      {{job_context_dict.location}}
+      Job post uploaded by {{job_context_dict.outsourcer}} #link to profile
       <ul>
-        {% for value in outsourcer_social_values.social_value_id %} #TODO what the fuck Elisabet?????!!!!! Make labels custom? look into this :)
+        {% for value in job_context_dict.outsourcer_social_values.social_value_id %}
         <li>{{value}}</li>
         {% endfor %}
       </ul>
@@ -21,6 +21,5 @@
 </style>
 
 <script>
-
 </script>
 
