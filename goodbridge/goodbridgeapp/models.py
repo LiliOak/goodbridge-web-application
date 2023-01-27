@@ -144,6 +144,7 @@ class WorkMatch(models.Model):
     freelancer = models.ForeignKey(Freelancer, on_delete=models.CASCADE)
     outsourcer = models.ForeignKey(Outsourcer, on_delete=models.CASCADE)
     job_post = models.ForeignKey(JobPost, on_delete=models.CASCADE)
+    status = models.BooleanField(null=True, default=None)
 
 
 class SkillSet(models.Model):
