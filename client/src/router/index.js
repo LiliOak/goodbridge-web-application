@@ -6,6 +6,7 @@ import LoginWithEmailPage from '@/pages/LoginWithEmailPage';
 import UserInfoPage from '@/pages/UserInfoPage';
 import LandingPage from '@/pages/LandingPage';
 import MyProfilePage from '@/pages/MyProfilePage';
+import MatchingGoodworksPage from '@/pages/MatchingGoodworksPage';
 
 function checkAuthentication(to, from, next) {
   const isAuthenticated = localStorage.getItem("isAuthenticated")
@@ -30,7 +31,6 @@ export default createRouter({
       path: '/',
       name: 'MainPage',
       component: MainPage,
-      beforeEnter: beforeEnterHome,
     },
     {
       path: '/login',
@@ -66,6 +66,12 @@ export default createRouter({
       component: MyProfilePage,
       beforeEnter: checkAuthentication,
 
+    },
+    {
+      path: '/matching_goodworks',
+      name: 'MatchingGoodworks',
+      component: MatchingGoodworksPage,
+      beforeEnter: checkAuthentication,
     }
   ],
 });
