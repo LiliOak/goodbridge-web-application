@@ -1,12 +1,8 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 
-<<<<<<< HEAD
-from .models import CustomUser, User, SocialValue
-=======
 from .models import CustomUser, User, Location, SocialValue, Freelancer, Outsourcer, UserJob, JobPost, Skill, WorkMatch, \
     SkillSet, FriendMatch
->>>>>>> main
 from .forms import CustomUserCreationForm, CustomUserChangeForm
 
 
