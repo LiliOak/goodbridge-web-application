@@ -16,6 +16,12 @@
             <label for="password1">Password:</label>
             <input type="password" id="password1" name="password1" v-model="password"><br><br>
 
+            <div id="errors">
+              <li v-for="error in errors" v-bind:key="error">
+                {{ error }}
+              </li>
+            </div>
+
             <input type="submit" value="Login">
           </form>
           
@@ -36,19 +42,21 @@ export default {
   data() {
     return {
       email: '',
-      password: ''
+      password: '',
+      errors: {}
     }
   },
   methods: {
     async submitForm() {
       axios.defaults.headers.common['Authorization'] = ''
       localStorage.removeItem("access")
+      localStorage.setItem("isAuthenticated", JSON.parse('false'))
 
       const formData = {
           email: this.email,
           password: this.password,
         }
-      Login(formData, '/landing_page')
+      this.errors = [await Login(formData, '/landing_page')]
     }
   }
 }
@@ -69,27 +77,10 @@ input{
   display: inline-block;
   
 }
-
-.button {
-  display: flex;
-  margin: 0 auto;
-  width: 500px;
-  height: 250px;
-  background: #F9680A;
-  border-radius: 10px;
-  margin-top: 20px;
-  justify-content: left;
+#errors {
+  display: inline-block;
+  text-align: left;
 }
-
-.image {
-  width: 30px;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  margin: 0 15px;
-
-}
-
 img {
 max-width: 100%;
 max-height: 100%;

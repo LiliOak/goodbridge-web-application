@@ -23,6 +23,14 @@ export default createStore({
         },
         setRefresh(state, refresh) {
             state.refresh = refresh
+        },
+        setAuth(state, value) {
+            state.isAuthenticated = value
+        },
+        resetState(state) {
+            state.access = null;
+            state.refresh = null;
+            state.isAuthenticated = false;
         }
     }
 })

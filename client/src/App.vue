@@ -1,6 +1,6 @@
 <template>
-  <AppHeader></AppHeader>
-  <router-view />
+  <AppHeader :key="headerKey"></AppHeader>
+  <router-view :forceRerender="forceRerender" />
   <AppFooter></AppFooter>
 </template>
 
@@ -11,6 +11,11 @@ import AppFooter from './components/AppFooter';
 import axios from "axios";
 export default {
   name: 'App',
+  data() {
+    return {
+      headerKey: 0,
+    }
+  },
   components: {
     AppHeader,
     AppFooter,
@@ -24,7 +29,6 @@ export default {
     else {
       axios.defaults.headers.common['Authorization'] = ''
     }
-    localStorage.removeItem('email')
   },
   mounted() {
     setInterval(() => {
@@ -33,12 +37,13 @@ export default {
   },
   methods: {
     getAccess() {
+      if (!localStorage.getItem("access")) return;
+
       const accessData = {
         refresh: this.$store.state.refresh
       }
       axios.post("/api/login/refresh/", accessData)
           .then(response => {
-            console.log(response)
             const access = response.data.access
             localStorage.setItem("access", access)
             this.$store.commit('setAccess', access)
@@ -46,6 +51,9 @@ export default {
           .catch(error => {
             console.log(error)
           })
+    },
+    forceRerender() {
+      this.headerKey += 1;
     }
   }
 };

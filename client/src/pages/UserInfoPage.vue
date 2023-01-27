@@ -116,21 +116,6 @@ input{
 
 }
 
-.button {
-  display: flex;
-  margin: 0 auto;
-  width: 200px;
-  height: 50px;
-  background: #F9680A;
-  border-radius: 10px;
-  margin-top: 25px;
-  justify-content: center;
-}
-
-.button:first-child {
-  margin-top: 50px;
-}
-
 .button>p {
   font-size: 20px;
   position: relative;
