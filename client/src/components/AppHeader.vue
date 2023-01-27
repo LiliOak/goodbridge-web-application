@@ -15,7 +15,7 @@
                       </li>
                       <li class="nav-item custom-header-li">
                           <a href="">
-                            <router-link to="/about">
+                            <router-link to="/about-Us">
                               <font-awesome-icon class='icon' icon="fa-solid fa-circle-info" />
                                 About-Us
                             </router-link>

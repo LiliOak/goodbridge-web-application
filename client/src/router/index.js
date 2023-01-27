@@ -59,6 +59,19 @@ export default createRouter({
       name: 'LandingPage',
       component: LandingPage,
       beforeEnter: checkAuthentication,
+    },
+    {
+    path: '/About-Us',
+    name: 'AboutUsPage',
+    component: AboutUsPage,
+    },
+    {
+      path: '/my_profile',
+      name: 'MyProfilePage',
+      component: MyProfilePage,
+      beforeEnter: checkAuthentication,
     }
+
+
   ],
 });
