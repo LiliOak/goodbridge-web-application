@@ -44,7 +44,7 @@
 
 <script>
   import axios from 'axios'
-  import {GetUser} from '@/lib'
+  import {GetUser, fixLocation} from '@/lib'
   export default {
       data() {
           return {
@@ -94,7 +94,7 @@
             this.user_email = localStorage.getItem("email");
             GetUser(this.user_email).then(response => {
                 this.user = response;
-                this.fixUserLocation();
+                this.user.location = fixLocation(this.user.location);
                 this.firstname = this.user.firstname;
                 this.surname = this.user.surname;
                 this.selectedLocation = this.user.location;

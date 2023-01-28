@@ -41,3 +41,9 @@ export async function Logout() {
       })
       store.commit('resetState')
 }
+
+export function fixLocation(location){
+  location = location.toLowerCase();
+  location = location.charAt(0).toUpperCase() + location.slice(1);
+  return location;
+}
