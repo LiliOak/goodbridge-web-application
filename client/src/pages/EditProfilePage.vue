@@ -84,10 +84,6 @@
                 console.log(error)
               })
           },
-          fixUserLocation(){
-            this.user.location = this.user.location.toLowerCase();
-            this.user.location =  this.user.location.charAt(0).toUpperCase() + this.user.location.slice(1)
-          },
           async loadUser(){
             this.user_email = localStorage.getItem("email");
             GetUser(this.user_email).then(response => {
