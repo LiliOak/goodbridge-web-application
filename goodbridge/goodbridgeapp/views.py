@@ -3,7 +3,7 @@ from rest_framework.response import Response
 from django.http import HttpResponse, JsonResponse
 from django.forms.models import model_to_dict
 from .serializers import UserGetSerializer, UserCreateSerializer, UserAuthSerializer
-from .models import User, CustomUser, Location
+from .models import *
 import json
 import pytz
 
@@ -37,15 +37,15 @@ class RetrieveUserView(APIView):
         user_email = request.data.get('email')
         custom_user = CustomUser.objects.get(email=user_email)
         user = User.objects.get(user=custom_user)
-        dict_user = model_to_dict(user, fields=('id', 'firstname', 'surname', 'time_diff_tolerance', 'timezone', 'location'))
+        dict_user = model_to_dict(user, fields=('id', 'firstname', 'surname', 'time_diff_tolerance', 'timezone', 'location', 'values'))
 
-        timezone = dict_user.get('timezone')
-        dict_user['timezone'] = str(timezone)
-        location_id = dict_user.get('location')
-        dict_user['location'] = Location.objects.get(id=location_id).location
-        time_difference = dict_user.get('time_diff_tolerance')
-        dict_user['time_diff_tolerance'] = str(time_difference)
+        dict_user['timezone'] = str(dict_user.get('timezone'))
+        dict_user['location'] = Location.objects.get(id=dict_user.get('location')).location
+        dict_user['time_diff_tolerance'] = str(dict_user.get('time_diff_tolerance'))
 
+        values = [str(value) for value in dict_user.get('values')]
+        dict_user['values'] = str(values)
+        
         return Response(dict_user)
 
 

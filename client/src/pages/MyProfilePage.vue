@@ -27,6 +27,12 @@
             <td>Allowable Time Difference</td>
             <td>{{ user.time_diff_tolerance }}</td>
           </tr>
+          <tr>
+            <td>Values</td>
+            <td>
+              {{ user.values }}
+            </td>
+          </tr>
         </table>
       </div>
     </div>
@@ -74,6 +80,7 @@
           this.user_email = localStorage.getItem("email");
           GetUser(this.user_email).then(response => {
               this.user = response;
+              console.log(this.user.values);
               this.fixUserLocation();
           })
         },
