@@ -81,7 +81,6 @@
           this.user_email = localStorage.getItem("email");
           GetUser(this.user_email).then(response => {
               this.user = response;
-              console.log(this.user.values);
               this.fixUserLocation();
           })
         },
