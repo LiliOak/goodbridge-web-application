@@ -34,6 +34,7 @@
             </td>
           </tr>
         </table>
+        <a href="edit_profile">edit profile</a>
       </div>
     </div>
   </template>
