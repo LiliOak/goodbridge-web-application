@@ -82,3 +82,31 @@ class UserGetSerializer(serializers.HyperlinkedModelSerializer):
         location = Location.objects.get(id=location_id)
         user = User.objects.get(id=id)
         user.location = location
+
+class UserUpdateSerializer(serializers.HyperlinkedModelSerializer):
+    firstname = serializers.CharField()
+    surname = serializers.CharField()
+    location = serializers.CharField()
+    timezone = serializers.CharField()
+
+    class Meta:
+        model = User
+        fields = ('firstname', 'surname', 'timezone', 'location',)
+
+    def update(self, instance, validated_data):
+        
+        instance.firstname = validated_data.get('firstname', instance.firstname)
+        instance.surname = validated_data.get('surname', instance.surname)
+
+        location_data = validated_data.get('location', instance.location)
+        instance.location = Location.objects.get(location=location_data)
+
+        timezone_data = validated_data.get('timezone', instance.timezone)
+        instance.timezone = pytz.timezone(timezone_data)
+
+        instance.save()
+        # email_data = self.context.get('request').data.get('email')
+        # user_object = CustomUser.objects.get(email=email_data)
+        # user.update(firstname=)
+        # user = User.objects.create(user=user_object, location=location, timezone=timezone, time_diff_tolerance=time_diff_data, **validated_data)
+        return instance

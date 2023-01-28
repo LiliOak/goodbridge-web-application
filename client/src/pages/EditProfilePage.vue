@@ -8,7 +8,7 @@
         <div class="row text-row">
           <h1>Edit Profile</h1>
         </div>
-        <form>
+        <form @submit.prevent="submitForm">
           <label for="firstname">First name:</label>
           <input type="text" id="firstname" name="firstname" v-model="firstname"><br>
 
@@ -42,7 +42,7 @@
   </body>
 </template>
 
-<!-- <script>
+<script>
   import axios from 'axios'
   export default {
       data() {
@@ -76,7 +76,7 @@
               timezone: this.timezone,
               email: email
             }
-             axios.post("/api/userinfo/", formData)
+             axios.post("/api/update_user/", formData)
               .then(() => {
                 this.$router.push('/my_profile')
               })
@@ -89,7 +89,7 @@
           this.getTimezones();
       }
   }
-</script> -->
+</script>
 
 <style scoped>
 h2 {
