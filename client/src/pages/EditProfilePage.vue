@@ -18,13 +18,9 @@
           <label for="location">Choose your location:</label>
           <select v-model="selectedLocation">
             <option disabled value="" id="location">Please select one</option>
-            <option>Europe</option>
-            <option>Asia</option>
-            <option>North America</option>
-            <option>South America</option>
-            <option>Australia</option>
-            <option>Africa</option>
-            <option>Oceania</option>
+            <option v-for="loc in this.locations" v-bind:key="loc">
+              {{ loc }}
+            </option>
           </select><br>
 
           <label for="timezone">Choose your timezone</label>
@@ -49,6 +45,8 @@
       data() {
           return {
               timezones: [''],
+              locations: ['Europe', 'Asia', 'North America',
+                          'South America', 'Australia', 'Africa', 'Oceania'],
               firstname: '',
               surname: '',
               selectedLocation: '',
