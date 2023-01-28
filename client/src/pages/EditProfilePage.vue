@@ -44,6 +44,7 @@
 
 <script>
   import axios from 'axios'
+  import {GetUser} from '@/lib'
   export default {
       data() {
           return {
@@ -52,6 +53,7 @@
               surname: '',
               selectedLocation: '',
               timezone: '',
+              user: '',
           }
       },
       methods: {
@@ -84,9 +86,25 @@
                 console.log(error)
               })
           },
+          fixUserLocation(){
+            this.user.location = this.user.location.toLowerCase();
+            this.user.location =  this.user.location.charAt(0).toUpperCase() + this.user.location.slice(1)
+          },
+          async loadUser(){
+            this.user_email = localStorage.getItem("email");
+            GetUser(this.user_email).then(response => {
+                this.user = response;
+                this.fixUserLocation();
+                this.firstname = this.user.firstname;
+                this.surname = this.user.surname;
+                this.selectedLocation = this.user.location;
+                this.timezone = this.user.timezone;
+            })
+        },
       },
       created() {
           this.getTimezones();
+          this.loadUser();
       }
   }
 </script>
