@@ -1,8 +1,6 @@
 <template>
   <body>
-    <div class="row top-row">
-      <GoBackButton />
-    </div>
+
     <div class="row">
       <div class="container">
         <div class="row text-row">
@@ -29,14 +27,25 @@
             <option v-for="tz in timezones" v-bind:key="tz">
               {{ tz }}
             </option>
-          </select><br>
+          </select>
 
+          <div class="values">
+            <p for="values">Choose your values</p>
+            <multiselect v-model="this.values" :options=this.values_available :multiple="true" :close-on-select="false" placeholder="Choose your values">
+            </multiselect>
+          </div>
+
+          <br>
           <input type="submit" value="Edit Profile">
         </form>
       </div>
     </div>
   </body>
 </template>
+
+<script setup>
+import Multiselect from 'vue-multiselect';
+</script>
 
 <script>
   import axios from 'axios'
@@ -51,15 +60,23 @@
               surname: '',
               selectedLocation: '',
               timezone: '',
+              values: [],
               user: '',
+              values_available: [],
           }
       },
       methods: {
-          async getTimezones() {
+        async getInfoData() {
               try {
-                const response = await axios.get('/api/timezones/');
-                this.timezones = response.data;
-                this.timezones = this.timezones.replace(/[["\]]/g, '').split(',')
+                const response = await axios.get('/api/infodata/');
+                let responseValues = JSON.parse(response.data.values);
+
+                Object.keys(responseValues).forEach(key => {
+                  this.values_available.push(responseValues[key]['fields']['social_value_name'])
+                })
+
+                this.timezones = response.data.timezones;
+                this.timezones = this.timezones.replace(/[["\]]/g, '').split(',');
               } catch (error) {
                   console.log(error);
               }
@@ -69,12 +86,14 @@
             if (localStorage.getItem("email")){
               email = localStorage.getItem("email")
             }
+
             const formData = {
               firstname: this.firstname,
               surname: this.surname,
               location: this.selectedLocation,
               timezone: this.timezone,
-              email: email
+              email: email,
+              values: this.values
             }
              axios.post("/api/update_user/", formData)
               .then(() => {
@@ -93,17 +112,37 @@
                 this.surname = this.user.surname;
                 this.selectedLocation = this.user.location;
                 this.timezone = this.user.timezone;
+                this.values = this.user.values;
+
+                let regex_pattern = /\[|\]|'/g;
+                this.values = this.values.replaceAll(regex_pattern, '').split(", ");
             })
         },
       },
       created() {
-          this.getTimezones();
+          this.getInfoData();
           this.loadUser();
       }
   }
 </script>
 
+<style src="vue-multiselect/dist/vue-multiselect.css"></style>
 <style scoped>
+.values{
+  margin: auto;
+  width: 75%;
+  padding: 10px;
+}
+
+p{
+  display: inline-block;
+  clear: left;
+  width: 250px;
+  text-align: center;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
 h2 {
   margin-top: 20px;
 }
