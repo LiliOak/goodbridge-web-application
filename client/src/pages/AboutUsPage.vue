@@ -1,8 +1,9 @@
 <template>
     <div>
-    <div class="slideshow-container">
-      <img v-bind:src="currentImage"/>
-    </div>
+      <div class="slideshow-container">
+        <img v-bind:src="currentImage"/>
+      </div>
+
     <button @click="submitForm">Sign-up to our Newsletter</button>
    </div> 
     <div class="about-us">    
@@ -54,26 +55,30 @@
 
 </script>
   
-  <style scoped>
+<style scoped>
+  .fade-enter-active,
+  .fade-leave-active {
+    transition: opacity 0.5s ease;
+  }
+
+  .fade-enter-from,
+  .fade-leave-to {
+    opacity: 0;
+  }
+
   button {
     position: absolute;
     width: 40vw;
-    padding: 13px;
+    padding: 10px;
     background-color: #F9680A;
     border: none;
     color: #fff;
-    font-size: 16px;
+    font-size: 2vm;
     cursor: pointer;
     top: 280px;
     left: 210px;
-    padding-top: 10px; 
-  }
-  p{
-    font-weight: bold;
-
   }
   h1{
-    padding-top: 3rem;
     margin-bottom: 2rem;
     font-size: xx-large;
   }
@@ -81,30 +86,32 @@
     object-fit: cover;
     width: 100%;
     height: 100%;
+    border-radius: 20px;
   }
   .about-us{
+    position: relative;
     background-color: #F5EAE7;
     width: 100%;
     text-align: center;
-    height: 400px;
-    width: 600px;
-    margin:0 auto ;
+    height: 100%;
+    padding: 2.5rem;
+    border-radius: 20px;
   }
   .slideshow-container{
     padding-top: 2rem;
     height: 50%;
-    width: 600px;
-    margin:0 auto ;
-    
+    width: 100%;
   }
    
-    @media(min-width:760px){
+    @media(min-width: 20rem){
         .about-us{
-            width: 75%;
-            margin: 0 auto;
+            width: 70%;
+            margin-left: auto;
+            margin-right: auto;
+            margin-top: 2%;
+            font-size: 1vm;
         }
         .slideshow-container{
-            margin-top: 2rem;
             width: 75%;
             margin: 0 auto;
         }
@@ -113,8 +120,8 @@
             height: 10%;
             top: 450px;
             left: 460px;
-            font-size: 32px;
-            
+            font-size: 5vh;
+            border-radius: 20px;
         }
     }
    
