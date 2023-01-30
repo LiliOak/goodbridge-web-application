@@ -19,6 +19,8 @@
     "jquery": "^3.6.3",
     "popper.js": "^1.16.1",
     "vue": "^3.2.13",
+    "vue-multi-select": "^4.6.0",
+    "vue-multiselect": "^3.0.0-alpha.2",
     "vue-router": "^4.1.6",
     "vuex": "^4.1.0"
   },

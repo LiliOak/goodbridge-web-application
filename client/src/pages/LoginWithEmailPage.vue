@@ -56,7 +56,7 @@ export default {
           email: this.email,
           password: this.password,
         }
-      this.errors = [await Login(formData, '/landing_page')]
+      this.errors = [await Login(formData, '/landing_page', true)]
     }
   }
 }

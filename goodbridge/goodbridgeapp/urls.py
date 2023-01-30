@@ -11,7 +11,7 @@ urlpatterns = [
     path('login/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('register/', RegisterView.as_view(), name='register'),
     path('userinfo/', RegisterUserInfoView.as_view(), name='userinfo'),
-    path('timezones/', Timezones.as_view(), name='timezones'),
+    path('infodata/', InfoData.as_view(), name='infodata'),
     path('retrieve_user/', RetrieveUserView.as_view(), name='retrieve_user'),
     path('update_user/', UpdateUserView.as_view(), name="update_user"),
 ]

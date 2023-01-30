@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
+import { ClearData } from "@/lib";
 import MainPage from '@/pages/MainPage';
 import LoginPage from '@/pages/LoginPage';
 import SignupPage from '@/pages/SignupPage';
@@ -6,6 +7,7 @@ import LoginWithEmailPage from '@/pages/LoginWithEmailPage';
 import UserInfoPage from '@/pages/UserInfoPage';
 import LandingPage from '@/pages/LandingPage';
 import ContactUsPage from '@/pages/ContactUsPage';
+import AboutUsPage from '@/pages/AboutUsPage';
 import MyProfilePage from '@/pages/MyProfilePage';
 import EditProfilePage from '@/pages/EditProfilePage';
 
@@ -22,7 +24,10 @@ function beforeEnterHome(to, from, next) {
   if (isAuthenticated) {
     next('/landing_page')
   }
-  else { next() }
+  else {
+    ClearData();
+    next()
+  }
 }
 
 export default createRouter({
@@ -53,7 +58,6 @@ export default createRouter({
       path: '/info',
       name: 'UserInfoPage',
       component: UserInfoPage,
-      beforeEnter: checkAuthentication
     },
     {
       path: '/landing_page',
@@ -64,7 +68,11 @@ export default createRouter({
     {
       path: '/contact_us',
       name: 'ContactUsPage',
-      component: ContactUsPage,
+      component: ContactUsPage,    },
+    {
+    path: '/About-Us',
+    name: 'AboutUsPage',
+    component: AboutUsPage,
     },
     {
       path: '/my_profile',
@@ -78,5 +86,7 @@ export default createRouter({
       component: EditProfilePage,
       beforeEnter: checkAuthentication,
     }
+
+
   ],
 });

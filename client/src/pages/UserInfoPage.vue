@@ -1,8 +1,5 @@
 <template>
   <body>
-    <div class="row top-row">
-      <GoBackButton />
-    </div>
     <div class="row">
       <div class="container">
         <div class="row text-row">
@@ -35,8 +32,12 @@
             </option>
           </select><br>
 
-          <label for="tolerance">Time difference tolerance (between 0h and 12h):</label>
-          <input type="time" id="tolerance" min="00:00" max="12:00" v-model="time_diff_tolerance" required>
+          <div class="values">
+            <p for="values">Choose your values</p>
+            <multiselect v-model="selectedValues" :options=values :multiple="true" :close-on-select="false" placeholder="Choose your values">
+            </multiselect>
+          </div>
+          
 
           <input type="submit" value="Sign Up">
         </form>
@@ -45,7 +46,8 @@
   </body>
 </template>
 <script setup>
-import GoBackButton from '@/components/GoBackButton';
+import Multiselect from 'vue-multiselect';
+
 </script>
 
 <script>
@@ -58,15 +60,22 @@ import GoBackButton from '@/components/GoBackButton';
               surname: '',
               selectedLocation: '',
               timezone: '',
-              time_diff_tolerance: ''
+              values: [],
+              selectedValues: []
           }
       },
       methods: {
-          async getTimezones() {
+          async getInfoData() {
               try {
-                const response = await axios.get('/api/timezones/');
-                this.timezones = response.data;
-                this.timezones = this.timezones.replace(/[["\]]/g, '').split(',')
+                const response = await axios.get('/api/infodata/');
+                let responseValues = JSON.parse(response.data.values);
+
+                Object.keys(responseValues).forEach(key => {
+                  this.values.push(responseValues[key]['fields']['social_value_name'])
+                })
+
+                this.timezones = response.data.timezones;
+                this.timezones = this.timezones.replace(/[["\]]/g, '').split(',');
               } catch (error) {
                   console.log(error);
               }
@@ -81,11 +90,12 @@ import GoBackButton from '@/components/GoBackButton';
               surname: this.surname,
               location: this.selectedLocation,
               timezone: this.timezone,
-              time_diff_tolerance: this.time_diff_tolerance,
-              email: email
+              email: email,
+              values: this.selectedValues
             }
             axios.post("/api/userinfo/", formData)
               .then(() => {
+                localStorage.setItem("isAuthenticated", JSON.parse('true'))
                 this.$router.push('/landing_page')
               })
               .catch(error => {
@@ -94,13 +104,29 @@ import GoBackButton from '@/components/GoBackButton';
           },
       },
       created() {
-          this.getTimezones();
-
+          this.getInfoData();
       }
   }
 </script>
 
+<style src="vue-multiselect/dist/vue-multiselect.css"></style>
 <style scoped>
+
+.values{
+  margin: auto;
+  width: 75%;
+  padding: 10px;
+}
+
+p{
+  display: inline-block;
+  clear: left;
+  width: 250px;
+  text-align: center;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
 h2 {
   margin-top: 20px;
 }
@@ -113,7 +139,6 @@ label{
 }
 input{
   display: inline-block;
-
 }
 
 .button>p {
@@ -124,15 +149,11 @@ input{
   color: white;
 }
 
-.top-row {
-  margin-bottom: 70px;
-}
-
 .container {
   background: #F5EAE7;
-  height: 500px;
+  height: 100%;
   width: 500px;
-  margin: 0 auto;
+  margin: 5% auto;
   border-radius: 10px;
   padding: 15px 20px;
 }
@@ -143,7 +164,7 @@ label {
 }
 
 input[type="text"],
-input[type="number"], select {
+input[type="number"], select, multi-select {
   padding: 10px;
   margin-bottom: 20px;
   width: 200px;

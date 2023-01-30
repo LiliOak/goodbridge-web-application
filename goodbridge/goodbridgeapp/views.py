@@ -3,8 +3,9 @@ from rest_framework.response import Response
 from rest_framework import status
 from django.http import HttpResponse, JsonResponse
 from django.forms.models import model_to_dict
-from .serializers import UserGetSerializer, UserCreateSerializer, UserAuthSerializer, UserUpdateSerializer
+from .serializers import UserCreateSerializer, UserAuthSerializer, UserUpdateSerializer
 from .models import *
+from django.core import serializers
 import json
 import pytz
 
@@ -17,9 +18,11 @@ class RegisterView(APIView):
         return JsonResponse(serializer.data)
 
 
-class Timezones(APIView):
+class InfoData(APIView):
     def get(self, request):
-        return JsonResponse(json.dumps(pytz.all_timezones), safe=False)
+        values = serializers.serialize("json", SocialValue.objects.all())
+        data = {'timezones': json.dumps(pytz.all_timezones), 'values': values}
+        return JsonResponse(data, safe=False)
 
 
 class RegisterUserInfoView(APIView):
@@ -38,7 +41,7 @@ class RetrieveUserView(APIView):
         user_email = request.data.get('email')
         custom_user = CustomUser.objects.get(email=user_email)
         user = User.objects.get(user=custom_user)
-        dict_user = model_to_dict(user, fields=('id', 'firstname', 'surname', 'time_diff_tolerance', 'timezone', 'location', 'values'))
+        dict_user = model_to_dict(user, fields=('id', 'firstname', 'surname', 'timezone', 'location', 'values'))
 
         dict_user['timezone'] = str(dict_user.get('timezone'))
         dict_user['location'] = Location.objects.get(id=dict_user.get('location')).location

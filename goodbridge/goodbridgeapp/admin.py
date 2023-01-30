@@ -32,6 +32,9 @@ class CustomUserAdmin(BaseUserAdmin):
 class UserAdmin(admin.ModelAdmin):
     list_display = ('user', 'firstname', 'surname', 'location')
 
+class SocialValueAdmin(admin.ModelAdmin):
+    list_display = ('social_value_name',)
+
 
 class LocationAdmin(admin.ModelAdmin):
     list_display = ('location',)
