@@ -106,6 +106,7 @@ import Multiselect from 'vue-multiselect';
   }
 </script>
 
+<style src="vue-multiselect/dist/vue-multiselect.css"></style>
 <style scoped>
 h2 {
   margin-top: 20px;
