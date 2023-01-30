@@ -32,9 +32,12 @@
             </option>
           </select><br>
 
-          <label for="values">Choose your interests</label>
-          <multiselect v-model="selectedValues" :options=values :multiple="true">
-          </multiselect>
+          <div class="values">
+            <p for="values">Choose your values</p>
+            <multiselect v-model="selectedValues" :options=values :multiple="true" :close-on-select="false" placeholder="Choose your values">
+            </multiselect>
+          </div>
+          
 
           <input type="submit" value="Sign Up">
         </form>
@@ -108,6 +111,27 @@ import Multiselect from 'vue-multiselect';
 
 <style src="vue-multiselect/dist/vue-multiselect.css"></style>
 <style scoped>
+.multiselect{
+  width: 75%;
+  margin: auto;
+  padding: 10px;
+}
+
+.values{
+  margin: auto;
+  width: 75%;
+  padding: 10px;
+}
+
+p{
+  display: inline-block;
+  clear: left;
+  width: 250px;
+  text-align: center;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
 h2 {
   margin-top: 20px;
 }
