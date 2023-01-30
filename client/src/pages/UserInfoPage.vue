@@ -111,11 +111,6 @@ import Multiselect from 'vue-multiselect';
 
 <style src="vue-multiselect/dist/vue-multiselect.css"></style>
 <style scoped>
-.multiselect{
-  width: 75%;
-  margin: auto;
-  padding: 10px;
-}
 
 .values{
   margin: auto;
@@ -154,15 +149,11 @@ input{
   color: white;
 }
 
-.top-row {
-  margin-bottom: 70px;
-}
-
 .container {
   background: #F5EAE7;
-  height: 500px;
+  height: 100%;
   width: 500px;
-  margin: 0 auto;
+  margin: 5% auto;
   border-radius: 10px;
   padding: 15px 20px;
 }
