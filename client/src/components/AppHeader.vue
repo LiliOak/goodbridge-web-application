@@ -169,7 +169,7 @@ transition: all 0.3s ease-in-out;
 background-color: #F5EAE7;
 }
 
-@media(max-width:767px) {
+@media(max-width:768px) {
 .hamburger {
   display: block;
 }
