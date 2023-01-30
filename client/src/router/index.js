@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
+import { ClearData } from "@/lib";
 import MainPage from '@/pages/MainPage';
 import LoginPage from '@/pages/LoginPage';
 import SignupPage from '@/pages/SignupPage';
@@ -22,7 +23,10 @@ function beforeEnterHome(to, from, next) {
   if (isAuthenticated) {
     next('/landing_page')
   }
-  else { next() }
+  else {
+    ClearData();
+    next()
+  }
 }
 
 export default createRouter({
@@ -53,7 +57,6 @@ export default createRouter({
       path: '/info',
       name: 'UserInfoPage',
       component: UserInfoPage,
-      beforeEnter: checkAuthentication
     },
     {
       path: '/landing_page',
