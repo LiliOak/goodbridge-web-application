@@ -66,6 +66,7 @@
     cursor: pointer;
     top: 280px;
     left: 210px;
+    padding-top: 10px; 
   }
   p{
     font-weight: bold;

@@ -102,6 +102,7 @@ header {
  position:sticky;
  top: 0px;
  background-color:#2EAD84;
+ z-index:10;
 }
 
 .icon {
