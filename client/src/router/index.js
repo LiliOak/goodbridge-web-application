@@ -6,6 +6,7 @@ import LoginWithEmailPage from '@/pages/LoginWithEmailPage';
 import UserInfoPage from '@/pages/UserInfoPage';
 import LandingPage from '@/pages/LandingPage';
 import ContactUsPage from '@/pages/ContactUsPage';
+import AboutUsPage from '@/pages/AboutUsPage';
 import MyProfilePage from '@/pages/MyProfilePage';
 
 function checkAuthentication(to, from, next) {
@@ -63,7 +64,11 @@ export default createRouter({
     {
       path: '/contact_us',
       name: 'ContactUsPage',
-      component: ContactUsPage,
+      component: ContactUsPage,    },
+    {
+    path: '/About-Us',
+    name: 'AboutUsPage',
+    component: AboutUsPage,
     },
     {
       path: '/my_profile',
@@ -71,5 +76,7 @@ export default createRouter({
       component: MyProfilePage,
       beforeEnter: checkAuthentication,
     }
+
+
   ],
 });
