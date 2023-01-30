@@ -45,9 +45,9 @@
     </div>
   </body>
 </template>
+
 <script setup>
 import Multiselect from 'vue-multiselect';
-
 </script>
 
 <script>

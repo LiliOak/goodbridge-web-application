@@ -59,9 +59,11 @@ class UpdateUserView(APIView):
         user_email = request.data.get("email")
         custom_user = CustomUser.objects.get(email=user_email)
         user = User.objects.get(user=custom_user)
-        serialiazer = UserUpdateSerializer(user, data=request.data, partial=True)
-        if(serialiazer.is_valid()):
-            serialiazer.save()
-            return Response(status=status.HTTP_200_OK)
+        
+        serializer = UserUpdateSerializer(user, data=request.data, partial=True, context={'request': request})
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
 
-        return Response(serialiazer.errors, status=status.HTTP_400_BAD_REQUEST)
+        return Response(data=serializer.data, status=status.HTTP_200_OK)
+
+
