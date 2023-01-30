@@ -5,6 +5,7 @@ import SignupPage from '@/pages/SignupPage';
 import LoginWithEmailPage from '@/pages/LoginWithEmailPage';
 import UserInfoPage from '@/pages/UserInfoPage';
 import LandingPage from '@/pages/LandingPage';
+import ContactUsPage from '@/pages/ContactUsPage';
 import AboutUsPage from '@/pages/AboutUsPage';
 import MyProfilePage from '@/pages/MyProfilePage';
 
@@ -60,6 +61,10 @@ export default createRouter({
       component: LandingPage,
       beforeEnter: checkAuthentication,
     },
+    {
+      path: '/contact_us',
+      name: 'ContactUsPage',
+      component: ContactUsPage,    },
     {
     path: '/About-Us',
     name: 'AboutUsPage',
