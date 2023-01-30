@@ -2,7 +2,7 @@ import axios from "axios";
 import store from '@/store/index.js';
 import router from '@/router/index.js'
 
-export async function Login(props, routeTo) {
+export async function Login(props, routeTo, isFilledUserInfo) {
     let errors = null;
     await axios.post("api/login/", props)
         .then(response => {
@@ -21,7 +21,12 @@ export async function Login(props, routeTo) {
               localStorage.setItem("refresh", refresh)
               localStorage.setItem("email", props.email)
 
-              router.push(routeTo)
+              if (!isFilledUserInfo) {
+                  router.push('/info')
+              }
+              else {
+                  router.push(routeTo)
+              }
             })
             .catch(error => {
               errors = error.response.data.detail;
@@ -40,4 +45,18 @@ export async function Logout() {
         localStorage.removeItem(state)
       })
       store.commit('resetState')
+}
+
+export async function CheckUserInformation(email) {
+    var result = true
+    await axios.post("/api/check_info/", {'email': email})
+          .then(response => {
+            if (!response.data.isUserInfoFilled) {
+              result = false;
+            }
+          })
+          .catch(() => {
+            // do nothing as routeToUserInfo is already true
+          })
+    return result
 }

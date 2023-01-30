@@ -96,7 +96,7 @@ import GoBackButton from '@/components/GoBackButton';
             password: this.password,
           }
 
-        Login(formData, '/info')
+        Login(formData, '/info', false)
       }
     }
   }
