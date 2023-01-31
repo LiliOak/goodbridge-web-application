@@ -57,15 +57,24 @@
 <style scoped>
   button {
     position: absolute;
+    width: 50%;
+    height: 8%;
+    top: 47%;
+    left: 25%;
     padding: 10px;
     background-color: #F9680A;
     border: none;
     color: #fff;
     cursor: pointer;
+    border-radius: 20px;
+    font-size: 4vh;
   }
-  h1{
+  .about-us>h1{
     margin-bottom: 2rem;
-    font-size: xx-large;
+    font-size: 3vh;
+  }
+  .about-us>p{
+    font-size: 2vh;
   }
   img{
     object-fit: cover;
@@ -76,39 +85,21 @@
   .about-us{
     position: relative;
     background-color: #F5EAE7;
-    width: 100%;
+    width: 80%;
+    margin-right: auto;
+    margin-left: auto;
+    margin-bottom: 5rem;
     text-align: center;
     height: 100%;
     padding: 2.5rem;
     border-radius: 20px;
   }
   .slideshow-container{
-    padding-top: 2rem;
+    position: relative;
+    padding: 2rem 0;
     height: 50%;
-    width: 100%;
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
   }
-   
-    @media(min-width: 20rem){
-        .about-us{
-            width: 70%;
-            margin-left: auto;
-            margin-right: auto;
-            margin-top: 2%;
-            font-size: 1vm;
-        }
-        .slideshow-container{
-            width: 70%;
-            margin: 0 auto;
-        }
-        button {
-            position: absolute;
-            height: 10%;
-            width: 50%;
-            top: 45%;
-            left: 25%;
-            font-size: 4vh;
-            border-radius: 20px;
-        }
-    }
-   
   </style>
