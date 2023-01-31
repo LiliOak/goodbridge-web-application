@@ -2,10 +2,9 @@
     <div>
       <div class="slideshow-container">
         <img v-bind:src="currentImage"/>
+        <button @click="submitForm">Sign-up to our Newsletter</button>
       </div>
-
-    <button @click="submitForm">Sign-up to our Newsletter</button>
-   </div> 
+    </div>
     <div class="about-us">    
       <h1>About Us</h1>
       <p>GoodBridge is a social platform that connect professionals based on shared values so that people feel less isolated and more valued in the modern world of work. </p>
@@ -56,27 +55,13 @@
 </script>
   
 <style scoped>
-  .fade-enter-active,
-  .fade-leave-active {
-    transition: opacity 0.5s ease;
-  }
-
-  .fade-enter-from,
-  .fade-leave-to {
-    opacity: 0;
-  }
-
   button {
     position: absolute;
-    width: 40vw;
     padding: 10px;
     background-color: #F9680A;
     border: none;
     color: #fff;
-    font-size: 2vm;
     cursor: pointer;
-    top: 280px;
-    left: 210px;
   }
   h1{
     margin-bottom: 2rem;
@@ -112,15 +97,16 @@
             font-size: 1vm;
         }
         .slideshow-container{
-            width: 75%;
+            width: 70%;
             margin: 0 auto;
         }
         button {
             position: absolute;
             height: 10%;
-            top: 450px;
-            left: 460px;
-            font-size: 5vh;
+            width: 50%;
+            top: 45%;
+            left: 25%;
+            font-size: 4vh;
             border-radius: 20px;
         }
     }
