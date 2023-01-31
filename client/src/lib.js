@@ -45,3 +45,18 @@ export async function ClearData() {
     })
     store.commit('resetState')
 }
+
+export function fixLocation(location){
+
+    let location_words = location.split("_");
+    let location_words_fixed = [];   
+          
+    location_words.forEach(location => {
+        location = location.toLowerCase();
+        location = location.charAt(0).toUpperCase() + location.slice(1);
+        location_words_fixed.push(location);
+    });
+
+    return location_words_fixed.join(" ");
+
+}

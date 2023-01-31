@@ -4,35 +4,48 @@
         <h1>My Profile</h1>
         <table>
           <tr>
-            <td>Firstname</td>
+            <td class="label">Firstname</td>
             <td>{{ user.firstname }}</td>
           </tr>
           <tr>
-            <td>Surname</td>
+            <td class="label">Surname</td>
             <td>{{ user.surname }}</td>
           </tr>
           <tr>
-            <td>Email</td>
+            <td class="label">Email</td>
             <td>{{ this.user_email }}</td>
           </tr>
           <tr>
-            <td>Location</td>
+            <td class="label">Location</td>
             <td>{{ user.location }}</td>
           </tr>
           <tr>
-            <td>Timezone</td>
+            <td class="label">Timezone</td>
             <td>{{ user.timezone }}</td>
           </tr>
           <tr>
-            <td>Allowable Time Difference</td>
-            <td>{{ user.time_diff_tolerance }}</td>
+            <td class="label">Values</td>
+            <td>
+              {{ user.values }}
+            </td>
           </tr>
-        </table>
+        </table><br>
+        <a href="edit_profile">edit profile</a>
       </div>
+
+      <div class="push-down"></div>
     </div>
   </template>
 
-  <style scoped>
+<style scoped>
+
+  .push-down{
+    margin-bottom: 175px;
+  }
+  .label{
+    font-weight: bold;
+    padding-right: 1em;
+  }
 
   .box{
     display: table;
@@ -59,10 +72,10 @@
     text-align: center;
   }
 
-  </style>
+</style>
 
 <script>
-  import {GetUser} from '@/lib'
+  import {GetUser, fixLocation} from '@/lib'
   export default {
     data() {
           return {
@@ -74,13 +87,12 @@
           this.user_email = localStorage.getItem("email");
           GetUser(this.user_email).then(response => {
               this.user = response;
-              this.fixUserLocation();
+
+              this.user.location = fixLocation(this.user.location);
+              let regex_pattern = /\[|\]|'/g;
+              this.user.values = this.user.values.replaceAll(regex_pattern, '');
           })
         },
-        fixUserLocation(){
-          this.user.location = this.user.location.toLowerCase();
-          this.user.location =  this.user.location.charAt(0).toUpperCase() + this.user.location.slice(1)
-        }
       },
       created(){
         this.displayUser();
