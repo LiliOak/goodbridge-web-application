@@ -107,9 +107,16 @@ import Multiselect from 'vue-multiselect';
             this.user_email = localStorage.getItem("email");
             GetUser(this.user_email).then(response => {
                 this.user = response;
-                this.user.location = fixLocation(this.user.location);
                 this.firstname = this.user.firstname;
                 this.surname = this.user.surname;
+
+                let location_words = this.user.location.split("_");
+                let location_words_fixed = [];              
+                location_words.forEach(location => {
+                  location_words_fixed.push(fixLocation(location));
+                });
+
+                this.user.location = location_words_fixed.join(" ");
                 this.selectedLocation = this.user.location;
                 this.timezone = this.user.timezone;
                 this.values = this.user.values;

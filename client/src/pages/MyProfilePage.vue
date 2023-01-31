@@ -87,7 +87,14 @@
           this.user_email = localStorage.getItem("email");
           GetUser(this.user_email).then(response => {
               this.user = response;
-              this.user.location = fixLocation(this.user.location);
+              let location_words = this.user.location.split("_");
+              let location_words_fixed = [];              
+              location_words.forEach(location => {
+                location_words_fixed.push(fixLocation(location));
+              });
+
+              this.user.location = location_words_fixed.join(" ");
+              console.log(this.user.location);
               let regex_pattern = /\[|\]|'/g;
               this.user.values = this.user.values.replaceAll(regex_pattern, '');
           })
