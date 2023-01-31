@@ -9,6 +9,7 @@ import LandingPage from '@/pages/LandingPage';
 import ContactUsPage from '@/pages/ContactUsPage';
 import AboutUsPage from '@/pages/AboutUsPage';
 import MyProfilePage from '@/pages/MyProfilePage';
+import EditProfilePage from '@/pages/EditProfilePage';
 
 function checkAuthentication(to, from, next) {
   const isAuthenticated = localStorage.getItem("isAuthenticated")
@@ -77,6 +78,12 @@ export default createRouter({
       path: '/my_profile',
       name: 'MyProfilePage',
       component: MyProfilePage,
+      beforeEnter: checkAuthentication,
+    },
+    {
+      path: '/edit_profile',
+      name: 'EditProfilePage',
+      component: EditProfilePage,
       beforeEnter: checkAuthentication,
     }
 

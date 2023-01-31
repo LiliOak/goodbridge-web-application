@@ -7,7 +7,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('goodbridgeapp', '0010_alter_customuser_date_joined'),
+        ('goodbridgeapp', '0010_alter_customuser_date_joined_and_more'),
     ]
 
     operations = [
