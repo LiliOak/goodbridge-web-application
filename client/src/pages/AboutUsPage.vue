@@ -2,7 +2,7 @@
     <div>
       <div class="slideshow-container">
         <img v-bind:src="currentImage"/>
-        <button @click="submitForm">Sign-up to our Newsletter</button>
+        <button @click="submitForm"><a>Sign-up to our Newsletter</a></button>
       </div>
     </div>
     <div class="about-us">    
@@ -67,14 +67,16 @@
     color: #fff;
     cursor: pointer;
     border-radius: 20px;
-    font-size: 4vh;
   }
-  .about-us>h1{
-    margin-bottom: 2rem;
+  button>a {
     font-size: 3vh;
   }
-  .about-us>p{
-    font-size: 2vh;
+  .about-us h1{
+    margin-bottom: 2rem;
+    font-size: 3.5vh;
+  }
+  .about-us p{
+    font-size: 2.5vh;
   }
   img{
     object-fit: cover;
