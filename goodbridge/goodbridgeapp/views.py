@@ -56,6 +56,7 @@ class RetrieveUserView(APIView):
 class UpdateUserView(APIView):
     def post(self, request):
 
+        request.data['location'] = request.data.get("location").replace(" ", "_").upper()
         user_email = request.data.get("email")
         custom_user = CustomUser.objects.get(email=user_email)
         user = User.objects.get(user=custom_user)
