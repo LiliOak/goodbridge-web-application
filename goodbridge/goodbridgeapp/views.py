@@ -1,9 +1,10 @@
 from rest_framework.views import APIView
 from rest_framework.response import Response
+from rest_framework import status
 from django.http import HttpResponse, JsonResponse
 from django.forms.models import model_to_dict
-from .serializers import UserCreateSerializer, UserAuthSerializer
-from .models import User, CustomUser, Location, SocialValue
+from .serializers import UserCreateSerializer, UserAuthSerializer, UserUpdateSerializer
+from .models import *
 from django.core import serializers
 import json
 import pytz
@@ -49,13 +50,30 @@ class RetrieveUserView(APIView):
         user_email = request.data.get('email')
         custom_user = CustomUser.objects.get(email=user_email)
         user = User.objects.get(user=custom_user)
-        dict_user = model_to_dict(user, fields=('id', 'firstname', 'surname', 'timezone', 'location'))
+        dict_user = model_to_dict(user, fields=('id', 'firstname', 'surname', 'timezone', 'location', 'values'))
 
-        timezone = dict_user.get('timezone')
-        dict_user['timezone'] = str(timezone)
-        location_id = dict_user.get('location')
-        dict_user['location'] = Location.objects.get(id=location_id).location
+        dict_user['timezone'] = str(dict_user.get('timezone'))
+        dict_user['location'] = Location.objects.get(id=dict_user.get('location')).location
+        dict_user['time_diff_tolerance'] = str(dict_user.get('time_diff_tolerance'))
 
+        values = [str(value) for value in dict_user.get('values')]
+        dict_user['values'] = str(values)
+        
         return Response(dict_user)
+
+
+class UpdateUserView(APIView):
+    def post(self, request):
+
+        request.data['location'] = request.data.get("location").replace(" ", "_").upper()
+        user_email = request.data.get("email")
+        custom_user = CustomUser.objects.get(email=user_email)
+        user = User.objects.get(user=custom_user)
+        
+        serializer = UserUpdateSerializer(user, data=request.data, partial=True, context={'request': request})
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+
+        return Response(data=serializer.data, status=status.HTTP_200_OK)
 
 
