@@ -2,10 +2,9 @@
     <div>
       <div class="slideshow-container">
         <img v-bind:src="currentImage"/>
+        <button @click="submitForm"><a>Sign-up to our Newsletter</a></button>
       </div>
-
-    <button @click="submitForm">Sign-up to our Newsletter</button>
-   </div> 
+    </div>
     <div class="about-us">    
       <h1>About Us</h1>
       <p>GoodBridge is a social platform that connect professionals based on shared values so that people feel less isolated and more valued in the modern world of work. </p>
@@ -56,31 +55,28 @@
 </script>
   
 <style scoped>
-  .fade-enter-active,
-  .fade-leave-active {
-    transition: opacity 0.5s ease;
-  }
-
-  .fade-enter-from,
-  .fade-leave-to {
-    opacity: 0;
-  }
-
   button {
     position: absolute;
-    width: 40vw;
+    width: 50%;
+    height: 8%;
+    top: 47%;
+    left: 25%;
     padding: 10px;
     background-color: #F9680A;
     border: none;
     color: #fff;
-    font-size: 2vm;
     cursor: pointer;
-    top: 280px;
-    left: 210px;
+    border-radius: 20px;
   }
-  h1{
+  button>a {
+    font-size: 3vh;
+  }
+  .about-us h1{
     margin-bottom: 2rem;
-    font-size: xx-large;
+    font-size: 3.5vh;
+  }
+  .about-us p{
+    font-size: 2.5vh;
   }
   img{
     object-fit: cover;
@@ -91,38 +87,21 @@
   .about-us{
     position: relative;
     background-color: #F5EAE7;
-    width: 100%;
+    width: 80%;
+    margin-right: auto;
+    margin-left: auto;
+    margin-bottom: 5rem;
     text-align: center;
     height: 100%;
     padding: 2.5rem;
     border-radius: 20px;
   }
   .slideshow-container{
-    padding-top: 2rem;
+    position: relative;
+    padding: 2rem 0;
     height: 50%;
-    width: 100%;
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
   }
-   
-    @media(min-width: 20rem){
-        .about-us{
-            width: 70%;
-            margin-left: auto;
-            margin-right: auto;
-            margin-top: 2%;
-            font-size: 1vm;
-        }
-        .slideshow-container{
-            width: 75%;
-            margin: 0 auto;
-        }
-        button {
-            position: absolute;
-            height: 10%;
-            top: 450px;
-            left: 460px;
-            font-size: 5vh;
-            border-radius: 20px;
-        }
-    }
-   
   </style>

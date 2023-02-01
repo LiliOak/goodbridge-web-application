@@ -54,9 +54,13 @@ class UserCreateSerializer(serializers.HyperlinkedModelSerializer):
         location_data = validated_data.pop('location').upper().replace(' ', '_')
         timezone_data = validated_data.pop('timezone')
         timezone = pytz.timezone(timezone_data)
-        email_data = self.context.get('request').data.get('email')
 
+        # get and update the custom user object
+        email_data = self.context.get('request').data.get('email')
         user_object = CustomUser.objects.get(email=email_data)
+        user_object.is_userinfo_filled = True
+        user_object.save()
+
         location = Location.objects.get(location=location_data)
         user = User.objects.create(user=user_object, location=location, timezone=timezone, **validated_data)
 
