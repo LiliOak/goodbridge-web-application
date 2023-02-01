@@ -34,6 +34,11 @@ export async function GetUser(email) {
     return response.data
 }
 
+export async function GetWorkMatches(email) {
+    const response = await axios.post("/api/retrieve_works/", {'email': email})
+    return response.data
+}
+
 export async function Logout() {
       const states = ["access", "refresh", "email", "isAuthenticated"];
       states.forEach((state) => {

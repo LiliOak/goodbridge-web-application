@@ -31,6 +31,7 @@ export default createRouter({
       path: '/',
       name: 'MainPage',
       component: MainPage,
+      beforeEnter: beforeEnterHome,
     },
     {
       path: '/login',
