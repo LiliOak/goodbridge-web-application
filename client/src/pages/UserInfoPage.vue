@@ -3,7 +3,7 @@
     <div class="row">
       <div class="container">
         <div class="row text-row">
-          <h1>Sign Up</h1>
+          <h1>User Information</h1>
         </div>
         <form @submit.prevent="submitForm">
           <label for="firstname">First name:</label>

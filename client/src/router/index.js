@@ -10,6 +10,7 @@ import ContactUsPage from '@/pages/ContactUsPage';
 import AboutUsPage from '@/pages/AboutUsPage';
 import MyProfilePage from '@/pages/MyProfilePage';
 import EditProfilePage from '@/pages/EditProfilePage';
+import {CheckUserInformation} from "@/lib";
 
 function checkAuthentication(to, from, next) {
   const isAuthenticated = localStorage.getItem("isAuthenticated")
@@ -19,14 +20,32 @@ function checkAuthentication(to, from, next) {
   else { next('/')}
 }
 
-function beforeEnterHome(to, from, next) {
+async function beforeEnterHome(to, from, next) {
   const isAuthenticated = localStorage.getItem("isAuthenticated")
   if (isAuthenticated) {
-    next('/landing_page')
+    let email = localStorage.getItem("email")
+    if (await CheckUserInformation(email)) {
+          next('/landing_page')
+    }
+    else {
+      alert("You need to fill in your information first!")
+      next(false)
+    }
   }
   else {
     ClearData();
     next()
+  }
+}
+
+async function beforeEnterMenuPage(to, from, next) {
+  let email = localStorage.getItem("email")
+  if (await CheckUserInformation(email)) {
+    next()
+  }
+  else {
+    alert("You need to fill in your information first!")
+    next(false)
   }
 }
 
@@ -68,11 +87,14 @@ export default createRouter({
     {
       path: '/contact_us',
       name: 'ContactUsPage',
-      component: ContactUsPage,    },
+      component: ContactUsPage,
+      beforeEnter: beforeEnterMenuPage,
+    },
     {
-    path: '/About-Us',
-    name: 'AboutUsPage',
-    component: AboutUsPage,
+      path: '/About-Us',
+      name: 'AboutUsPage',
+      component: AboutUsPage,
+      beforeEnter: beforeEnterMenuPage,
     },
     {
       path: '/my_profile',
@@ -86,7 +108,5 @@ export default createRouter({
       component: EditProfilePage,
       beforeEnter: checkAuthentication,
     }
-
-
   ],
 });
