@@ -2,27 +2,32 @@
   <body class="main">
     <div class="container_for_content">
       <h1> GOODWORKS</h1>
-      <div v-if="job_context_dict" >
-        <!--#TODO add job picture -->
-        <h3> {{job_context_dict.work_type}} </h3>
-        <p> Description: {{job_context_dict.description}} </p>
-        <p> Hourly rate: {{job_context_dict.hourly_rate}} </p>
-        <p> Location: {{job_context_dict.location}} </p>
-        Outsourcer: <a href="">
-        <!--this hyperlink uses outsourcer id but im not enitrely sure if that's
-         what we want. either way, the 'looking at other people's pages'
-          view doesn't exist yet #TODO-->
-        <router-link :to="`/profile/${outsourcer_link}`">{{job_context_dict.outsourcer}} </router-link>
-      </a>
-      <p> Outsourcer values: {{job_context_dict.outsourcer_values}}</p>
-      <button type="button" @click="acceptMatch" class="button_for_buttoning">Yes</button>
-      <button type="button" @click="rejectMatch" class="button_for_buttoning">No</button>
+      <div v-if="outsourcer">
+        <div v-if="job_context_dict" >
+          <!--#TODO add job picture -->
+          <h3> {{job_context_dict.work_type}} </h3>
+          <p> Description: {{job_context_dict.description}} </p>
+          <p> Hourly rate: {{job_context_dict.hourly_rate}} </p>
+          <p> Location: {{job_context_dict.location}} </p>
+          Outsourcer: <a href="">
+            <!--this hyperlink uses outsourcer id but im not enitrely sure if that's
+             what we want. either way, the 'looking at other people's pages'
+              view doesn't exist yet #TODO-->
+            <router-link :to="`/profile/${outsourcer_link}`">{{job_context_dict.outsourcer}} </router-link>
+          </a>
+          <p> Outsourcer values: {{job_context_dict.outsourcer_values}}</p>
+          <button type="button" @click="acceptMatch" class="button_for_buttoning">Yes</button>
+          <button type="button" @click="rejectMatch" class="button_for_buttoning">No</button>
+        </div>
+        <div v-else >
+          <p> No jobs matching your current values. Come back another time!</p>
+        </div>
+      </div>
+      <div v-else >
+        <p> You're not a freelancer!</p>
+      </div>
     </div>
-    <div v-else >
-      <p> No jobs matching your current values. Come back another time!</p>
-    </div>
-  </div>
-</body>
+  </body>
 </template>
 
 <style scoped>
@@ -43,7 +48,8 @@ export default {
   data() {
     return {
       job_context_dict: '',
-      outsourcer_link: ''
+      outsourcer_link: '',
+      outsourcer: 'yes',
     }
   },
   methods: {
@@ -51,8 +57,14 @@ export default {
       this.user_email = localStorage.getItem("email");
       GetWorkMatches(this.user_email).then(response => {
         this.job_context_dict = response;
-        this.outsourcer_link = this.job_context_dict.outsourcer.replace(/ /g, "_").concat("_").concat(this.job_context_dict.outsourcer_id);
-        console.log(this.outsourcer_link);
+        try {
+          this.outsourcer_link = this.job_context_dict.outsourcer.replace(/ /g, "_").concat("_").concat(this.job_context_dict.outsourcer_id);
+          console.log(this.outsourcer_link);
+          console.log(this.job_context_dict)
+        }
+        catch{
+          this.outsourcer= '';
+        }
       })
     },
     async acceptMatch() {

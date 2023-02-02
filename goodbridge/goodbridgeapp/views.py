@@ -2,7 +2,7 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from django.http import HttpResponse, JsonResponse
 from django.forms.models import model_to_dict
-from django.shortcuts import render
+from django.core.exceptions import ObjectDoesNotExist
 from .serializers import UserGetSerializer, UserCreateSerializer, UserAuthSerializer
 from .models import User, CustomUser, Location, WorkMatch, JobPost, Freelancer
 import json
@@ -65,10 +65,8 @@ class Goodworks(APIView):
             for value in workpost.outsourcer.social_values.all():
                 values.append(value.social_value_name)
             values = ', '.join(values)
-
-        except (CustomUser.DoesNotExist, User.DoesNotExist, Freelancer.DoesNotExist, WorkMatch.DoesNotExist,
-                JobPost.DoesNotExist) as e:
-            return Response(f"{e} does not exist", status=status.HTTP_404_NOT_FOUND)
+        except ObjectDoesNotExist as e:
+            return Response(f"{e} does not exist")
 
         job_context_dict = {
             'title': workpost.title,
@@ -90,7 +88,7 @@ class reject_a_work_match(APIView):
             custom_user = CustomUser.objects.get(email=request.data.get('email'))
             user = User.objects.get(user=custom_user)
             freelancer = Freelancer.objects.get(user=user)
-            work_match = WorkMatch.objects.filter(freelancer=freelancer).first()
+            work_match = WorkMatch.objects.filter(freelancer=freelancer, status=None).first()
             work_match.status=0
             work_match.save()
             return   # dodgy redirect i have no idea if this works
@@ -106,7 +104,7 @@ class accept_a_work_match(APIView):
             custom_user = CustomUser.objects.get(email=request.data.get('email'))
             user = User.objects.get(user=custom_user)
             freelancer = Freelancer.objects.get(user=user)
-            work_match = WorkMatch.objects.filter(freelancer=freelancer).first()
+            work_match = WorkMatch.objects.filter(freelancer=freelancer, status=None).first()
             work_match.status=1
             work_match.save()
             return   # dodgy redirect i have no idea if this works
