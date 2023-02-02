@@ -81,26 +81,34 @@ class Goodworks(APIView):
 
         return Response(job_context_dict)
 
-    def reject_a_work_match(self, request):
+class reject_a_work_match(APIView):
+
+    def post(self, request):
         try:
             custom_user = CustomUser.objects.get(email=request.data.get('email'))
             user = User.objects.get(user=custom_user)
             freelancer = Freelancer.objects.get(user=user)
-            WorkMatch.objects.first(freelancer=freelancer).update(status='no')
-            return redirect('GoodBridge:MatchingGoodworks')  # dodgy redirect i have no idea if this works
+            work_match = WorkMatch.objects.filter(freelancer=freelancer).first()
+            work_match.status=0
+            work_match.save()
+            return   # dodgy redirect i have no idea if this works
 
         except (CustomUser.DoesNotExist, User.DoesNotExist, Freelancer.DoesNotExist, WorkMatch.DoesNotExist,
                 JobPost.DoesNotExist) as e:
-            return Response
+            return
 
-    def accept_a_work_match(self, request):
+class accept_a_work_match(APIView):
+
+    def post(self, request):
         try:
             custom_user = CustomUser.objects.get(email=request.data.get('email'))
             user = User.objects.get(user=custom_user)
             freelancer = Freelancer.objects.get(user=user)
-            WorkMatch.objects.first(freelancer=freelancer).update(status='yes')
-            return redirect('GoodBridge:MatchingGoodworks')  # dodgy redirect i have no idea if this works
+            work_match = WorkMatch.objects.filter(freelancer=freelancer).first()
+            work_match.status=1
+            work_match.save()
+            return   # dodgy redirect i have no idea if this works
 
         except (CustomUser.DoesNotExist, User.DoesNotExist, Freelancer.DoesNotExist, WorkMatch.DoesNotExist,
                 JobPost.DoesNotExist) as e:
-            return Response
+            return
