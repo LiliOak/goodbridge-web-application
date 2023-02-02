@@ -3,22 +3,18 @@
   <body class="main">
     <div class="container-one">
       <h1 class="bolded">Connecting mission-driven professionals for the modern world of work.</h1>
-      <div class="button-container">
         <router-link to='/login'>
-          <button class="my-button-Login">
+          <button class="button_for_buttoning">
             Login
           </button>
         </router-link>
-      </div>
-      <div class="button-container">
         <router-link to='/signup'>
-          <button class="my-button-SignUp">
+          <button class="button_for_buttoning">
             Sign-Up
           </button>
         </router-link>
-      </div>
     </div>
-    <div class="container">
+    <div class="container_for_content">
       <h1 class="bolded">GoodBridge is more than Dating.</h1>
       <div class="row">
         <div class="column">
@@ -32,7 +28,7 @@
 
     </div>
 
-    <div class="container">
+    <div class="container_for_content">
 
     </div>
 
@@ -73,55 +69,6 @@ export default {
   align-items: center;
 }
 
-.container {
-  height: 40vw;
-  width: 70%;
-  margin-right: 10%;
-  margin-left: 10%;
-  margin-top: 30px;
-  padding: 30px;
-
-  display: flex;
-  flex-direction: column;
-
-
-  background: #F5EAE7;
-  align-items: center;
-}
-
-.button-container {
-  display: flex;
-  align-content: center;
-  justify-content: center;
-}
-
-.my-button-Login {
-  text-align: center;
-  margin-top: 1rem;
-  border-radius: 10px;
-  border: none;
-  padding: 10px 20px;
-  background: #F9680A;
-  font-size: 1.5vw;
-  cursor: pointer;
-  width: 20vw;
-  height: 4vw;
-  color: white;
-}
-
-.my-button-SignUp {
-  margin-bottom: 2rem;
-  margin-top: 1rem;
-  padding: 10px 20px;
-  background: #F9680A;
-  font-size: 1.5vw;
-  cursor: pointer;
-  width: 20vw;
-  height: 4vw;
-  border-radius: 10px;
-  border: none;
-  color: white;
-}
 
 body {
   margin: 0px;

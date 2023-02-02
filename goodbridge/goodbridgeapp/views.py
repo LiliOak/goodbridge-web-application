@@ -64,6 +64,7 @@ class Goodworks(APIView):
             values = []
             for value in workpost.outsourcer.social_values.all():
                 values.append(value.social_value_name)
+            values = ', '.join(values)
 
         except (CustomUser.DoesNotExist, User.DoesNotExist, Freelancer.DoesNotExist, WorkMatch.DoesNotExist,
                 JobPost.DoesNotExist) as e:
@@ -76,6 +77,7 @@ class Goodworks(APIView):
             'hourly_rate': workpost.hourly_rate,
             'location': workpost.location.location,
             'outsourcer': workpost.outsourcer.user.firstname + ' ' + workpost.outsourcer.user.surname,
+            'outsourcer_id': workpost.outsourcer.pk,
             'outsourcer_values': values
         }
 
