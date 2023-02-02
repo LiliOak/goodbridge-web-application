@@ -103,7 +103,7 @@
     width: 100%;
   }
    
-    @media(min-width: 20rem){
+    @media(min-width: 5rem){
         .about-us{
             width: 70%;
             margin-left: auto;
@@ -116,12 +116,15 @@
             margin: 0 auto;
         }
         button {
-            position: absolute;
-            height: 10%;
-            top: 450px;
-            left: 460px;
-            font-size: 5vh;
-            border-radius: 20px;
+          width: 40%;
+          position: absolute;
+          height: 10%;
+          top: 450px;
+          left: 460px;
+          font-size: 2vh;
+          border-radius: 20px;
+         
+
         }
     }
    
