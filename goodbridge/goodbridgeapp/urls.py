@@ -13,5 +13,6 @@ urlpatterns = [
     path('userinfo/', RegisterUserInfoView.as_view(), name='userinfo'),
     path('infodata/', InfoData.as_view(), name='infodata'),
     path('retrieve_user/', RetrieveUserView.as_view(), name='retrieve_user'),
+    path('check_info/', CheckUserInfoFilled.as_view(), name='check_info'),
     path('update_user/', UpdateUserView.as_view(), name="update_user"),
 ]

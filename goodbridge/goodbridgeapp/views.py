@@ -33,8 +33,17 @@ class RegisterUserInfoView(APIView):
         return JsonResponse(serializer.data)
 
 
+class CheckUserInfoFilled(APIView):
+    def post(self, request):
+        user_email = request.data.get('email')
+        custom_user = CustomUser.objects.get(email=user_email)
+        isUserInfoFilled = custom_user.is_userinfo_filled
+        return Response({'isUserInfoFilled' : isUserInfoFilled})
+
+
 def index(request):
     return HttpResponse("Hey there stranger!")
+
 
 class RetrieveUserView(APIView):
     def post(self, request):
