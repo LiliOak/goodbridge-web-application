@@ -37,6 +37,8 @@ import GoBackButton from '@/components/GoBackButton';
 <script>
 import axios from "axios";
 import {Login} from "@/lib";
+import {CheckUserInformation} from "@/lib";
+
 export default {
   name: 'LogIn',
   data() {
@@ -56,7 +58,9 @@ export default {
           email: this.email,
           password: this.password,
         }
-      this.errors = [await Login(formData, '/landing_page')]
+
+      var isFilledUserInfo = await CheckUserInformation(this.email)
+      this.errors = [await Login(formData, '/landing_page', isFilledUserInfo)]
     }
   }
 }

@@ -19,6 +19,9 @@ footer{
     position: fixed;
     bottom: 0;
     width: 100%;
+    height: 3rem;
+    padding-top: 1rem;
+    text-decoration: none;
 }
 
 .copyright {

@@ -2,7 +2,7 @@ import axios from "axios";
 import store from '@/store/index.js';
 import router from '@/router/index.js'
 
-export async function Login(props, routeTo) {
+export async function Login(props, routeTo, isFilledUserInfo, setAuthentication = false) {
     let errors = null;
     await axios.post("api/login/", props)
         .then(response => {
@@ -13,7 +13,7 @@ export async function Login(props, routeTo) {
               store.commit('setRefresh', refresh)
 
               axios.defaults.headers.common['Authorization'] = "JWT " + access
-              if (access) {
+              if (access && setAuthentication) {
                   localStorage.setItem("isAuthenticated", JSON.parse('true'));
               }
 
@@ -21,7 +21,12 @@ export async function Login(props, routeTo) {
               localStorage.setItem("refresh", refresh)
               localStorage.setItem("email", props.email)
 
-              router.push(routeTo)
+              if (!isFilledUserInfo) {
+                  router.push('/info')
+              }
+              else {
+                  router.push(routeTo)
+              }
             })
             .catch(error => {
               errors = error.response.data.detail;
@@ -50,9 +55,41 @@ export async function RejectWorkMatch(email) {
 }
 
 export async function Logout() {
-      const states = ["access", "refresh", "email", "isAuthenticated"];
-      states.forEach((state) => {
+    await ClearData();
+}
+
+export async function ClearData() {
+    const states = ["access", "refresh", "email", "isAuthenticated"];
+    states.forEach((state) => {
         localStorage.removeItem(state)
-      })
-      store.commit('resetState')
+    })
+    store.commit('resetState')
+}
+
+export async function CheckUserInformation(email) {
+    var result = true
+    await axios.post("/api/check_info/", {'email': email})
+        .then(response => {
+            if (!response.data.isUserInfoFilled) {
+                result = false;
+            }
+        })
+        .catch(() => {
+            // do nothing as routeToUserInfo is already true
+        })
+    return result
+}
+
+export function fixLocation(location){
+
+    let location_words = location.split("_");
+    let location_words_fixed = [];   
+          
+    location_words.forEach(location => {
+        location = location.toLowerCase();
+        location = location.charAt(0).toUpperCase() + location.slice(1);
+        location_words_fixed.push(location);
+    });
+
+    return location_words_fixed.join(" ");
 }

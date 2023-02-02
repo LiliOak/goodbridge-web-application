@@ -1,12 +1,17 @@
 import { createRouter, createWebHistory } from 'vue-router';
+import { ClearData } from "@/lib";
 import MainPage from '@/pages/MainPage';
 import LoginPage from '@/pages/LoginPage';
 import SignupPage from '@/pages/SignupPage';
 import LoginWithEmailPage from '@/pages/LoginWithEmailPage';
 import UserInfoPage from '@/pages/UserInfoPage';
 import LandingPage from '@/pages/LandingPage';
+import ContactUsPage from '@/pages/ContactUsPage';
+import AboutUsPage from '@/pages/AboutUsPage';
 import MyProfilePage from '@/pages/MyProfilePage';
 import MatchingGoodworksPage from '@/pages/MatchingGoodworksPage';
+import EditProfilePage from '@/pages/EditProfilePage';
+import {CheckUserInformation} from "@/lib";
 
 function checkAuthentication(to, from, next) {
   const isAuthenticated = localStorage.getItem("isAuthenticated")
@@ -16,12 +21,33 @@ function checkAuthentication(to, from, next) {
   else { next('/')}
 }
 
-function beforeEnterHome(to, from, next) {
+async function beforeEnterHome(to, from, next) {
   const isAuthenticated = localStorage.getItem("isAuthenticated")
   if (isAuthenticated) {
-    next('/landing_page')
+    let email = localStorage.getItem("email")
+    if (await CheckUserInformation(email)) {
+          next('/landing_page')
+    }
+    else {
+      alert("You need to fill in your information first!")
+      next(false)
+    }
   }
-  else { next() }
+  else {
+    ClearData();
+    next()
+  }
+}
+
+async function beforeEnterMenuPage(to, from, next) {
+  let email = localStorage.getItem("email")
+  if (await CheckUserInformation(email)) {
+    next()
+  }
+  else {
+    alert("You need to fill in your information first!")
+    next(false)
+  }
 }
 
 export default createRouter({
@@ -52,19 +78,35 @@ export default createRouter({
       path: '/info',
       name: 'UserInfoPage',
       component: UserInfoPage,
-      beforeEnter: checkAuthentication
     },
     {
       path: '/landing_page',
       name: 'LandingPage',
       component: LandingPage,
       beforeEnter: checkAuthentication,
-
+    },
+    {
+      path: '/contact_us',
+      name: 'ContactUsPage',
+      component: ContactUsPage,
+      beforeEnter: beforeEnterMenuPage,
+    },
+    {
+      path: '/About-Us',
+      name: 'AboutUsPage',
+      component: AboutUsPage,
+      beforeEnter: beforeEnterMenuPage,
     },
     {
       path: '/my_profile',
       name: 'MyProfilePage',
       component: MyProfilePage,
+      beforeEnter: checkAuthentication,
+    },
+    {
+      path: '/edit_profile',
+      name: 'EditProfilePage',
+      component: EditProfilePage,
       beforeEnter: checkAuthentication,
 
     },

@@ -78,7 +78,6 @@ import GoBackButton from '@/components/GoBackButton';
                 this.errors[key] = value;
               })
               this.clear()
-              console.log(this.errors)
             })
       },
       clear() {
@@ -89,14 +88,13 @@ import GoBackButton from '@/components/GoBackButton';
       async logIn() {
         axios.defaults.headers.common['Authorization'] = ''
         localStorage.removeItem("access")
-        localStorage.setItem("isAuthenticated", JSON.parse('false'))
 
         const formData = {
             email: this.email,
             password: this.password,
           }
 
-        Login(formData, '/info')
+        await Login(formData, '/info', false)
       }
     }
   }

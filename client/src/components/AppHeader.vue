@@ -15,7 +15,7 @@
                       </li>
                       <li class="nav-item custom-header-li">
                           <a href="">
-                            <router-link to="/about">
+                            <router-link to="/about-Us">
                               <font-awesome-icon class='icon' icon="fa-solid fa-circle-info" />
                                 About-Us
                             </router-link>
@@ -32,9 +32,8 @@
 
                       <li class="nav-item custom-header-li">
                           <a href="">
-                            <router-link to="/contactUs">
-                              <font-awesome-icon class='icon' icon="fa-solid fa-envelope" />
-                              Contact-Us
+                            <router-link to="/contact_us">
+                              <font-awesome-icon class='icon' icon="fa-solid fa-envelope" />Contact-Us
                             </router-link>
                           </a>
                       </li>
@@ -112,6 +111,7 @@ header {
  position:sticky;
  top: 0px;
  background-color:#2EAD84;
+ z-index:10;
 }
 
 .icon {
@@ -178,7 +178,7 @@ transition: all 0.3s ease-in-out;
 background-color: #F5EAE7;
 }
 
-@media(max-width:767px) {
+@media(max-width:768px) {
 .hamburger {
   display: block;
 }

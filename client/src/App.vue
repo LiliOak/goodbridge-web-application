@@ -72,13 +72,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-align: center;
   color: #2c3e50;
-  margin-top: 0px;
 }
 
 a:visited {
   text-decoration: none;
 }
-
 
 router-link {
   text-decoration: none;
