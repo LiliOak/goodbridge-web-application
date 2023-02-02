@@ -55,6 +55,15 @@
                             
                         </a>
                       </li>
+                      <li class="nav-item custom-header-li" v-if="isAuthenticated">
+                        <a href="">
+                          <router-link to="/matching_goodworks">
+                            <font-awesome-icon class='icon' icon="fa-solid fa-plant" />
+                            Find GoodWorks
+                          </router-link>
+
+                        </a>
+                      </li>
                   </ul>
                   <div v-on:click="toggleMenu" class="hamburger">
                       <span class="bar"></span>
