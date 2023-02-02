@@ -104,4 +104,30 @@
     margin-left: auto;
     margin-right: auto;
   }
+   
+    @media(min-width: 5rem){
+        .about-us{
+            width: 70%;
+            margin-left: auto;
+            margin-right: auto;
+            margin-top: 2%;
+            font-size: 1vm;
+        }
+        .slideshow-container{
+            width: 75%;
+            margin: 0 auto;
+        }
+        button {
+          width: 40%;
+          position: absolute;
+          height: 10%;
+          top: 450px;
+          left: 460px;
+          font-size: 2vh;
+          border-radius: 20px;
+         
+
+        }
+    }
+   
   </style>
