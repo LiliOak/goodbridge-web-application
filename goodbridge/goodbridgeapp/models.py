@@ -148,17 +148,17 @@ class WorkMatch(models.Model):
     status = models.BooleanField(null=True, default=None)
 
 
-class SkillSet(models.Model):
-    STATUSES = (
-        ("FREE", 'Freelancer'),
-        ("OUT", 'Outsourcer'),
-    )
+class FreelancerSkillSet(models.Model):
+    freelancer = models.ForeignKey(Freelancer, on_delete=models.CASCADE)
+    skill = models.ForeignKey(Skill, on_delete=models.CASCADE)
 
-    user_id = models.ForeignKey(User, on_delete=models.CASCADE)
-    user_status = models.CharField(max_length=20, choices=STATUSES, default='FREE')
-    user_job = models.ForeignKey(UserJob, on_delete=models.CASCADE)
+
+class OutsourcerSkillSet(models.Model):
+    outsourcer = models.ForeignKey(Outsourcer, on_delete=models.CASCADE)
+    job_post = models.ForeignKey(JobPost, on_delete=models.CASCADE)
     skill = models.ForeignKey(Skill, on_delete=models.CASCADE)
     required = models.BooleanField(verbose_name='Required')
+
 
 # Many-to-many relationships
 
