@@ -10,6 +10,7 @@ import ContactUsPage from '@/pages/ContactUsPage';
 import AboutUsPage from '@/pages/AboutUsPage';
 import MyProfilePage from '@/pages/MyProfilePage';
 import EditProfilePage from '@/pages/EditProfilePage';
+import UsersPage from '@/pages/UsersPage';
 import {CheckUserInformation} from "@/lib";
 
 function checkAuthentication(to, from, next) {
@@ -52,6 +53,11 @@ async function beforeEnterMenuPage(to, from, next) {
 export default createRouter({
   history: createWebHistory(),
   routes: [
+      {
+      path: '/test',
+      name: 'UsersPage',
+      component: UsersPage,
+    },
     {
       path: '/',
       name: 'MainPage',
