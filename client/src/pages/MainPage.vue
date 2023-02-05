@@ -325,6 +325,9 @@ a {
 }
 
 @media screen and (max-width: 750px) {
+  .bolded{
+    font-size: 150%;
+  }
   .column {
     width: 100%;
   }
@@ -333,9 +336,36 @@ a {
     margin: 0 auto;
   }
   .buttons{
-    top:70%;
+    top:72%;
+    left: 28%;
+    right: 28%;
+  }
+  button {
+    border-radius: 5px;
+    font-size: 0.8em;
+    padding: 1em 2em;
+    
+  }
+  .slideshow-text {
+    top: 35%;
     left: 25%;
-    right: 25%;
+    width: 50%;
+    height: 50%;
+    font-size: 25px;
+  }
+
+
+ 
+}
+
+@media screen and (max-width: 500px){
+  .bolded{
+    font-size: 120%;
+  }
+  .buttons{
+    top:75%;
+    left: 23%;
+    right: 23%;
   }
   button {
     border-radius: 5px;
@@ -344,22 +374,11 @@ a {
     
   }
   .slideshow-text {
-    top: 30%;
+    top: 33%;
     left: 25%;
     width: 50%;
     height: 50%;
     font-size: 20px;
-  }
-
-
- 
-}
-
-@media screen and (max-width: 500px){
-  .buttons{
-    top:75%;
-    left: 20%;
-    right: 20%;
   }
 
 }
