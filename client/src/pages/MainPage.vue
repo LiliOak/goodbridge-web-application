@@ -1,53 +1,53 @@
 <template>
 
   <body class="main">
-    <div class="container" >
-      <h1 class="bolded">Welcome to GoodBridge.</h1>
-      <div class="slideshow-container">
-        <img v-bind:src="currentImage"/>
-        <div class="slideshow-text">{{ currentText }} </div>
-      </div>
-
-      <div class="buttons">
-        <router-link to='/login'>
-          <button class="button_for_buttoning">
-            Login
-          </button>
-        </router-link>
-
-
-        <router-link to='/signup'>
-          <button class="button_for_buttoning">
-            Sign-Up
-          </button>
-        </router-link>
-      </div>
-     </div>
-
-    <div class="container_for_content">
-      <h1>Who we are...</h1>
-      <p class="paragraph">GoodBridge connects professionals who are driven by a sense of
-        purpose or mission, to the dynamic and evolving world of work.
-        Our platform provides a means for individuals to find job opportunities that
-        align with their values and aspirations, and helps to bring people
-        together who share a common purpose. We also connects individuals who are looking for
-        meaningful work and for organizations that want to attract and retain
-        employees who are passionate about making a positive impact.</p>
-      <p class="paragraph">GoodFriends is a networking platform designed
-        for people who are driven by a sense of purpose and are seeking
-        companionship with like-minded colleagues, mentors, and collaboration partners.
-        This platform aims to bring together individuals who share common values and
-        aspirations, providing a space for them to connect, build relationships,
-        and collaborate. It serves as a hub for purpose-driven individuals to
-        find new opportunities for growth, both professionally and personally,
-        through meaningful connections with others who share similar interests and goals.
-        GoodFriends can provide its members with a supportive community, access to mentorship
-        and guidance, as well as the potential for new partnerships and projects.
-        By creating an environment where individuals can network and connect
-        with others who share their values, GoodFriends helps to foster a sense of
-        community and purpose in the modern world of work.</p>
-
+  <div class="container" >
+    <h1 class="bolded">Welcome to GoodBridge.</h1>
+    <div class="slideshow-container">
+      <img v-bind:src="currentImage"/>
+      <div class="slideshow-text">{{ currentText }} </div>
     </div>
+
+    <div class="buttons">
+      <router-link to='/login'>
+        <button class="button-slide1">
+          Login
+        </button>
+      </router-link>
+
+
+      <router-link to='/signup'>
+        <button class="button-slide2">
+          Sign-Up
+        </button>
+      </router-link>
+    </div>
+  </div>
+
+  <div class="container-one">
+    <h1>Who we are...</h1>
+    <p class="paragraph">GoodBridge connects professionals who are driven by a sense of
+      purpose or mission, to the dynamic and evolving world of work.
+      Our platform provides a means for individuals to find job opportunities that
+      align with their values and aspirations, and helps to bring people
+      together who share a common purpose. We also connects individuals who are looking for
+      meaningful work and for organizations that want to attract and retain
+      employees who are passionate about making a positive impact.</p>
+    <p class="paragraph">GoodFriends is a networking platform designed
+      for people who are driven by a sense of purpose and are seeking
+      companionship with like-minded colleagues, mentors, and collaboration partners.
+      This platform aims to bring together individuals who share common values and
+      aspirations, providing a space for them to connect, build relationships,
+      and collaborate. It serves as a hub for purpose-driven individuals to
+      find new opportunities for growth, both professionally and personally,
+      through meaningful connections with others who share similar interests and goals.
+      GoodFriends can provide its members with a supportive community, access to mentorship
+      and guidance, as well as the potential for new partnerships and projects.
+      By creating an environment where individuals can network and connect
+      with others who share their values, GoodFriends helps to foster a sense of
+      community and purpose in the modern world of work.</p>
+
+  </div>
   </body>
 </template>
 
@@ -60,61 +60,61 @@ export default {
   props: ['forceRerender'],
 
   data(){
-        return{
-            images: [
-            require('@/assets/Pictures/4.jpg'),
-            require('@/assets/Pictures/2.jpg'),
-            require('@/assets/Pictures/6.jpg')
-          ],
-          texts: [
-            'We are connecting mission-driven professionals for the modern world of work.',
-            'Be the first to make a move by clicking below',
-            'Connecting mission-driven professionals for the modern world of work.'
-          ],
-          currentIndex:0,
-          currentImageIndex:0,
+    return{
+      images: [
+        require('@/assets/Pictures/4.jpg'),
+        require('@/assets/Pictures/2.jpg'),
+        require('@/assets/Pictures/6.jpg')
+      ],
+      texts: [
+        'We are connecting mission-driven professionals for the modern world of work.',
+        'Be the first to make a move by clicking below',
+        'Connecting mission-driven professionals for the modern world of work.'
+      ],
+      currentIndex:0,
+      currentImageIndex:0,
 
-        }
+    }
+  },
+  computed:{
+    currentImage(){
+      return this.images[this.currentIndex]
     },
-    computed:{
-        currentImage(){
-            return this.images[this.currentIndex]
-        },
-        currentText() {
-        return this.texts[this.currentImageIndex]
-        }
-
-    },
-    methods:{
-        nextImage(){
-            if (this.currentIndex===this.images.length -1){
-                this.currentIndex=0
-            }else{
-                this.currentIndex++
-            }
-        },
-        nextText(){
-            if (this.currentImageIndex===this.texts.length -1){
-                this.currentImageIndex=0
-            }else{
-                this.currentImageIndex++
-            }
-        },
-
-    },
-    created(){
-        setInterval(()=>{
-            this.nextImage()
-        },4000)
-        setInterval(()=>{
-            this.nextText()
-        },4000)
-
-
-        this.forceRerender()
+    currentText() {
+      return this.texts[this.currentImageIndex]
     }
 
+  },
+  methods:{
+    nextImage(){
+      if (this.currentIndex===this.images.length -1){
+        this.currentIndex=0
+      }else{
+        this.currentIndex++
+      }
+    },
+    nextText(){
+      if (this.currentImageIndex===this.texts.length -1){
+        this.currentImageIndex=0
+      }else{
+        this.currentImageIndex++
+      }
+    },
+
+  },
+  created(){
+    setInterval(()=>{
+      this.nextImage()
+    },4000)
+    setInterval(()=>{
+      this.nextText()
+    },4000)
+
+
+    this.forceRerender()
   }
+
+}
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
@@ -125,11 +125,11 @@ export default {
 }
 
 .slideshow-container{
-    padding-top: 1rem;
-    height: 50%;
-    width: 100%;
+  padding-top: 1rem;
+  height: 50%;
+  width: 100%;
 
-  }
+}
 .bolded {
   padding-top: 3rem;
   margin-top: 0;
@@ -137,12 +137,12 @@ export default {
   font-size: 3vw;
 }
 img{
-    object-fit: cover;
-    width: 80%;
-    height: 100%;
-    border-radius: 20px;
+  object-fit: cover;
+  width: 80%;
+  height: 100%;
+  border-radius: 20px;
 
-  }
+}
 
 .container-one {
 
