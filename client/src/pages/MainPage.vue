@@ -26,14 +26,14 @@
 
     <div class="container-one">
       <h1>Who we are...</h1>
-      <p class="paragraph">GoodBridge connects professionals who are driven by a sense of 
+      <p>GoodBridge connects professionals who are driven by a sense of 
         purpose or mission, to the dynamic and evolving world of work. 
         Our platform provides a means for individuals to find job opportunities that 
         align with their values and aspirations, and helps to bring people 
         together who share a common purpose. We also connects individuals who are looking for 
         meaningful work and for organizations that want to attract and retain 
         employees who are passionate about making a positive impact.</p>
-      <p class="paragraph">GoodFriends is a networking platform designed 
+      <p>GoodFriends is a networking platform designed 
         for people who are driven by a sense of purpose and are seeking 
         companionship with like-minded colleagues, mentors, and collaboration partners. 
         This platform aims to bring together individuals who share common values and 
@@ -62,9 +62,9 @@ export default {
   data(){
         return{
             images: [
-            require('@/assets/Pictures/4.jpg'),
+            require('@/assets/Pictures/clear1.jpg'),
             require('@/assets/Pictures/2.jpg'),
-            require('@/assets/Pictures/6.jpg')
+            require('@/assets/Pictures/clear2.jpg')
           ],
           texts: [
             'We are connecting mission-driven professionals for the modern world of work.',
@@ -141,24 +141,20 @@ img{
     width: 80%;
     height: 100%;
     border-radius: 20px;
-    
+    opacity: .6;
   }
 
 .container-one {
-  
-  
-  
   margin-right: 10%;
   margin-left: 10%;
   margin-top: 30px;
   padding: 30px;
-
   display: flex;
   flex-direction: column;
   border-radius: 20px;
-
   background: #F5EAE7;
   align-items: center;
+  margin-bottom: 5rem;
 }
 
 .container{
@@ -167,9 +163,9 @@ img{
 .buttons{
   position: absolute;
   bottom: 1em;
-  top: 520px;
-  left: 500px;
-  right: 500px;
+  top: 650px;
+  left: 450px;
+  right: 450px;
   display: flex;
   justify-content: space-between;
   padding: 0 1em;
@@ -230,7 +226,13 @@ body {
 
 }
 
-h1,
+.container-one h1{
+  margin-bottom: 2rem;
+  font-size: 3.5vh;
+}
+.container-one p{
+  font-size: 2.5vh;
+}
 h2 {
   font-weight: normal;
 }
@@ -262,17 +264,38 @@ a {
   width: 70vw;
   height: 50vh;
   position: absolute;
-  top: 300px;
+  top: 450px;
   left: 250px;
-  color: green;
+  color: black;
   font-size: 3em;
   font-weight: bolder;
   
 }
+@media screen and (max-width: 1400px){
+  .buttons{
+    top:65%;
+    left: 33%;
+    right: 33%;
+  }
+  button {
+    border-radius: 5px;
+    font-size: 0.8em;
+    padding: 1.5em 3em;
+    
+  }
+  .slideshow-text {
+    top: 40%;
+    left: 25%;
+    width: 50%;
+    height: 50%;
+    font-size: 30px;
+  }
+ 
+
+}
 
 
-
-@media screen and (max-width: 765px) {
+@media screen and (max-width: 1200px) {
   .column {
     width: 100%;
   }
@@ -281,18 +304,18 @@ a {
     margin: 0 auto;
   }
   .buttons{
-    top:60%;
-    left: 34%;
-    right: 34%;
+    top:65%;
+    left: 30%;
+    right: 30%;
   }
   button {
     border-radius: 5px;
     font-size: 0.8em;
-    padding: 0.5em 1em;
+    padding: 1.5em 2em;
     
   }
   .slideshow-text {
-    top: 30%;
+    top: 40%;
     left: 25%;
     width: 50%;
     height: 50%;
@@ -301,7 +324,7 @@ a {
  
 }
 
-@media screen and (max-width: 500px) {
+@media screen and (max-width: 750px) {
   .column {
     width: 100%;
   }
@@ -310,7 +333,7 @@ a {
     margin: 0 auto;
   }
   .buttons{
-    top:60%;
+    top:70%;
     left: 25%;
     right: 25%;
   }
@@ -327,6 +350,17 @@ a {
     height: 50%;
     font-size: 20px;
   }
+
+
  
+}
+
+@media screen and (max-width: 500px){
+  .buttons{
+    top:75%;
+    left: 20%;
+    right: 20%;
+  }
+
 }
 </style>
