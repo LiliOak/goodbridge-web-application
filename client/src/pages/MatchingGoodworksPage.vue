@@ -59,8 +59,6 @@ export default {
         this.job_context_dict = response;
         try {
           this.outsourcer_link = this.job_context_dict.outsourcer.replace(/ /g, "_").concat("_").concat(this.job_context_dict.outsourcer_id);
-          console.log(this.outsourcer_link);
-          console.log(this.job_context_dict)
         }
         catch{
           this.outsourcer= '';

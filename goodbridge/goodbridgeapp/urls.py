@@ -15,9 +15,6 @@ urlpatterns = [
     path('retrieve_user/', RetrieveUserView.as_view(), name='retrieve_user'),
     path('check_info/', CheckUserInfoFilled.as_view(), name='check_info'),
     path('update_user/', UpdateUserView.as_view(), name="update_user"),
-    path('timezones/', Timezones.as_view(), name='timezones'),
-    path('retrieve_user/', RetrieveUserView.as_view(), name='retrieve_user'),
     path('goodworks/retrieve_works/', Goodworks.as_view(), name='retrieve_work_matches'),
-    path('goodworks/accept_work/', accept_a_work_match.as_view(), name='accept_work_match'),
-    path('goodworks/reject_work/', reject_a_work_match.as_view(), name='reject_work_match')
+    path('goodworks/change_workmatch_status/', DecideWorkMatch.as_view(), name='change_workmatch_status'),
 ]

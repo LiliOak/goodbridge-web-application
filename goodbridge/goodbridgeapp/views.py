@@ -107,7 +107,7 @@ class Goodworks(APIView):
 
         return Response(job_context_dict)
 
-class reject_a_work_match(APIView):
+class DecideWorkMatch(APIView):
 
     def post(self, request):
         try:
@@ -115,26 +115,10 @@ class reject_a_work_match(APIView):
             user = User.objects.get(user=custom_user)
             freelancer = Freelancer.objects.get(user=user)
             work_match = WorkMatch.objects.filter(freelancer=freelancer, status=None).first()
-            work_match.status=0
+            work_match.status = request.data.get('status')
             work_match.save()
-            return   # dodgy redirect i have no idea if this works
+            return Response(status=status.HTTP_200_OK)
 
         except (CustomUser.DoesNotExist, User.DoesNotExist, Freelancer.DoesNotExist, WorkMatch.DoesNotExist,
                 JobPost.DoesNotExist) as e:
-            return
-
-class accept_a_work_match(APIView):
-
-    def post(self, request):
-        try:
-            custom_user = CustomUser.objects.get(email=request.data.get('email'))
-            user = User.objects.get(user=custom_user)
-            freelancer = Freelancer.objects.get(user=user)
-            work_match = WorkMatch.objects.filter(freelancer=freelancer, status=None).first()
-            work_match.status=1
-            work_match.save()
-            return   # dodgy redirect i have no idea if this works
-
-        except (CustomUser.DoesNotExist, User.DoesNotExist, Freelancer.DoesNotExist, WorkMatch.DoesNotExist,
-                JobPost.DoesNotExist) as e:
-            return
+            return Response(status=status.HTTP_400_BAD_REQUEST)

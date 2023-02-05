@@ -45,12 +45,12 @@ export async function GetWorkMatches(email) {
 }
 
 export async function AcceptWorkMatch(email) {
-    const response = await axios.post("/api/goodworks/accept_work/", {'email': email})
+    const response = await axios.post("/api/goodworks/change_workmatch_status/", {'email': email, 'status':1})
     return response.data
 }
 
 export async function RejectWorkMatch(email) {
-    const response = await axios.post("/api/goodworks/reject_work/", {'email': email})
+    const response = await axios.post("/api/goodworks/change_workmatch_status/", {'email': email, 'status':0})
     return response.data
 }
 
