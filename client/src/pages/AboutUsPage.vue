@@ -2,15 +2,33 @@
     <div>
       <div class="slideshow-container">
         <img v-bind:src="currentImage"/>
-        <button @click="submitForm"><a>Sign-up to our Newsletter</a></button>
+        <router-link to=''>
+        <button>Sign-up to our Newsletter</button>
+        </router-link>
       </div>
     </div>
     <div class="about-us">    
       <h1>About Us</h1>
-      <p>GoodBridge is a social platform that connect professionals based on shared values so that people feel less isolated and more valued in the modern world of work. </p>
-      <p>GoodBridge offers two modes of matching - </p>
-      <p>1. GoodWorks: Connecting socially-conscious brands with like-minded freelancers through an ethical matching platform. </p>
-      <p>2. GoodFriends: Networking for purpose-driven people who are seeking companionship with like-minded colleagues, mentors and collaboration partners. </p>
+      <p >GoodBridge connects professionals who are driven by a sense of
+            purpose or mission, to the dynamic and evolving world of work.
+            Our platform provides a means for individuals to find job opportunities that
+            align with their values and aspirations, and helps to bring people
+            together who share a common purpose. We also connects individuals who are looking for
+            meaningful work and for organizations that want to attract and retain
+            employees who are passionate about making a positive impact.</p>
+          <p>GoodFriends is a networking platform designed
+            for people who are driven by a sense of purpose and are seeking
+            companionship with like-minded colleagues, mentors, and collaboration partners.
+            This platform aims to bring together individuals who share common values and
+            aspirations, providing a space for them to connect, build relationships,
+            and collaborate. It serves as a hub for purpose-driven individuals to
+            find new opportunities for growth, both professionally and personally,
+            through meaningful connections with others who share similar interests and goals.
+            GoodFriends can provide its members with a supportive community, access to mentorship
+            and guidance, as well as the potential for new partnerships and projects.
+            By creating an environment where individuals can network and connect
+            with others who share their values, GoodFriends helps to foster a sense of
+            community and purpose in the modern world of work.</p>
     </div>
   </template>
 
@@ -66,14 +84,14 @@
     border: none;
     color: #fff;
     cursor: pointer;
-    border-radius: 20px;
+    border-radius: 10px;
   }
-  button>a {
+  button{
     font-size: 3vh;
   }
   .about-us h1{
     margin-bottom: 2rem;
-    font-size: 3.5vh;
+    font-weight: normal;
   }
   .about-us p{
     font-size: 2.5vh;
@@ -104,18 +122,21 @@
     margin-left: auto;
     margin-right: auto;
   }
-   
-    @media(min-width: 5rem){
-        .about-us{
-            width: 70%;
-            margin-left: auto;
-            margin-right: auto;
-            margin-top: 2%;
-            font-size: 1vm;
-        }
-        .slideshow-container{
-            width: 75%;
-            margin: 0 auto;
-        }
+  @media screen and (max-width: 830px){
+    .slideshow-container button {
+      
+      font-size: large;
     }
+
+  }
+
+  @media screen and (max-width: 560px){
+    .slideshow-container button {
+      
+      font-size: small;
+    }
+
+  }
+ 
+  
 </style>

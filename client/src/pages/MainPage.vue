@@ -23,26 +23,17 @@
       <div id="who-are-we-container">
         <div id="text">
           <h1>Who are we...?</h1>
-          <p class="paragraph">GoodBridge connects professionals who are driven by a sense of
-            purpose or mission, to the dynamic and evolving world of work.
-            Our platform provides a means for individuals to find job opportunities that
-            align with their values and aspirations, and helps to bring people
-            together who share a common purpose. We also connects individuals who are looking for
-            meaningful work and for organizations that want to attract and retain
-            employees who are passionate about making a positive impact.</p>
-          <p class="paragraph">GoodFriends is a networking platform designed
-            for people who are driven by a sense of purpose and are seeking
-            companionship with like-minded colleagues, mentors, and collaboration partners.
-            This platform aims to bring together individuals who share common values and
-            aspirations, providing a space for them to connect, build relationships,
-            and collaborate. It serves as a hub for purpose-driven individuals to
-            find new opportunities for growth, both professionally and personally,
-            through meaningful connections with others who share similar interests and goals.
-            GoodFriends can provide its members with a supportive community, access to mentorship
-            and guidance, as well as the potential for new partnerships and projects.
-            By creating an environment where individuals can network and connect
-            with others who share their values, GoodFriends helps to foster a sense of
-            community and purpose in the modern world of work.</p>
+          <p>GoodBridge is a social platform that connect professionals based on shared values so that people feel less isolated and more valued in the modern world of work. </p>
+          <p>GoodBridge offers two modes of matching - </p>
+          <p>1. GoodWorks: Connecting socially-conscious brands with like-minded freelancers through an ethical matching platform. </p>
+          <p>2. GoodFriends: Networking for purpose-driven people who are seeking companionship with like-minded colleagues, mentors and collaboration partners. </p>
+
+
+
+
+
+
+          
           </div>
       </div>
     </div>
@@ -134,7 +125,7 @@ export default {
   position: absolute;
   width: 25%;
   height: 10%;
-  top: 45%;
+  top: 50%;
   cursor: pointer;
   border-radius: 10px;
   background-color: #F9680A;;
@@ -166,6 +157,9 @@ img{
 .container{
   position: relative;
 }
+p{
+  font-size: 2.5vh;
+}
 
 h1{
   font-weight: normal;
@@ -173,13 +167,13 @@ h1{
 
 .slideshow-text {
   position: absolute;
-  top: 5%;
+  top: 20%;
   width: 80%;
   height: 20%;
   text-align: center;
   left: 10%;
-  font-size: 2rem;
-  color: green;
+  font-size: 3rem;
+  color: black;
 }
 @media screen and (max-width: 1400px){
   .buttons{
@@ -194,12 +188,22 @@ h1{
     
   }
   .slideshow-text {
-    top: 40%;
+    top: 20%;
     left: 25%;
     width: 50%;
     height: 50%;
-    font-size: 30px;
+    font-size: 33px;
   }
+
+  #login-button{
+    top: 55%;
+    font-size: large;
+  }
+  #signup-button{
+    top: 55%;
+    font-size: large;
+  }
+
  
 
 }
@@ -225,11 +229,19 @@ h1{
     
   }
   .slideshow-text {
-    top: 40%;
+    top: 15%;
     left: 25%;
     width: 50%;
     height: 50%;
-    font-size: 24px;
+    font-size: 30px;
+  }
+  #login-button{
+    top: 65%;
+    font-size: large;
+  }
+  #signup-button{
+    top: 65%;
+    font-size: large;
   }
  
 }
@@ -257,38 +269,58 @@ h1{
     
   }
   .slideshow-text {
-    top: 35%;
+    top: 5%;
     left: 25%;
     width: 50%;
     height: 50%;
     font-size: 25px;
   }
 
+  #login-button{
+    top: 75%;
+    font-size: small;
+  }
+  #signup-button{
+    top: 75%;
+    font-size: small;
+  }
+}
+ 
+
 
  
-}
+
 
 @media screen and (max-width: 500px){
   .bolded{
     font-size: 120%;
   }
   .buttons{
-    top:75%;
+    top:85%;
     left: 23%;
     right: 23%;
   }
   button {
+  
     border-radius: 5px;
     font-size: 0.8em;
     padding: 0.5em 1em;
     
   }
   .slideshow-text {
-    top: 33%;
+    top: 10%;
     left: 25%;
     width: 50%;
     height: 50%;
     font-size: 20px;
+  }
+  #login-button{
+    top: 80%;
+    font-size: small;
+  }
+  #signup-button{
+    top: 80%;
+    font-size: small;
   }
 
 }
