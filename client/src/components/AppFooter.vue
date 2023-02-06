@@ -67,7 +67,7 @@ footer{
 export default {
   data() {
     return {
-      footerVisible: true
+      footerVisible: false
     };
   },
   mounted() {
@@ -79,7 +79,7 @@ export default {
   methods: {
     handleScroll() {
       const scrollPosition = window.pageYOffset;
-      this.footerVisible = scrollPosition <= 200;
+      this.footerVisible = scrollPosition > 200 ;
     }
   }
 };
