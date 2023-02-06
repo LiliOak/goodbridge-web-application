@@ -229,7 +229,7 @@ def populate():
          "hourly_rate": 12.50,
          "description": "The Christmas fair should be photographed on the 23th December.",
          "created_at": datetime.datetime(2022, 10, 27, 12, 0, 0, tzinfo=pytz.UTC),
-         "roles": ["Photography", ],
+         "job_types": ["Photography", ],
          "matched_freelancers": ["john.johnson@gmail.com"]},
     ]
 
@@ -364,9 +364,9 @@ def add_job_post(dictionary):
 
     job_post.created_at = dictionary["created_at"]
 
-    for user_job_required in dictionary["roles"]:
+    for user_job_required in dictionary["job_types"]:
         role = UserJob.objects.get(user_job_name=user_job_required)
-        job_post.roles.add(role)
+        job_post.job_types.add(role)
 
     job_post.save()
 

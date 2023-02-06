@@ -125,12 +125,11 @@ class UserJob(models.Model):
 class JobPost(models.Model):
     outsourcer = models.ForeignKey(Outsourcer, on_delete=models.CASCADE)
     title = models.CharField(max_length=256, default="DEFAULT")
-    work_type = models.CharField(max_length=256, help_text="Type of work")
     location = models.ForeignKey(Location, on_delete=models.CASCADE)
     hourly_rate = models.DecimalField(max_digits=10, decimal_places=2)
     description = models.TextField(blank=False)
     created_at = models.DateTimeField(auto_now_add=True)
-    roles = models.ManyToManyField(UserJob)
+    job_types = models.ManyToManyField(UserJob)
 
 
 class Skill(models.Model):
@@ -145,7 +144,8 @@ class WorkMatch(models.Model):
     freelancer = models.ForeignKey(Freelancer, on_delete=models.CASCADE)
     outsourcer = models.ForeignKey(Outsourcer, on_delete=models.CASCADE)
     job_post = models.ForeignKey(JobPost, on_delete=models.CASCADE)
-    status = models.BooleanField(null=True, default=None)
+    outsourcer_confirmed = models.BooleanField(null=True, default=None)
+    freelancer_confirmed = models.BooleanField(null=True, default=None)
 
 
 class FreelancerSkillSet(models.Model):
@@ -168,5 +168,5 @@ class OutsourcerSkillSet(models.Model):
 
 class FriendMatch(models.Model):
     id = models.AutoField(primary_key=True)
-    user1 = models.OneToOneField(User, on_delete=models.CASCADE, related_name='user1')
-    user2 = models.OneToOneField(User, on_delete=models.CASCADE, related_name='user2')
+    user1 = models.ForeignKey(User, on_delete=models.CASCADE, related_name='user1')
+    user2 = models.ForeignKey(User, on_delete=models.CASCADE, related_name='user2')

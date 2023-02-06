@@ -39,10 +39,6 @@ class LocationAdmin(admin.ModelAdmin):
     list_display = ('location',)
 
 
-class SocialValueAdmin(admin.ModelAdmin):
-    list_display = ('social_value_name',)
-
-
 class FreelancerAdmin(admin.ModelAdmin):
     list_display = ('user',)
 
@@ -56,7 +52,7 @@ class UserJobAdmin(admin.ModelAdmin):
 
 
 class JobPostAdmin(admin.ModelAdmin):
-    list_display = ('outsourcer', 'title', 'work_type', 'location',
+    list_display = ('outsourcer', 'title', 'location',
                     'hourly_rate', 'description', 'created_at')
 
 
