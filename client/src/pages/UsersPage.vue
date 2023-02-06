@@ -20,9 +20,9 @@
     methods: {
       async submitData() {
         this.email = localStorage.getItem("email");
-        this.skills = [1,2,3,4,5];
-        this.job = 'Christmas Fair Photography';
-        this.hourly_rate = 11;
+        this.skills = [10,11,12];
+        this.job = 'Animation';
+        this.hourly_rate = 12;
 
         const formData = {
           email: this.email,
