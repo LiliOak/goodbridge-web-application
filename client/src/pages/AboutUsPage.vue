@@ -117,17 +117,5 @@
             width: 75%;
             margin: 0 auto;
         }
-        button {
-          width: 40%;
-          position: absolute;
-          height: 10%;
-          top: 450px;
-          left: 460px;
-          font-size: 2vh;
-          border-radius: 20px;
-         
-
-        }
     }
-   
-  </style>
+</style>
