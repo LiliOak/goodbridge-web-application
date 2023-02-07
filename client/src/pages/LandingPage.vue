@@ -6,7 +6,7 @@
     </div>
 
     <div class="buttons">
-        <router-link to=''>
+        <router-link to='/goodfriends_form'>
           <button class="button-slide1">
             GoodFriends Matches
           </button>
@@ -19,7 +19,7 @@
           </button>
         </router-link>
 
-        <router-link to=''>
+        <router-link to='goodworksfreelancer_form'>
           <button class="button-slide2">
             Freelancers Matches
           </button>
