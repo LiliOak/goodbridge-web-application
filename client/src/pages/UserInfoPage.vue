@@ -19,7 +19,7 @@
             <option>Asia</option>
             <option>North America</option>
             <option>South America</option>
-            <option>Australia</option>
+            <option>Antarctica</option>
             <option>Africa</option>
             <option>Oceania</option>
           </select><br>

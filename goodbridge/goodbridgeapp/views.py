@@ -33,42 +33,119 @@ class RegisterUserInfoView(APIView):
         return JsonResponse(serializer.data)
 
 
-class FreelanceMatching(APIView):
+class Matching(APIView):
     def post(self, request):
         user_email = request.data.get('email')
-        data = getUserData(user_email)
-        location = data['user'].location
-        user = data['user']
-
-        skills = request.data.get('skills')
-        job = request.data.get('job')
-        hourly_rate = request.data.get('hourly_rate')
-
-        freelancer = setFreelancerSkillSet(user, skills, hourly_rate)
+        user_data = getUserData(user_email)
+        user = user_data['user']
+        matching_type = request.GET.get('type', None)
 
         # TODO: skill and pay rate margins ???
         SKILL_MARGIN = 0
         # PAY_RATE_MARGIN = ?
 
-        # Get all the outsourcers which relate to the matching job posts
-        # and their corresponding skills only if there is a match in rates of pay
+        result = False
+        if matching_type == 'freelancer':
+            result = matchWithOutsourcers(request, user, SKILL_MARGIN)
+        else:
+            result = matchWithFreelancers(request, user, SKILL_MARGIN)
 
-        matching_job_posts = matchLocations(location.id, job, hourly_rate)
+        return Response({'type': result})
 
-        outsourcers_skill_set = getOutsourcersSkillSets(matching_job_posts)
-        freelancer_skill_set = getFreelancerSkillSet(freelancer)
 
-        for outsourcer_id in outsourcers_skill_set['skills']:
-            job_post_id = outsourcers_skill_set['job_posts'][outsourcer_id]
-            related_job_post = JobPost.objects.get(id=job_post_id)
-            if matchSkills(outsourcers_skill_set['skills'][outsourcer_id], freelancer_skill_set, SKILL_MARGIN):
-                match = matchValues(outsourcer_id, freelancer)
-                if match:
-                    outsourcer = Outsourcer.objects.get(id=outsourcer_id)
-                    WorkMatch.objects.create(freelancer=freelancer, outsourcer=outsourcer, job_post=related_job_post, status=False)
+def createOutsourcer(user, values, company):
+    outsourcer = Outsourcer.objects.get_or_create(user=user, company=company)[0]
 
-        # Add them to a dictionary
-        return Response({'matching_values': match})
+    for value in values:
+        value_object = SocialValue.objects.get_object_or_404(social_value_name=value)
+        if value_object not in outsourcer.social_values:
+            outsourcer.social_values.add(value_object.id)
+
+    return outsourcer
+
+
+def matchWithFreelancers(request, user, SKILL_MARGIN):
+    job_title = request.data.get('title')
+    job_description = request.data.get('description')
+
+    job_location = request.data.get('location').upper().replace(' ', '_')
+    job_location = Location.objects.get_object_or_404(location=job_location)
+
+    job_hourly_rate = request.data.get('hourly_rate')
+    jobs = request.data.get('jobs')
+    job_skills = request.data.get('skills')
+    outsourcer_company = request.data.get('company')
+    values = request.data.get('values')
+
+    outsourcer = createOutsourcer(user, values, outsourcer_company)
+
+    job_post = JobPost.objects.get_or_create(outsourcer=outsourcer, title=job_title, location=job_location,
+                                      hourly_rate=job_hourly_rate, description=job_description)[0]
+    for job in jobs:
+        job_object = UserJob.objects.get_object_or_404(user_job_name=job)
+        job_post.job_types.add(job_object.id)
+
+    setOutsourcerSkillSet(job_post, job_skills)
+    matching_freelancers = getMatchingFreelancerIDs(job_post)
+
+    freelancers_skill_set = getFreelancersSkillSets(matching_freelancers)
+    outsourcer_skill_set = job_skills
+
+    result = False
+    for freelancer_id in freelancers_skill_set:
+        if matchSkills(freelancer_skill_set=freelancers_skill_set[freelancer_id],
+                       outsourcer_skill_set=outsourcer_skill_set,
+                       skill_margin=SKILL_MARGIN):
+            match = matchValues(outsourcer_id=outsourcer.id, freelancer_id=freelancer_id)
+            if match:
+                result = match
+                freelancer = Freelancer.objects.get_object_or_404(id=freelancer_id)
+                WorkMatch.objects.get_or_createcreate(freelancer=freelancer, outsourcer=outsourcer, job_post=job_post)
+    return result
+
+
+def matchWithOutsourcers(request, user, SKILL_MARGIN):
+    skills = request.data.get('skills')
+    job = request.data.get('job')
+    hourly_rate = request.data.get('hourly_rate')
+    freelancer = Freelancer.objects.get_or_create(user=user, hourly_rate=hourly_rate)[0]
+
+    setFreelancerSkillSet(freelancer, skills)
+
+    # Get all the outsourcers which relate to the matching job posts
+    # and their corresponding skills only if there is a match in rates of pay
+    matching_job_posts = getMatchingJobIDs(freelancer, job)
+
+    outsourcers_skill_set = getOutsourcersSkillSets(matching_job_posts)
+    freelancer_skill_set = skills
+
+    result = False
+    # Add them to a dictionary
+    for outsourcer_id in outsourcers_skill_set['skills']:
+        job_post_id = outsourcers_skill_set['job_posts'][outsourcer_id]
+        related_job_post = JobPost.objects.get_object_or_404(id=job_post_id)
+        if matchSkills(outsourcer_skill_set=outsourcers_skill_set['skills'][outsourcer_id],
+                       freelancer_skill_set=freelancer_skill_set,
+                       skill_margin=SKILL_MARGIN):
+            match = matchValues(outsourcer_id=outsourcer_id, freelancer_id=freelancer.id)
+            if match:
+                result = match
+                outsourcer = Outsourcer.objects.get_object_or_404(id=outsourcer_id)
+                WorkMatch.objects.get_or_create(freelancer=freelancer, outsourcer=outsourcer, job_post=related_job_post)
+    return result
+
+
+def getFreelancersSkillSets(matching_freelancers):
+    matching_freelance_entries = FreelancerSkillSet.objects.filter(freelancer__in=matching_freelancers)
+    freelancers = matching_freelance_entries.order_by().values('freelancer').distinct()
+
+    freelancers_skill_set = {}
+    for index in range(len(freelancers)):
+        freelancer_id = freelancers[index]['freelancer']
+        skills = matching_freelance_entries.filter(freelancer=freelancer_id).values('skill')
+        freelancers_skill_set[freelancer_id] = [skill['skill'] for skill in skills]
+
+    return freelancers_skill_set
 
 
 # Get the matching outsourcers skills according to the matching job posts
@@ -89,28 +166,25 @@ def getOutsourcersSkillSets(matching_job_posts):
     return outsourcers_skill_set
 
 
-# Get the freelancer's skill set
-def getFreelancerSkillSet(freelancer):
-    matching_freelancer_entries = FreelancerSkillSet.objects.filter(freelancer=freelancer).values('skill')
-    freelancer_skill_set = [skill['skill'] for skill in matching_freelancer_entries]
-    return freelancer_skill_set
-
-
 # Set the freelancer skill set
-def setFreelancerSkillSet(user, skills, hourly_rate):
-    freelancer = Freelancer.objects.create(user=user, hourly_rate=hourly_rate)
+def setFreelancerSkillSet(freelancer, skills):
     for skill in skills:
-        skill = Skill.objects.get(id=skill)
-        FreelancerSkillSet.objects.create(freelancer=freelancer, skill=skill)
+        skill = Skill.objects.get_object_or_404(id=skill)
+        FreelancerSkillSet.objects.get_or_create(freelancer=freelancer, skill=skill)
 
-    return freelancer
+
+def setOutsourcerSkillSet(job_post, skills):
+    outsourcer = job_post.outsourcer
+    for skill in skills:
+        skill = Skill.objects.get_object_or_404(id=skill)
+        OutsourcerSkillSet.objects.get_or_create(job_post=job_post, outsourcer=outsourcer, skill=skill)
 
 
 # Match outsourcer and freelancer according to social values
-def matchValues(outsourcer_id, freelancer):
-    freelancer_user = freelancer.user
-    freelancer_values = freelancer_user.values
-    outsourcer = Outsourcer.objects.get(id=outsourcer_id)
+def matchValues(outsourcer_id, freelancer_id):
+    freelancer = Freelancer.objects.get_object_or_404(id=freelancer_id)
+    freelancer_values = freelancer.user.values
+    outsourcer = Outsourcer.objects.get_object_or_404(id=outsourcer_id)
     outsourcer_values = outsourcer.social_values
 
     outsourcer_set_values = set()
@@ -150,21 +224,23 @@ def matchRateOfPay(outsourcer_h_rate, freelancer_h_rate):
 
 
 # Match according to location => job type => rate of pay
-def matchLocations(location, job, freelancer_hourly_rate):
+def getMatchingJobIDs(freelancer, job):
     # getting only those job posts that have the same location and work_type
-    job_posts = JobPost.objects.filter(location=location).filter(roles__user_job_name=job)
-    ids = []
-    for jp in job_posts:
-        if matchRateOfPay(jp.hourly_rate, freelancer_hourly_rate):
-            ids.append(jp.id)
-    # returns job_posts which match with the freelancer's location and job
-    return ids
+    job_posts = JobPost.objects.filter(location=freelancer.user.location).filter(job_types__user_job_name=job)
+    return [jp.id for jp in job_posts if matchRateOfPay(jp.hourly_rate, freelancer.hourly_rate)]
+
+
+def getMatchingFreelancerIDs(job_post): # add a job check - would required db changes
+    users = User.objects.filter(location=job_post.location)
+    user_ids = [user.id for user in users]
+    freelancers = Freelancer.objects.filter(user__in=user_ids)
+    return [fl.id for fl in freelancers if matchRateOfPay(job_post.hourly_rate, fl.hourly_rate)]
 
 
 # Get the user according to the email passed
 def getUserData(email):
     custom_user = CustomUser.objects.get(email=email)
-    user = User.objects.get(user=custom_user)
+    user = User.objects.get_object_or_404(user=custom_user)
     return {'user': user}
 
 

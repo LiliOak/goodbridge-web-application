@@ -28,10 +28,10 @@
           email: this.email,
           skills: this.skills,
           job: this.job,
-          hourly_rate: this.hourly_rate
+          hourly_rate: this.hourly_rate,
         }
 
-        await axios.post('api/algorithm/', formData)
+        await axios.post('api/algorithm/?type=freelancer', formData)
             .then(response => {
               console.log(response);
             })

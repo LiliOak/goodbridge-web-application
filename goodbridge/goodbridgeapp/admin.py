@@ -44,7 +44,7 @@ class FreelancerAdmin(admin.ModelAdmin):
 
 
 class OutsourcerAdmin(admin.ModelAdmin):
-    list_display = ('user',)
+    list_display = ('user', 'company')
 
 
 class UserJobAdmin(admin.ModelAdmin):

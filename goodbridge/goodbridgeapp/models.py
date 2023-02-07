@@ -105,7 +105,6 @@ class User(models.Model):
 
 class Freelancer(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, unique=True)
-    # company = models.CharField(max_length=256)
     hourly_rate = models.DecimalField(max_digits=10, decimal_places=2, default=0.00)
     # cv = models.FileField(upload_to='')
 
@@ -113,7 +112,7 @@ class Freelancer(models.Model):
 class Outsourcer(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, unique=True)
     social_values = models.ManyToManyField(SocialValue)
-
+    company = models.CharField(max_length=256, default=None)
 
 class UserJob(models.Model):
     user_job_name = models.CharField(max_length=128, unique=True)
@@ -157,7 +156,7 @@ class OutsourcerSkillSet(models.Model):
     outsourcer = models.ForeignKey(Outsourcer, on_delete=models.CASCADE)
     job_post = models.ForeignKey(JobPost, on_delete=models.CASCADE)
     skill = models.ForeignKey(Skill, on_delete=models.CASCADE)
-    required = models.BooleanField(verbose_name='Required')
+    required = models.BooleanField(verbose_name='Required', default=False)
 
 
 # Many-to-many relationships

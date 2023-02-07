@@ -15,5 +15,5 @@ urlpatterns = [
     path('retrieve_user/', RetrieveUserView.as_view(), name='retrieve_user'),
     path('check_info/', CheckUserInfoFilled.as_view(), name='check_info'),
     path('update_user/', UpdateUserView.as_view(), name='update_user'),
-    path('algorithm/', FreelanceMatching.as_view(), name='algorithm')
+    path('algorithm/', Matching.as_view(), name='algorithm')
 ]
