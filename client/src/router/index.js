@@ -43,6 +43,9 @@ async function beforeEnterHome(to, from, next) {
 
 async function beforeEnterMenuPage(to, from, next) {
   let email = localStorage.getItem("email")
+  if (!email) {
+    next()
+  }
   if (await CheckUserInformation(email)) {
     next()
   }
