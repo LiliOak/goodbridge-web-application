@@ -11,6 +11,7 @@ import GoodWorksFreelancerFormPage from '@/pages/GoodWorksFreelancerFormPage';
 import ContactUsPage from '@/pages/ContactUsPage';
 import AboutUsPage from '@/pages/AboutUsPage';
 import MyProfilePage from '@/pages/MyProfilePage';
+import MatchingGoodworksPage from '@/pages/MatchingGoodworksPage';
 import EditProfilePage from '@/pages/EditProfilePage';
 import {CheckUserInformation} from "@/lib";
 
@@ -120,6 +121,13 @@ export default createRouter({
       path: '/edit_profile',
       name: 'EditProfilePage',
       component: EditProfilePage,
+      beforeEnter: checkAuthentication,
+
+    },
+    {
+      path: '/matching_goodworks',
+      name: 'MatchingGoodworks',
+      component: MatchingGoodworksPage,
       beforeEnter: checkAuthentication,
     }
   ],
