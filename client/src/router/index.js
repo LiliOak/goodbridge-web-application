@@ -6,6 +6,8 @@ import SignupPage from '@/pages/SignupPage';
 import LoginWithEmailPage from '@/pages/LoginWithEmailPage';
 import UserInfoPage from '@/pages/UserInfoPage';
 import LandingPage from '@/pages/LandingPage';
+import GoodFriendsFormPage from '@/pages/GoodFriendsFormPage';
+import GoodWorksFreelancerFormPage from '@/pages/GoodWorksFreelancerFormPage';
 import ContactUsPage from '@/pages/ContactUsPage';
 import AboutUsPage from '@/pages/AboutUsPage';
 import MyProfilePage from '@/pages/MyProfilePage';
@@ -83,6 +85,18 @@ export default createRouter({
       path: '/landing_page',
       name: 'LandingPage',
       component: LandingPage,
+      beforeEnter: checkAuthentication,
+    },
+    {
+      path: '/goodfriends_form',
+      name: 'GoodFriendsFormPage',
+      component: GoodFriendsFormPage,
+      beforeEnter: checkAuthentication,
+    },
+    {
+      path: '/goodworksfreelancer_form',
+      name: 'GoodWorksFreelancerFormPage',
+      component: GoodWorksFreelancerFormPage,
       beforeEnter: checkAuthentication,
     },
     {
