@@ -17,18 +17,21 @@
           <div class="option">
             <label for="location">Hourly rate/pay</label>
             <div class="pay">
-            <input v-model="this.pay">
-            <select v-model="this.selectedPayType">
-              <option disabled value="" id="location">Please select one:</option>
-              <option>Overall Pay £</option>
-              <option>Hourly Rate £</option>
+            <select v-model="this.selectedPayRange">
+              <option disabled value="" id="timeDifference">Please select one</option>
+              <option>£10-£20</option>
+              <option>£20-£30</option>
+              <option>£30-£40</option>
+              <option>£40-£50</option>
+              <option>£60-£70</option>
+              <option>£70+</option>
             </select><br>
             </div>
           </div>
 
           <div class="option">
             <label for="value">Type of freelance:</label>
-            <multiselect max="5" class='multi' v-model="this.selectedFreelanceTypes" :options="this.selectedFreelanceType" :multiple="true" :close-on-select="false" placeholder="Choose your values">
+            <multiselect class='multi' v-model="this.selectedFreelanceTypes" :options="this.selectedFreelanceType" :multiple="true" :close-on-select="false" placeholder="Choose your types">
             </multiselect>
           </div>
 
@@ -60,7 +63,7 @@
           selectedTimeDifference:'',
           selectedFreelanceTypes: '',
           pay: '',
-          selectedPayType: '',
+          selectedPayRange: '',
         }
       },
       methods: {
@@ -120,17 +123,18 @@
     <style src="vue-multiselect/dist/vue-multiselect.css"></style>
     <style scoped>
     h1{
-      padding-top: 3rem;
+      padding-top:1rem;
+    
     }
     .multi {
       min-width: 280px;
       border-width: 1px;
-      border-style: solid;
       border-color: -internal-light-dark(rgb(118, 118, 118), rgb(133, 133, 133));
       border-image: initial;
       border-radius: 0px;
       margin-top: 0.6rem;
       margin-bottom: 0.6rem;
+      border-radius: 10px;
     }
 
     .pay {
@@ -187,13 +191,14 @@
       background: #F5EAE7;
       position: absolute;
       display: flex;
-      top: 50%;
+      top: 55%;
       left: 50%;
       transform: translate(-50%, -50%);
       width: 100%;
       max-width: 400px;
       margin:50px 0 0 0;
       border-radius: 10px;
+      
       
     }
     select{
