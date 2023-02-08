@@ -6,9 +6,12 @@ import SignupPage from '@/pages/SignupPage';
 import LoginWithEmailPage from '@/pages/LoginWithEmailPage';
 import UserInfoPage from '@/pages/UserInfoPage';
 import LandingPage from '@/pages/LandingPage';
+import GoodFriendsFormPage from '@/pages/GoodFriendsFormPage';
+import GoodWorksFreelancerFormPage from '@/pages/GoodWorksFreelancerFormPage';
 import ContactUsPage from '@/pages/ContactUsPage';
 import AboutUsPage from '@/pages/AboutUsPage';
 import MyProfilePage from '@/pages/MyProfilePage';
+import MatchingGoodworksPage from '@/pages/MatchingGoodworksPage';
 import EditProfilePage from '@/pages/EditProfilePage';
 import {CheckUserInformation} from "@/lib";
 
@@ -88,6 +91,18 @@ export default createRouter({
       beforeEnter: checkAuthentication,
     },
     {
+      path: '/goodfriends_form',
+      name: 'GoodFriendsFormPage',
+      component: GoodFriendsFormPage,
+      beforeEnter: checkAuthentication,
+    },
+    {
+      path: '/goodworksfreelancer_form',
+      name: 'GoodWorksFreelancerFormPage',
+      component: GoodWorksFreelancerFormPage,
+      beforeEnter: checkAuthentication,
+    },
+    {
       path: '/contact_us',
       name: 'ContactUsPage',
       component: ContactUsPage,
@@ -109,6 +124,13 @@ export default createRouter({
       path: '/edit_profile',
       name: 'EditProfilePage',
       component: EditProfilePage,
+      beforeEnter: checkAuthentication,
+
+    },
+    {
+      path: '/matching_goodworks',
+      name: 'MatchingGoodworks',
+      component: MatchingGoodworksPage,
       beforeEnter: checkAuthentication,
     }
   ],

@@ -9,6 +9,7 @@
 import AppHeader from './components/AppHeader';
 import AppFooter from './components/AppFooter';
 import axios from "axios";
+
 export default {
   name: 'App',
   data() {
@@ -55,11 +56,12 @@ export default {
     forceRerender() {
       this.headerKey += 1;
     }
-  }
+  },
 };
 </script>
 
 <style>
+
 body {
   margin: 0px;
   padding: 0px;
@@ -78,6 +80,32 @@ a:visited {
 
 router-link {
   text-decoration: none;
+}
+
+.container_for_content {
+  height: 100%;
+  width: 70%;
+  margin: auto;
+  margin-top: 30px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  background: #F5EAE7;
+  border-radius: 10px;
+}
+
+.button_for_buttoning {
+  text-align: center;
+  margin: 1vw;
+  border-radius: 10px;
+  border: none;
+  padding: 10px;
+  background: #F9680A;
+  font-size: 1.5vw;
+  cursor: pointer;
+  width: 20vw;
+  height: 4vw;
+  color: white;
 }
 </style>
 
