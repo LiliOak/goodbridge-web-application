@@ -1,6 +1,6 @@
 <template>
     <div class="hello">
-      <h1>Hello {{ received_user.firstname }}, you are logged in!</h1> 
+      <h1>Hello {{ received_user.firstname }}</h1> 
       <h1>Where would you like to start your Journey?</h1>
       <br>
     </div>
