@@ -163,6 +163,7 @@
       width: 100%;
       max-width: 400px;
       margin:50px 0 0 0;
+      border-radius: 10px;
       
     }
     select{

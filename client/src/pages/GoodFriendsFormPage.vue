@@ -2,59 +2,30 @@
   <h1>GoodFriends Form</h1>
     <div class="container">  
       <form>
-        
-        <div>
-          <label for="currentEmployment">Choose your Employment Status:</label>
-          <select v-model="selectedStatus">
-            <option disabled value="" id="currentEmployment">Please select one</option>
-            <option>Freelance</option>
-            <option>Self Employed</option>
-            <option>Working for a Company</option>
-            <option>Unemployed</option>
-          </select><br>
-        </div>
 
-        <div>
+        <div class="option">
           <label for="location">Choose your Location:</label>
           <select v-model="selectedLocation">
             <option disabled value="" id="location">Please select one</option>
-            <option>Europe</option>
-            <option>Asia</option>
-            <option>Africa</option>
-            <option>North America</option>
-            <option>South America</option>
-            <option>Australia</option>
-            <option>Oceania</option>
+            <option v-for="loc in this.possibleLocations" v-bind:key="loc">
+              {{ loc }}
+            </option>
           </select><br>
         </div>
-        <div>
+
+        <div class="option">
           <label for="work">Choose your Work type:</label>
           <select v-model="selectedWork">
             <option disabled value="" id="work">Please select one</option>
-            <option>Admin Support</option>
-            <option>Animation</option>
-            <option>Education</option>
-            <option>Illustrator</option>
-            <option>Graphic</option>
-            <option>Photography</option>
-            <option>PR</option>
-            <option>Social Media Manager</option>
-            <option>Brand Specialist</option>
-            <option>Logo Design</option>
-            <option>SEO Professional</option>
-            <option>UX/UI Design</option>
-            <option>Web Design</option>
-            <option>Front End Developer</option>
-            <option>Videography</option>
-            <option>Video Editing</option>
-            <option>Visual</option>
-            <option>Mixed Media Art</option>
-            <option>Writting</option>
-            <option>Copywriting</option>
-            <option>Blogging</option>
+
+            <option v-for="work_type in this.workTypes" v-bind:key="work_type">
+              {{ work_type }}
+            </option>
+
           </select><br>
         </div>
-        <div>
+
+        <div class="option">
           <label for="value">Choose your most important values:</label>
           <multiselect max="5" class='multi' v-model="this.selectedValues" :options="this.importantValues" :multiple="true" :close-on-select="false" placeholder="Choose your values">
           </multiselect>
@@ -67,6 +38,7 @@
   
   <script>
   import Multiselect from 'vue-multiselect';
+  import {GetUser, fixLocation} from '@/lib';
   import axios from 'axios'
 
   export default {
@@ -74,11 +46,17 @@
     data(){
       return {
         importantValues: ['Feminism', 'Homelessness', 'LGBTQIA & Rights', 'Mental Health', 'Poverty eradication', 'Racial Justice', 'Refugee Rights'],
+        workTypes: ['Admin Support', 'Animator', 'Education', 'Illustrator', 'Graphic', 'Photography', 'PR', 'Social Media Manager', 'Brand Specialist',
+                     'Logo Design', 'SEO Professional', 'UX/UI Design', 'Web Design', 'Front End Developer', 'Videography', 'Video Editing', 'Visual', 'Mixed Media Art',
+                    'Writing', 'Copywriting', 'Blogging'],
         selectedStatus:'',
         selectedLocation:'',
         selectedWork:'',
-        selectedValues: ''
-      }
+        selectedValues: '',
+        possibleLocations: ['Europe', 'Asia', 'Africa', 'North America', 'South America',
+                            'Australia', 'Oceania'],
+
+        }
     },
     methods: {
       async submitForm() {
@@ -103,6 +81,32 @@
                 console.log(error)
               })
           },
+          async getInfoData() {
+              try {
+                const response = await axios.get('/api/infodata/');
+                let responseValues = JSON.parse(response.data.values);
+
+                Object.keys(responseValues).forEach(key => {
+                  this.importantValues.push(responseValues[key]['fields']['social_value_name'])
+                })                
+
+              } catch (error) {
+                  console.log(error);
+              }
+          },
+          async loadUser(){
+            this.user_email = localStorage.getItem("email");
+            GetUser(this.user_email).then(response => {
+                let user = response;
+                this.selectedLocation = fixLocation(user.location);
+                let regex_pattern = /\[|\]|'/g;
+                this.selectedValues = user.values.replaceAll(regex_pattern, '').split(", ");
+            })
+        },
+    },
+    created(){
+      this.getInfoData();
+      this.loadUser();
     }
   }
   </script>
@@ -115,12 +119,12 @@
   .multi {
     min-width: 280px;
     border-width: 1px;
-    border-style: solid;
     border-color: -internal-light-dark(rgb(118, 118, 118), rgb(133, 133, 133));
     border-image: initial;
-    border-radius: 0px;
+    border-radius: 10px;
     margin-top: 0.6rem;
     margin-bottom: 0.6rem;
+
   }
   
   form {
@@ -166,6 +170,7 @@
     width: 100%;
     max-width: 400px;
     margin:50px 0 0 0;
+    border-radius: 10px;
     
   }
   select{
@@ -178,7 +183,9 @@
   option{
     text-align: center;
   }
-
+  .option select {
+    border-radius: 10px;
+  }
   
 </style>
 
