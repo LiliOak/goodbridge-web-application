@@ -85,8 +85,7 @@ router-link {
 .container_for_content {
   height: 100%;
   width: 70%;
-  margin-right: 10%;
-  margin-left: 10%;
+  margin: auto;
   margin-top: 30px;
   padding: 30px;
   display: flex;
