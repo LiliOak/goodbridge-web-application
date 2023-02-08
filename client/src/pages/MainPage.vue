@@ -38,47 +38,7 @@
       </div>
     </div>
 
-    <div class="buttons">
-      <router-link to='/login'>
-        <button class="button-slide1">
-          Login
-        </button>
-      </router-link>
-
-
-      <router-link to='/signup'>
-        <button class="button-slide2">
-          Sign-Up
-        </button>
-      </router-link>
-    </div>
-  </div>
-
-  <div class="container-one">
-    <h1>Who we are...</h1>
-    <p class="paragraph">GoodBridge connects professionals who are driven by a sense of
-      purpose or mission, to the dynamic and evolving world of work.
-      Our platform provides a means for individuals to find job opportunities that
-      align with their values and aspirations, and helps to bring people
-      together who share a common purpose. We also connects individuals who are looking for
-      meaningful work and for organizations that want to attract and retain
-      employees who are passionate about making a positive impact.</p>
-    <p class="paragraph">GoodFriends is a networking platform designed
-      for people who are driven by a sense of purpose and are seeking
-      companionship with like-minded colleagues, mentors, and collaboration partners.
-      This platform aims to bring together individuals who share common values and
-      aspirations, providing a space for them to connect, build relationships,
-      and collaborate. It serves as a hub for purpose-driven individuals to
-      find new opportunities for growth, both professionally and personally,
-      through meaningful connections with others who share similar interests and goals.
-      GoodFriends can provide its members with a supportive community, access to mentorship
-      and guidance, as well as the potential for new partnerships and projects.
-      By creating an environment where individuals can network and connect
-      with others who share their values, GoodFriends helps to foster a sense of
-      community and purpose in the modern world of work.</p>
-
-  </div>
-  </body>
+    </body>
 </template>
 
 <script>
@@ -134,7 +94,7 @@ export default {
     }
   }
 
-}
+
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
