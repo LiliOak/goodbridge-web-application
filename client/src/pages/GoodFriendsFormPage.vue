@@ -27,7 +27,7 @@
 
         <div class="option">
           <label for="value">Choose your most important values:</label>
-          <multiselect max="5" class='multi' v-model="this.selectedValues" :options="this.importantValues" :multiple="true" :close-on-select="false" placeholder="Choose your values">
+          <multiselect class='multi' v-model="this.selectedValues" :options="this.importantValues" :multiple="true" :close-on-select="false" placeholder="Choose your values">
           </multiselect>
         </div>
         
@@ -45,7 +45,7 @@
     components: { Multiselect },
     data(){
       return {
-        importantValues: ['Feminism', 'Homelessness', 'LGBTQIA & Rights', 'Mental Health', 'Poverty eradication', 'Racial Justice', 'Refugee Rights'],
+        importantValues: [],
         workTypes: ['Admin Support', 'Animator', 'Education', 'Illustrator', 'Graphic', 'Photography', 'PR', 'Social Media Manager', 'Brand Specialist',
                      'Logo Design', 'SEO Professional', 'UX/UI Design', 'Web Design', 'Front End Developer', 'Videography', 'Video Editing', 'Visual', 'Mixed Media Art',
                     'Writing', 'Copywriting', 'Blogging'],
@@ -154,6 +154,7 @@
     color: #fff;
     font-size: 16px;
     cursor: pointer;
+    border-radius: 10px;
   }
   @media (max-width: 480px) {
     form {

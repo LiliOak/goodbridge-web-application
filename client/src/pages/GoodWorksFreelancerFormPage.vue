@@ -3,7 +3,7 @@
       <div class="container">  
         <form>
           
-          <div>
+          <div class="option">
             <label for="timeDifference">Allowable time difference</label>
             <select v-model="selectedTimeDifference">
               <option disabled value="" id="timeDifference">Please select one</option>
@@ -14,7 +14,7 @@
             </select><br>
           </div>
   
-          <div>
+          <div class="option">
             <label for="location">Hourly rate/pay</label>
             <div class="pay">
             <input v-model="this.pay">
@@ -25,14 +25,16 @@
             </select><br>
             </div>
           </div>
-          <div>
+
+          <div class="option">
             <label for="value">Type of freelance:</label>
             <multiselect max="5" class='multi' v-model="this.selectedFreelanceTypes" :options="this.selectedFreelanceType" :multiple="true" :close-on-select="false" placeholder="Choose your values">
             </multiselect>
           </div>
-          <div>
+
+          <div class="option">
           <label for="value">Choose your most important values:</label>
-          <multiselect max="5" class='multi' v-model="this.selectedValues" :options="this.importantValues" :multiple="true" :close-on-select="false" placeholder="Choose your values">
+          <multiselect class='multi' v-model="this.selectedValues" :options="this.importantValues" :multiple="true" :close-on-select="false" placeholder="Choose your values">
           </multiselect>
         </div>
           
@@ -43,7 +45,8 @@
     
     <script>
     import Multiselect from 'vue-multiselect';
-    import axios from 'axios'
+    import axios from 'axios';
+    import {GetUser, fixLocation} from '@/lib';
   
     export default {
       components: { Multiselect },
@@ -53,7 +56,7 @@
                'Brand Specialist', 'Logo Design', 'SEO Professional', 'UX/UI Design', 'Web Design', 'Front End Developer', 'Videography', 'Video Editing',
                'Visual', 'Mixed Media Art', 'Writting', 'Copywriting', 'Blogging'],
           selectedValues: [],
-          importantValues: ['Feminism', 'Homelessness', 'LGBTQIA & Rights', 'Mental Health', 'Poverty eradication', 'Racial Justice', 'Refugee Rights'],
+          importantValues: [],
           selectedTimeDifference:'',
           selectedFreelanceTypes: '',
           pay: '',
@@ -84,6 +87,32 @@
                 console.log(error)
               })
           },
+          async getInfoData() {
+              try {
+                const response = await axios.get('/api/infodata/');
+                let responseValues = JSON.parse(response.data.values);
+
+                Object.keys(responseValues).forEach(key => {
+                  this.importantValues.push(responseValues[key]['fields']['social_value_name'])
+                })
+
+              } catch (error) {
+                  console.log(error);
+              }
+          },
+          async loadUser(){
+            this.user_email = localStorage.getItem("email");
+            GetUser(this.user_email).then(response => {
+                let user = response;
+                this.selectedLocation = fixLocation(user.location);
+                let regex_pattern = /\[|\]|'/g;
+                this.selectedValues = user.values.replaceAll(regex_pattern, '').split(", ");
+            })
+        },
+      },
+      created(){
+        this.getInfoData();
+        this.loadUser();
       }
     }
     </script>
@@ -147,6 +176,7 @@
       color: #fff;
       font-size: 16px;
       cursor: pointer;
+      border-radius: 10px;
     }
     @media (max-width: 480px) {
       form {
