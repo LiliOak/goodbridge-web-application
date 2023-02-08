@@ -3,7 +3,8 @@ from rest_framework.response import Response
 from rest_framework import status
 from django.http import HttpResponse, JsonResponse
 from django.forms.models import model_to_dict
-from .serializers import UserCreateSerializer, UserAuthSerializer, UserUpdateSerializer
+from django.core.exceptions import ObjectDoesNotExist
+from .serializers import UserGetSerializer, UserCreateSerializer, UserAuthSerializer, UserUpdateSerializer
 from .models import *
 from django.core import serializers
 import json
@@ -58,7 +59,7 @@ class RetrieveUserView(APIView):
 
         values = [str(value) for value in dict_user.get('values')]
         dict_user['values'] = str(values)
-        
+
         return Response(dict_user)
 
 
@@ -69,7 +70,7 @@ class UpdateUserView(APIView):
         user_email = request.data.get("email")
         custom_user = CustomUser.objects.get(email=user_email)
         user = User.objects.get(user=custom_user)
-        
+
         serializer = UserUpdateSerializer(user, data=request.data, partial=True, context={'request': request})
         serializer.is_valid(raise_exception=True)
         serializer.save()
@@ -77,6 +78,52 @@ class UpdateUserView(APIView):
         return Response(data=serializer.data, status=status.HTTP_200_OK)
 
 
+class Goodworks(APIView):
+
+    def post(self, request):
+        try:
+            custom_user = CustomUser.objects.get(email=request.data.get('email'))
+            user = User.objects.get(user=custom_user)
+            freelancer = Freelancer.objects.get(user=user)
+            workmatch = WorkMatch.objects.filter(freelancer=freelancer, status=None).first()
+            workpost = workmatch.job_post
+            values = []
+            for value in workpost.outsourcer.social_values.all():
+                values.append(value.social_value_name)
+            values = ', '.join(values)
+        except ObjectDoesNotExist as e:
+            return Response(f"{e} does not exist")
+
+        job_context_dict = {
+            'title': workpost.title,
+            'work_type': workpost.work_type,
+            'description': workpost.description,
+            'hourly_rate': workpost.hourly_rate,
+            'location': workpost.location.location,
+            'outsourcer': workpost.outsourcer.user.firstname + ' ' + workpost.outsourcer.user.surname,
+            'outsourcer_id': workpost.outsourcer.pk,
+            'outsourcer_values': values
+        }
+
+        return Response(job_context_dict)
+
+class DecideWorkMatch(APIView):
+
+    def post(self, request):
+        try:
+            custom_user = CustomUser.objects.get(email=request.data.get('email'))
+            user = User.objects.get(user=custom_user)
+            freelancer = Freelancer.objects.get(user=user)
+            work_match = WorkMatch.objects.filter(freelancer=freelancer, status=None).first()
+            work_match.status = request.data.get('status')
+            work_match.save()
+            return Response(status=status.HTTP_200_OK)
+
+        except (CustomUser.DoesNotExist, User.DoesNotExist, Freelancer.DoesNotExist, WorkMatch.DoesNotExist,
+                JobPost.DoesNotExist) as e:
+            return Response(status=status.HTTP_400_BAD_REQUEST)
+        
+        
 class GetSkillsView(APIView):
     def post(self, request):
         user_job = UserJob.objects.get(user_job_name=request.data['selectedFreelanceTypes'])

@@ -11,6 +11,7 @@ import GoodWorksFreelancerFormPage from '@/pages/GoodWorksFreelancerFormPage';
 import ContactUsPage from '@/pages/ContactUsPage';
 import AboutUsPage from '@/pages/AboutUsPage';
 import MyProfilePage from '@/pages/MyProfilePage';
+import MatchingGoodworksPage from '@/pages/MatchingGoodworksPage';
 import EditProfilePage from '@/pages/EditProfilePage';
 import {CheckUserInformation} from "@/lib";
 
@@ -42,6 +43,9 @@ async function beforeEnterHome(to, from, next) {
 
 async function beforeEnterMenuPage(to, from, next) {
   let email = localStorage.getItem("email")
+  if (!email) {
+    next()
+  }
   if (await CheckUserInformation(email)) {
     next()
   }
@@ -120,6 +124,13 @@ export default createRouter({
       path: '/edit_profile',
       name: 'EditProfilePage',
       component: EditProfilePage,
+      beforeEnter: checkAuthentication,
+
+    },
+    {
+      path: '/matching_goodworks',
+      name: 'MatchingGoodworks',
+      component: MatchingGoodworksPage,
       beforeEnter: checkAuthentication,
     }
   ],
