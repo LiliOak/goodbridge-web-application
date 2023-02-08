@@ -1,3 +1,4 @@
+import datetime
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
@@ -94,14 +95,30 @@ def matchWithFreelancers(request, user, SKILL_MARGIN):
 
     result = False
     for freelancer_id in freelancers_skill_set:
-        if matchSkills(freelancer_skill_set=freelancers_skill_set[freelancer_id],
+        outsourcer_timezone = user.timezone
+        outsourcer_time_diff_tolerance = user.time_diff_tolerance
+        freelancer_user = Freelancer.objects.get_or_create(id=freelancer_id)[0].user
+        freelancer_timezone = freelancer_user.timezone
+        freelancer_time_diff_tolerance = freelancer_user.time_diff_tolerance
+        timezones_match = matchTimeZones(freelancer_time_zone=freelancer_timezone,
+                                         freelancer_time_diff_tolerance=freelancer_time_diff_tolerance,
+                                         outsourcer_time_zone=outsourcer_timezone,
+                                         outsourcer_time_diff_tolerance=outsourcer_time_diff_tolerance)
+
+        if not timezones_match:
+            continue
+
+        if not matchSkills(freelancer_skill_set=freelancers_skill_set[freelancer_id],
                        outsourcer_skill_set=outsourcer_skill_set,
                        skill_margin=SKILL_MARGIN):
-            match = matchValues(outsourcer_id=outsourcer.id, freelancer_id=freelancer_id)
-            if match:
-                result = match
-                freelancer = get_object_or_404(Freelancer, id=freelancer_id)
-                WorkMatch.objects.get_or_create(freelancer=freelancer, outsourcer=outsourcer, job_post=job_post)
+            continue
+
+        if not matchValues(outsourcer_id=outsourcer.id, freelancer_id=freelancer_id):
+            continue
+
+        freelancer = get_object_or_404(Freelancer, id=freelancer_id)
+        WorkMatch.objects.get_or_create(freelancer=freelancer, outsourcer=outsourcer, job_post=job_post)
+        result = True
     return result
 
 
@@ -120,20 +137,49 @@ def matchWithOutsourcers(request, user, SKILL_MARGIN):
     outsourcers_skill_set = getOutsourcersSkillSets(matching_job_posts)
     freelancer_skill_set = skills
 
-    result = False
     # Add them to a dictionary
+    result = False
     for outsourcer_id in outsourcers_skill_set['skills']:
         job_post_id = outsourcers_skill_set['job_posts'][outsourcer_id]
         related_job_post = get_object_or_404(JobPost, id=job_post_id)
-        if matchSkills(outsourcer_skill_set=outsourcers_skill_set['skills'][outsourcer_id],
+
+        freelancer_timezone = user.timezone
+        freelancer_time_diff_tolerance = user.time_diff_tolerance
+        outsourcer_user = Outsourcer.objects.get_or_create(id=outsourcer_id)[0].user
+        outsourcer_timezone = outsourcer_user.timezone
+        outsourcer_time_diff_tolerance = outsourcer_user.time_diff_tolerance
+        timezones_match = matchTimeZones(freelancer_time_zone=freelancer_timezone, freelancer_time_diff_tolerance=freelancer_time_diff_tolerance,
+                                         outsourcer_time_zone=outsourcer_timezone, outsourcer_time_diff_tolerance=outsourcer_time_diff_tolerance)
+
+        if not timezones_match:
+            continue
+
+        skills_match = matchSkills(outsourcer_skill_set=outsourcers_skill_set['skills'][outsourcer_id],
                        freelancer_skill_set=freelancer_skill_set,
-                       skill_margin=SKILL_MARGIN):
-            match = matchValues(outsourcer_id=outsourcer_id, freelancer_id=freelancer.id)
-            if match:
-                result = match
-                outsourcer = get_object_or_404(Outsourcer, id=outsourcer_id)
-                WorkMatch.objects.get_or_create(freelancer=freelancer, outsourcer=outsourcer, job_post=related_job_post)
+                       skill_margin=SKILL_MARGIN)
+        if not skills_match:
+            continue
+
+        values_match = matchValues(outsourcer_id=outsourcer_id, freelancer_id=freelancer.id)
+        if not values_match:
+            continue
+
+        outsourcer = get_object_or_404(Outsourcer, id=outsourcer_id)
+        WorkMatch.objects.get_or_create(freelancer=freelancer, outsourcer=outsourcer, job_post=related_job_post)
+        result = True
     return result
+
+
+def matchTimeZones(outsourcer_time_zone, outsourcer_time_diff_tolerance, freelancer_time_zone, freelancer_time_diff_tolerance):
+    freelancer_dummy_datetime = datetime.datetime(2023, 1, 1, 0, 0, 0, 0, tzinfo=freelancer_time_zone)
+    outsourcer_dummy_datetime = datetime.datetime(2023, 1, 1, 0, 0, 0, 0, tzinfo=outsourcer_time_zone)
+
+    min_time_diff_tolerance = min(outsourcer_time_diff_tolerance, freelancer_time_diff_tolerance)
+    min_time_diff_tolerance_timedelta = datetime.timedelta(hours=min_time_diff_tolerance.hour,
+                                                           minutes=min_time_diff_tolerance.minute, seconds=min_time_diff_tolerance.second)
+    time_zone_diff = abs(freelancer_dummy_datetime.astimezone(datetime.timezone.utc) - outsourcer_dummy_datetime.astimezone(datetime.timezone.utc))
+
+    return time_zone_diff <= min_time_diff_tolerance_timedelta
 
 
 def getFreelancersSkillSets(matching_freelancers):

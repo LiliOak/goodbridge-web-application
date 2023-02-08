@@ -20,6 +20,9 @@
 
         const formData = {
           email: this.email,
+          // hourly_rate: 12.50,
+          // skills: [1,2,3],
+          // job: 'Photography'
           title: 'On the hunt for a UI designer',
           description: 'It is the perfect opportunity to work for us',
           location: 'North America',
@@ -30,7 +33,7 @@
           hourly_rate: 1,
         }
 
-        await axios.post('api/algorithm/?type=outsourcer', formData)
+        await axios.post('api/algorithm/?type=freelancer', formData)
             .then(response => {
               console.log(response);
             })
