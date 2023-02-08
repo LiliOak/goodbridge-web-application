@@ -77,3 +77,9 @@ class UpdateUserView(APIView):
         return Response(data=serializer.data, status=status.HTTP_200_OK)
 
 
+class GetSkillsView(APIView):
+    def post(self, request):
+        user_job = UserJob.objects.get(user_job_name=request.data['selectedFreelanceTypes'])
+        skills = serializers.serialize("json", Skill.objects.filter(user_job=user_job)) 
+        return JsonResponse(skills, safe=False)
+        

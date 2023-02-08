@@ -31,8 +31,14 @@
 
           <div class="option">
             <label for="value">Type of freelance:</label>
-            <multiselect class='multi' v-model="this.selectedFreelanceTypes" :options="this.selectedFreelanceType" :multiple="true" :close-on-select="false" placeholder="Choose your types">
+            <multiselect class='multi' v-model="this.selectedFreelanceTypes" :options="this.selectedFreelanceType" :multiple="true" :close-on-select="false" placeholder="Choose your types" @select="onChange">
             </multiselect>
+          </div>
+
+          <div class="option">
+          <label for="value">Choose your most important Skills:</label>
+          <multiselect class='multi' v-model="this.skills" :options="this.availableSkills" :multiple="true" :close-on-select="false" placeholder="Choose your values">
+          </multiselect>
           </div>
 
           <div class="option">
@@ -64,6 +70,8 @@
           selectedFreelanceTypes: '',
           pay: '',
           selectedPayRange: '',
+          skills: [],
+          availableSkills: [],
         }
       },
       methods: {
@@ -111,6 +119,24 @@
                 let regex_pattern = /\[|\]|'/g;
                 this.selectedValues = user.values.replaceAll(regex_pattern, '').split(", ");
             })
+        },
+        async onChange(selectedFreelanceTypes) {
+          this.availableSkills = [];
+          console.log(selectedFreelanceTypes);
+          await axios.post("api/get_skills/", {'selectedFreelanceTypes': selectedFreelanceTypes,}).then(response => {
+            
+            let responseValues = JSON.parse(response.data);
+            console.log(typeof responseValues);
+            console.log(responseValues);
+            
+            responseValues.forEach(response_item => {
+              this.availableSkills.push(response_item['fields']['skill_name']);
+            })
+            console.log(this.availableSkills);
+            
+          });
+
+
         },
       },
       created(){
