@@ -37,7 +37,7 @@
 
           <div class="option">
           <label for="value">Choose your most important Skills:</label>
-          <multiselect class='multi' v-model="this.skills" :options="this.availableSkills" :multiple="true" :close-on-select="false" placeholder="Choose your values">
+          <multiselect class='multi' v-model="this.skills" :options="this.availableSkills" :multiple="true" :close-on-select="false" placeholder="Choose your Skills">
           </multiselect>
           </div>
 
