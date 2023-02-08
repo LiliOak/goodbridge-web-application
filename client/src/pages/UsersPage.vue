@@ -12,26 +12,25 @@
     data() {
           return {
               email: '', //location, values
-              job: '',
-              skills: [],
-              hourly_rate: 0
           }
       },
     methods: {
       async submitData() {
         this.email = localStorage.getItem("email");
-        this.skills = [10,11,12];
-        this.job = 'Animation';
-        this.hourly_rate = 12;
 
         const formData = {
           email: this.email,
-          skills: this.skills,
-          job: this.job,
-          hourly_rate: this.hourly_rate,
+          title: 'On the hunt for a UI designer',
+          description: 'It is the perfect opportunity to work for us',
+          location: 'North America',
+          jobs: ['Animation', 'Education'],
+          skills: [10,11,12],
+          company: 'Morgan Stanley',
+          values: [13],
+          hourly_rate: 1,
         }
 
-        await axios.post('api/algorithm/?type=freelancer', formData)
+        await axios.post('api/algorithm/?type=outsourcer', formData)
             .then(response => {
               console.log(response);
             })

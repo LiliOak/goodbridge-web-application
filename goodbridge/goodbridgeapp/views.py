@@ -6,6 +6,7 @@ from django.forms.models import model_to_dict
 from .serializers import UserCreateSerializer, UserAuthSerializer, UserUpdateSerializer
 from .models import *
 from django.core import serializers
+from django.shortcuts import get_object_or_404
 import json
 import pytz
 
@@ -41,7 +42,7 @@ class Matching(APIView):
         matching_type = request.GET.get('type', None)
 
         # TODO: skill and pay rate margins ???
-        SKILL_MARGIN = 0
+        SKILL_MARGIN = 0.2  # 20%
         # PAY_RATE_MARGIN = ?
 
         result = False
@@ -57,8 +58,8 @@ def createOutsourcer(user, values, company):
     outsourcer = Outsourcer.objects.get_or_create(user=user, company=company)[0]
 
     for value in values:
-        value_object = SocialValue.objects.get_object_or_404(social_value_name=value)
-        if value_object not in outsourcer.social_values:
+        value_object = get_object_or_404(SocialValue, id=value)
+        if value_object not in outsourcer.social_values.all():
             outsourcer.social_values.add(value_object.id)
 
     return outsourcer
@@ -69,7 +70,7 @@ def matchWithFreelancers(request, user, SKILL_MARGIN):
     job_description = request.data.get('description')
 
     job_location = request.data.get('location').upper().replace(' ', '_')
-    job_location = Location.objects.get_object_or_404(location=job_location)
+    job_location = get_object_or_404(Location, location=job_location)
 
     job_hourly_rate = request.data.get('hourly_rate')
     jobs = request.data.get('jobs')
@@ -82,7 +83,7 @@ def matchWithFreelancers(request, user, SKILL_MARGIN):
     job_post = JobPost.objects.get_or_create(outsourcer=outsourcer, title=job_title, location=job_location,
                                       hourly_rate=job_hourly_rate, description=job_description)[0]
     for job in jobs:
-        job_object = UserJob.objects.get_object_or_404(user_job_name=job)
+        job_object = get_object_or_404(UserJob, user_job_name=job)
         job_post.job_types.add(job_object.id)
 
     setOutsourcerSkillSet(job_post, job_skills)
@@ -99,8 +100,8 @@ def matchWithFreelancers(request, user, SKILL_MARGIN):
             match = matchValues(outsourcer_id=outsourcer.id, freelancer_id=freelancer_id)
             if match:
                 result = match
-                freelancer = Freelancer.objects.get_object_or_404(id=freelancer_id)
-                WorkMatch.objects.get_or_createcreate(freelancer=freelancer, outsourcer=outsourcer, job_post=job_post)
+                freelancer = get_object_or_404(Freelancer, id=freelancer_id)
+                WorkMatch.objects.get_or_create(freelancer=freelancer, outsourcer=outsourcer, job_post=job_post)
     return result
 
 
@@ -123,14 +124,14 @@ def matchWithOutsourcers(request, user, SKILL_MARGIN):
     # Add them to a dictionary
     for outsourcer_id in outsourcers_skill_set['skills']:
         job_post_id = outsourcers_skill_set['job_posts'][outsourcer_id]
-        related_job_post = JobPost.objects.get_object_or_404(id=job_post_id)
+        related_job_post = get_object_or_404(JobPost, id=job_post_id)
         if matchSkills(outsourcer_skill_set=outsourcers_skill_set['skills'][outsourcer_id],
                        freelancer_skill_set=freelancer_skill_set,
                        skill_margin=SKILL_MARGIN):
             match = matchValues(outsourcer_id=outsourcer_id, freelancer_id=freelancer.id)
             if match:
                 result = match
-                outsourcer = Outsourcer.objects.get_object_or_404(id=outsourcer_id)
+                outsourcer = get_object_or_404(Outsourcer, id=outsourcer_id)
                 WorkMatch.objects.get_or_create(freelancer=freelancer, outsourcer=outsourcer, job_post=related_job_post)
     return result
 
@@ -169,22 +170,22 @@ def getOutsourcersSkillSets(matching_job_posts):
 # Set the freelancer skill set
 def setFreelancerSkillSet(freelancer, skills):
     for skill in skills:
-        skill = Skill.objects.get_object_or_404(id=skill)
+        skill = get_object_or_404(Skill, id=skill)
         FreelancerSkillSet.objects.get_or_create(freelancer=freelancer, skill=skill)
 
 
 def setOutsourcerSkillSet(job_post, skills):
     outsourcer = job_post.outsourcer
     for skill in skills:
-        skill = Skill.objects.get_object_or_404(id=skill)
+        skill = get_object_or_404(Skill, id=skill)
         OutsourcerSkillSet.objects.get_or_create(job_post=job_post, outsourcer=outsourcer, skill=skill)
 
 
 # Match outsourcer and freelancer according to social values
 def matchValues(outsourcer_id, freelancer_id):
-    freelancer = Freelancer.objects.get_object_or_404(id=freelancer_id)
+    freelancer = get_object_or_404(Freelancer, id=freelancer_id)
     freelancer_values = freelancer.user.values
-    outsourcer = Outsourcer.objects.get_object_or_404(id=outsourcer_id)
+    outsourcer = get_object_or_404(Outsourcer, id=outsourcer_id)
     outsourcer_values = outsourcer.social_values
 
     outsourcer_set_values = set()
@@ -240,7 +241,7 @@ def getMatchingFreelancerIDs(job_post): # add a job check - would required db ch
 # Get the user according to the email passed
 def getUserData(email):
     custom_user = CustomUser.objects.get(email=email)
-    user = User.objects.get_object_or_404(user=custom_user)
+    user = get_object_or_404(User, user=custom_user)
     return {'user': user}
 
 
