@@ -98,6 +98,7 @@ class User(models.Model):
     timezone = TimeZoneField(default='UTC', choices=[(tz, tz) for tz in pytz.all_timezones])
     time_diff_tolerance = models.TimeField(auto_now=False, null=True, auto_now_add=False, help_text="The allowable matching time difference")
     values = models.ManyToManyField(SocialValue)
+    bio = models.TextField(blank=True, default=None)
 
     def __str__(self):
         return f"{self.firstname} {self.surname}"
