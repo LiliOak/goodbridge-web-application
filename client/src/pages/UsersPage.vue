@@ -20,20 +20,21 @@
 
         const formData = {
           email: this.email,
-          // hourly_rate: 12.50,
-          // skills: [1,2,3],
-          // job: 'Photography'
-          title: 'On the hunt for a UI designer',
-          description: 'It is the perfect opportunity to work for us',
-          location: 'Europe',
-          jobs: ['Animation', 'Photography'],
-          skills: [30, 31],
-          company: 'Morgan Stanley',
-          values: [13, 7],
-          hourly_rate: 1,
+          hourly_rate: 1.00,
+          skills: [30],
+          job: 'Photography',
+          tdf: '02:00:00'
+          // title: 'On the hunt for a UI designer',
+          // description: 'It is the perfect opportunity to work for us',
+          // location: 'Europe',
+          // jobs: ['Animation', 'Photography'],
+          // skills: [30, 31],
+          // company: 'Morgan Stanley',
+          // values: [13, 7],
+          // hourly_rate: 1,
         }
 
-        await axios.post('api/algorithm/?type=outsourcer', formData)
+        await axios.post('api/algorithm/?type=freelancer', formData)
             .then(response => {
               console.log(response);
             })
