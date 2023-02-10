@@ -75,7 +75,8 @@ def matchWithFreelancers(request, user, SKILL_MARGIN):
 
     job_hourly_rate = request.data.get('hourly_rate')
     jobs = request.data.get('jobs')
-    job_skills = request.data.get('skills')
+    job_skills_must_haves = request.data.get('must_have_skills')
+    job_skills_could_haves = request.data.get('could_have_skills')
     outsourcer_company = request.data.get('company')
     values = request.data.get('values')
 
@@ -87,16 +88,16 @@ def matchWithFreelancers(request, user, SKILL_MARGIN):
         job_object = get_object_or_404(UserJob, user_job_name=job)
         job_post.job_types.add(job_object.id)
 
-    setOutsourcerSkillSet(job_post, job_skills)
+    setOutsourcerSkillSet(job_post, must_have_skills=job_skills_must_haves, could_have_skills=job_skills_could_haves)
     matching_freelancers = getMatchingFreelancerIDs(job_post)
 
     freelancers_skill_set = getFreelancersSkillSets(matching_freelancers)
-    outsourcer_skill_set = job_skills
 
     result = False
     for freelancer_id in freelancers_skill_set:
         if not matchSkills(freelancer_skill_set=freelancers_skill_set[freelancer_id],
-                           outsourcer_skill_set=outsourcer_skill_set,
+                           outsourcer_skill_set_must_haves=job_skills_must_haves,
+                           outsourcer_skill_set_could_haves=job_skills_could_haves,
                            skill_margin=SKILL_MARGIN):
             continue
 
@@ -119,6 +120,8 @@ def matchWithOutsourcers(request, user, SKILL_MARGIN):
     user.save()
 
     freelancer = Freelancer.objects.get_or_create(user=user)[0]
+    freelancer.hourly_rate = hourly_rate
+    freelancer.save()
 
     setFreelancerSkillSet(freelancer, skills)
 
@@ -128,8 +131,6 @@ def matchWithOutsourcers(request, user, SKILL_MARGIN):
 
     outsourcers_skill_set = getOutsourcersSkillSets(matching_job_posts)
     freelancer_skill_set = skills
-    print(outsourcers_skill_set)
-    print(skills)
 
     # Add them to a dictionary
     result = False
@@ -137,9 +138,12 @@ def matchWithOutsourcers(request, user, SKILL_MARGIN):
         job_post_id = outsourcers_skill_set['job_posts'][outsourcer_id]
         related_job_post = get_object_or_404(JobPost, id=job_post_id)
 
-        skills_match = matchSkills(outsourcer_skill_set=outsourcers_skill_set['skills'][outsourcer_id],
-                                   freelancer_skill_set=freelancer_skill_set,
-                                   skill_margin=SKILL_MARGIN)
+        skills_match = matchSkills(
+            outsourcer_skill_set_must_haves=outsourcers_skill_set['skills'][outsourcer_id]['must_haves'],
+            outsourcer_skill_set_could_haves=outsourcers_skill_set['skills'][outsourcer_id]['could_haves'],
+            freelancer_skill_set=freelancer_skill_set,
+            skill_margin=SKILL_MARGIN)
+
         if not skills_match:
             continue
 
@@ -193,8 +197,14 @@ def getOutsourcersSkillSets(matching_job_posts):
         outsourcers_skill_set['job_posts'] = {}
 
         outsourcer_id = outsourcers[index]['outsourcer']
-        skills = matching_outsourcer_entries.filter(outsourcer=outsourcer_id).values('skill')
-        outsourcers_skill_set['skills'][outsourcer_id] = [skill['skill'] for skill in skills]
+        outsourcers_skill_set['skills'][outsourcer_id] = {}
+        outsourcers_skill_set['job_posts'][outsourcer_id] = {}
+
+        skills = matching_outsourcer_entries.filter(outsourcer=outsourcer_id).values('skill', 'required')
+        outsourcers_skill_set['skills'][outsourcer_id]['must_haves'] = [skill['skill'] for skill in skills if
+                                                                        skill['required']]
+        outsourcers_skill_set['skills'][outsourcer_id]['could_haves'] = [skill['skill'] for skill in skills if
+                                                                         not skill['required']]
         outsourcers_skill_set['job_posts'][outsourcer_id] = outsourcers[index]['job_post']
 
     return outsourcers_skill_set
@@ -207,11 +217,17 @@ def setFreelancerSkillSet(freelancer, skills):
         FreelancerSkillSet.objects.get_or_create(freelancer=freelancer, skill=skill)
 
 
-def setOutsourcerSkillSet(job_post, skills):
+def setOutsourcerSkillSet(job_post, must_have_skills, could_have_skills):
     outsourcer = job_post.outsourcer
-    for skill in skills:
+    for skill in must_have_skills:
         skill = get_object_or_404(Skill, id=skill)
-        OutsourcerSkillSet.objects.get_or_create(job_post=job_post, outsourcer=outsourcer, skill=skill)
+        OutsourcerSkillSet.objects.get_or_create(job_post=job_post, outsourcer=outsourcer, skill=skill, required=True)
+
+    for skill in could_have_skills:
+        if skill in must_have_skills:
+            continue  # overlapping skills are allowed but should not be duplicated
+        skill = get_object_or_404(Skill, id=skill)
+        OutsourcerSkillSet.objects.get_or_create(job_post=job_post, outsourcer=outsourcer, skill=skill, required=False)
 
 
 # Match outsourcer and freelancer according to social values
@@ -239,13 +255,16 @@ def matchValues(outsourcer_id, freelancer_id):
 
 
 # Match outsourcer and freelancer according to skills
-def matchSkills(outsourcer_skill_set, freelancer_skill_set, skill_margin):
-    outsourcer_skills = set(outsourcer_skill_set)
+def matchSkills(outsourcer_skill_set_must_haves, outsourcer_skill_set_could_haves, freelancer_skill_set, skill_margin):
+    outsourcer_must_haves = set(outsourcer_skill_set_must_haves)
+    outsourcer_could_haves = set(outsourcer_skill_set_could_haves)
     freelancer_skills = set(freelancer_skill_set)
 
-    skill_match = outsourcer_skills.intersection(freelancer_skills)
-    skill_match_percentage = len(skill_match) / len(outsourcer_skills)
+    skill_match = freelancer_skills.intersection(outsourcer_must_haves)
+    if len(skill_match) <= 0:
+        return False
 
+    skill_match_percentage = len(skill_match) / len(outsourcer_must_haves.union(outsourcer_could_haves))
     if skill_match_percentage > skill_margin:
         return True
     else:
