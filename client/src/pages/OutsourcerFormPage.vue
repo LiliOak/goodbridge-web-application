@@ -1,51 +1,65 @@
 <template>
-    <h1>Freelancer Form</h1>
+    <h1>Outsourcer Form</h1>
       <div class="container">  
         <form>
+
+          <div class="option">
+            <label for="job_post_title">Title of Job Post</label>
+            <input type="text" name="job_post_title" v-model="this.jobPostTitle" id="job_post_title" placeholder="Job Title" />
+          </div>
           
           <div class="option">
             <label for="timeDifference">Allowable time difference</label>
-            <select v-model="selectedTimeDifference">
+            <select v-model="this.selectedTimeDifference">
               <option disabled value="" id="timeDifference">Please select one</option>
-              <option>1-3 hours</option>
-              <option>3-5 hours</option>
-              <option>5-7 hours</option>
-              <option>Only my timezone</option>
+              <option v-for="time_diff in this.availableTimeDifferences" v-bind:key="time_diff">
+                {{ time_diff }}
+              </option>
             </select><br>
           </div>
   
           <div class="option">
             <label for="location">Hourly rate/pay</label>
-            <div class="pay">
-            <select v-model="this.selectedPayRange">
-              <option disabled value="" id="timeDifference">Please select one</option>
-              <option>£10-£20</option>
-              <option>£20-£30</option>
-              <option>£30-£40</option>
-              <option>£40-£50</option>
-              <option>£60-£70</option>
-              <option>£70+</option>
-            </select><br>
-            </div>
+            <input type="number" min="8" step="any" v-model="this.pay" />
           </div>
 
           <div class="option">
-            <label for="value">Type of freelance:</label>
-            <multiselect class='multi' v-model="this.selectedFreelanceTypes" :options="this.selectedFreelanceType" :multiple="true" :close-on-select="false" placeholder="Choose your types" @select="onChange">
+            <label for="value">What types of freelancers are you looking for?</label>
+            <multiselect class='multi' v-model="this.selectedFreelanceTypes" :options="this.availableFreelanceTypes" :multiple="true" :close-on-select="false" placeholder="Choose your types" @select="onSelect" @remove="onRemove">
             </multiselect>
           </div>
 
           <div class="option">
-          <label for="value">Choose your most important Skills:</label>
-          <multiselect class='multi' v-model="this.skills" :options="this.availableSkills" :multiple="true" :close-on-select="false" placeholder="Choose your Skills">
+          <label for="value">What are some must have skills?</label>
+          <multiselect class='multi' v-model="this.mustHaveSkills" :options="this.availableSkills" :multiple="true" :close-on-select="false" placeholder="Choose your Skills">
           </multiselect>
           </div>
 
           <div class="option">
-          <label for="value">Choose your most important values:</label>
-          <multiselect class='multi' v-model="this.selectedValues" :options="this.importantValues" :multiple="true" :close-on-select="false" placeholder="Choose your values">
+          <label for="value">What are some nice to have skills?</label>
+          <multiselect class='multi' v-model="this.niceHaveSkills" :options="this.availableSkills" :multiple="true" :close-on-select="false" placeholder="Choose your Skills">
           </multiselect>
-        </div>
+          </div>
+
+          <div class="option">
+            <label for="location">Where is the role based?</label>
+            <select v-model="selectedLocation">
+              <option disabled value="" id="location">Please select one</option>
+              <option v-for="loc in this.locations" v-bind:key="loc">
+                {{ loc }}
+              </option>
+            </select><br>
+          </div>
+
+          <div class="option">
+            <label for="value">Choose your most important values:</label>
+            <multiselect class='multi' v-model="this.selectedValues" :options="this.importantValues" :multiple="true" :close-on-select="false" placeholder="Choose your values"></multiselect>
+          </div>
+
+          <div class="option">
+            <label for="value">Please give a description of the role</label>
+            <textarea v-model="this.description"></textarea>
+          </div>
           
           <button @click="submitForm">Submit</button>
         </form>
@@ -61,17 +75,23 @@
       components: { Multiselect },
       data(){
         return {
-          selectedFreelanceType: ['Admin Support', 'Animation', 'Education', 'Illustrator', 'Graphic', 'Photography', 'PR', 'Social Media Manager',
+          availableTimeDifferences: ['My Timezone only', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', 'Any'],
+          availableFreelanceTypes: ['Admin Support', 'Animation', 'Education', 'Illustrator', 'Graphic', 'Photography', 'PR', 'Social Media Manager',
                'Brand Specialist', 'Logo Design', 'SEO Professional', 'UX/UI Design', 'Web Design', 'Front End Developer', 'Videography', 'Video Editing',
                'Visual', 'Mixed Media Art', 'Writting', 'Copywriting', 'Blogging'],
+          selectedFreelanceTypes: '',
           selectedValues: [],
           importantValues: [],
           selectedTimeDifference:'',
-          selectedFreelanceTypes: '',
           pay: '',
-          selectedPayRange: '',
-          skills: [],
+          mustHaveSkills: [],
+          niceHaveSkills: [],
           availableSkills: [],
+          jobPostTitle: '',
+          locations: ['Europe', 'Asia', 'North America',
+                          'South America', 'Australia', 'Africa', 'Oceania'],
+          selectedLocation: '',
+          description: '',
         }
       },
       methods: {
@@ -86,7 +106,7 @@
               timeDifference: this.selectedTimeDifference,
               pay: this.pay,
               payType: this.selectedPayType,
-              freelanceTypes: this.selectedFreelanceTypes,
+              freelanceTypes: this.workType,
               values: this.selectedValues
             };
 
@@ -120,28 +140,31 @@
                 this.selectedValues = user.values.replaceAll(regex_pattern, '').split(", ");
             })
         },
-        async onChange(selectedFreelanceTypes) {
-          this.availableSkills = [];
-          console.log(selectedFreelanceTypes);
+        async onSelect(selectedFreelanceTypes) {
           await axios.post("api/get_skills/", {'selectedFreelanceTypes': selectedFreelanceTypes,}).then(response => {
-            
             let responseValues = JSON.parse(response.data);
-            console.log(typeof responseValues);
-            console.log(responseValues);
-            
             responseValues.forEach(response_item => {
               this.availableSkills.push(response_item['fields']['skill_name']);
+
             })
-            console.log(this.availableSkills);
-            
           });
-
-
+        },
+        async onRemove(selectedFreelanceTypes) {
+          await axios.post("api/get_skills/", {'selectedFreelanceTypes': selectedFreelanceTypes,}).then(response => {
+            let responseValues = JSON.parse(response.data);
+            let removedSkills = [];
+            responseValues.forEach(response_item => {
+              removedSkills.push(response_item['fields']['skill_name']);
+            })
+            this.availableSkills = this.availableSkills.filter(x => removedSkills.indexOf(x) === -1);
+            this.niceHaveSkills = this.niceHaveSkills.filter(x => removedSkills.indexOf(x) === -1);
+            this.mustHaveSkills = this.mustHaveSkills.filter(x => removedSkills.indexOf(x) === -1);
+          });
         },
       },
       created(){
         this.getInfoData();
-        this.loadUser();
+        this.loadUser();        
       }
     }
     </script>
@@ -161,23 +184,6 @@
       margin-top: 0.6rem;
       margin-bottom: 0.6rem;
       border-radius: 10px;
-    }
-
-    .pay {
-        display: flex;
-        width: 280px;
-        justify-content: space-between;
-    }
-
-    .pay select {
-        margin-left: 10px;
-        height: 35px;
-    }
-
-    .pay input {
-        height: 35px;
-        margin-top: 0.6rem;
-        margin-bottom: 0.6rem;
     }
     
     form {
@@ -219,13 +225,12 @@
       display: flex;
       top: 55%;
       left: 50%;
-      transform: translate(-50%, -50%);
+      transform: translate(-50%, -25%);
       width: 100%;
       max-width: 400px;
       margin:50px 0 0 0;
       border-radius: 10px;
-      
-      
+       
     }
     select{
       margin-top: 0.6rem;
@@ -236,6 +241,18 @@
     }
     option{
       text-align: center;
+    }
+    .option input{
+      border-radius: 10px;
+    }
+    .option select{
+      border-radius: 10px;
+    }
+
+    .option textarea{
+      border-radius: 10px;
+      width: 100%;
+      height: 100%;
     }
   
     

@@ -13,13 +13,13 @@
         </router-link>
    
     
-        <router-link to='/matching_goodworks'>
+        <router-link to='/outsourcer_form'>
           <button class="button-slide2">
             Outsourcer Matches
           </button>
         </router-link>
 
-        <router-link to='goodworksfreelancer_form'>
+        <router-link to='freelancer_form'>
           <button class="button-slide2">
             Freelancers Matches
           </button>
