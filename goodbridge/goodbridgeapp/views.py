@@ -81,6 +81,11 @@ def matchWithFreelancers(request, user, SKILL_MARGIN):
     outsourcer_company = request.data.get('company')
     values = request.data.get('values')
 
+    time_diff_tolerance_string = request.data.get('tdf')
+    time_diff_tolerance = datetime.datetime.strptime(time_diff_tolerance_string, '%H:%M:%S').time()
+    user.time_diff_tolerance = time_diff_tolerance
+    user.save()
+
     outsourcer = createOutsourcer(user, values, outsourcer_company)
 
     job_post = JobPost.objects.get_or_create(outsourcer=outsourcer, title=job_title, location=job_location,

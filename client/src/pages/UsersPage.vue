@@ -23,7 +23,7 @@
           // hourly_rate: 1.00,
           // skills: [30, 1, 2],
           // job: 'Photography',
-          // tdf: '02:00:00'
+          tdf: '02:00:00',
           title: 'On the hunt for a UI designer',
           description: 'It is the perfect opportunity to work for us',
           location: 'Europe',
