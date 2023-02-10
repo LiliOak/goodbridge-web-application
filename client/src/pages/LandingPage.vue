@@ -1,25 +1,25 @@
 <template>
     <div class="hello">
-      <h1>Hello {{ received_user.firstname }}, you are logged in!</h1> 
+      <h1>Hello {{ received_user.firstname }}</h1> 
       <h1>Where would you like to start your Journey?</h1>
       <br>
     </div>
 
     <div class="buttons">
-        <router-link to=''>
+        <router-link to='/goodfriends_form'>
           <button class="button-slide1">
             GoodFriends Matches
           </button>
         </router-link>
    
     
-        <router-link to=''>
+        <router-link to='/matching_goodworks'>
           <button class="button-slide2">
             GoodWorks Matches
           </button>
         </router-link>
 
-        <router-link to=''>
+        <router-link to='goodworksfreelancer_form'>
           <button class="button-slide2">
             Freelancers Matches
           </button>
@@ -53,36 +53,57 @@
   }
   .buttons{
   position: absolute;
-  bottom: 1em;
-  top: 320px;
+  
+  flex-direction: column;
+
+  bottom: 0.5em;
+  top: 220px;
   left: 200px;
   right: 200px;
   display: flex;
-  justify-content: space-between;
+  justify-content:space-around;
   padding: 0 1em;
 }
 button{
-  padding: 1.5em 7em;
+  padding: 1.5em 4em;
   border-radius: 10px;
   background-color: #F9680A;;
   color: white;
-  font-size: 1em;
+  font-size: 1.5em;
   border: none;
   outline: none;
   cursor: pointer;
+  
+}
+
+@media screen and (max-width: 1200px) {
+
+.buttons{
+  top:30%;
+  left: 10%;
+  right: 10%;
+}
+button {
+  border-radius: 5px;
+  font-size: 0.8em;
+  padding: 1.5em 3.5em;
+  
+}
+
+
 }
 
 @media screen and (max-width: 765px) {
 
   .buttons{
-    top:40%;
+    top:30%;
     left: 10%;
     right: 10%;
   }
   button {
     border-radius: 5px;
     font-size: 0.8em;
-    padding: 1em 2em;
+    padding: 1.5em 3em;
     
   }
 
@@ -93,13 +114,13 @@ button{
  
   .buttons{
     top:40%;
-    left: 5%;
-    right: 5%;
+    left: 10%;
+    right: 10%;
   }
   button {
     border-radius: 5px;
-    font-size: 0.4em;
-    padding: 0.5em 1em;
+    font-size: 0.8em;
+    padding: 1.5em 3em;
     
   }
 

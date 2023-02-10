@@ -39,6 +39,21 @@ export async function GetUser(email) {
     return response.data
 }
 
+export async function GetWorkMatches(email) {
+    const response = await axios.post("/api/goodworks/retrieve_works/", {'email': email})
+    return response.data
+}
+
+export async function AcceptWorkMatch(email) {
+    const response = await axios.post("/api/goodworks/change_workmatch_status/", {'email': email, 'status':1})
+    return response.data
+}
+
+export async function RejectWorkMatch(email) {
+    const response = await axios.post("/api/goodworks/change_workmatch_status/", {'email': email, 'status':0})
+    return response.data
+}
+
 export async function Logout() {
     await ClearData();
 }
