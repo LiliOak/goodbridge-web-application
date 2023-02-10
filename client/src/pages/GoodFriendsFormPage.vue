@@ -14,21 +14,13 @@
         </div>
 
         <div class="option">
-          <label for="work">Choose your Work type:</label>
-          <select v-model="selectedWork">
-            <option disabled value="" id="work">Please select one</option>
-
-            <option v-for="work_type in this.workTypes" v-bind:key="work_type">
-              {{ work_type }}
-            </option>
-
-          </select><br>
+            <label for="value">What sort of work do you do?</label>
+            <multiselect class='multi' min="1" max="6" v-model="this.selectedWork" :options="this.workTypes" :multiple="true" :close-on-select="false" placeholder="Choose your types" :allow-empty="false"></multiselect>
         </div>
 
         <div class="option">
           <label for="value">Choose your most important values:</label>
-          <multiselect class='multi' v-model="this.selectedValues" :options="this.importantValues" :multiple="true" :close-on-select="false" placeholder="Choose your values">
-          </multiselect>
+          <multiselect class='multi' min="2" max="6" v-model="this.selectedValues" :options="this.importantValues" :multiple="true" :close-on-select="false" placeholder="Choose your values"></multiselect>
         </div>
         
         <button @click="submitForm">Submit</button>
@@ -46,9 +38,7 @@
     data(){
       return {
         importantValues: [],
-        workTypes: ['Admin Support', 'Animator', 'Education', 'Illustrator', 'Graphic', 'Photography', 'PR', 'Social Media Manager', 'Brand Specialist',
-                     'Logo Design', 'SEO Professional', 'UX/UI Design', 'Web Design', 'Front End Developer', 'Videography', 'Video Editing', 'Visual', 'Mixed Media Art',
-                    'Writing', 'Copywriting', 'Blogging'],
+        workTypes: [],
         selectedStatus:'',
         selectedLocation:'',
         selectedWork:'',
@@ -67,9 +57,8 @@
 
             const formData = {
               email: email,
-              employmentStatus: this.selectedStatus,
               location: this.selectedLocation,
-              workType: this.selectedWork,
+              work_type: this.selectedWork,
               values: this.selectedValues
             };
 
@@ -103,8 +92,14 @@
                 this.selectedValues = user.values.replaceAll(regex_pattern, '').split(", ");
             })
         },
+        async getUserJobs(){
+          await axios.get("api/get_user_jobs/").then(response => {
+            this.workTypes = response.data;
+          });
+        },
     },
     created(){
+      this.getUserJobs();
       this.getInfoData();
       this.loadUser();
     }
@@ -167,7 +162,7 @@
     display: flex;
     top: 55%;
     left: 50%;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, -35%);
     width: 100%;
     max-width: 400px;
     margin:50px 0 0 0;

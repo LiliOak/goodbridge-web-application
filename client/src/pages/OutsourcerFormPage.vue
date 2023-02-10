@@ -5,12 +5,12 @@
 
           <div class="option">
             <label for="job_post_title">Title of Job Post</label>
-            <input type="text" name="job_post_title" v-model="this.jobPostTitle" id="job_post_title" placeholder="Job Title" />
+            <input type="text" name="job_post_title" v-model="this.jobPostTitle" id="job_post_title" placeholder="Job Title" required/>
           </div>
           
           <div class="option">
             <label for="timeDifference">Allowable time difference</label>
-            <select v-model="this.selectedTimeDifference">
+            <select v-model="this.selectedTimeDifference" required>
               <option disabled value="" id="timeDifference">Please select one</option>
               <option v-for="time_diff in this.availableTimeDifferences" v-bind:key="time_diff">
                 {{ time_diff }}
@@ -20,12 +20,12 @@
   
           <div class="option">
             <label for="location">Hourly rate/pay</label>
-            <input type="number" min="8" step="any" v-model="this.pay" />
+            <input type="number" min="8" step="any" v-model="this.pay" required/>
           </div>
 
           <div class="option">
             <label for="value">What types of freelancers are you looking for?</label>
-            <multiselect class='multi' v-model="this.selectedFreelanceTypes" :options="this.availableFreelanceTypes" :multiple="true" :close-on-select="false" placeholder="Choose your types" @select="onSelect" @remove="onRemove">
+            <multiselect class='multi' v-model="this.selectedFreelanceTypes" :options="this.availableFreelanceTypes" :multiple="true" :close-on-select="false" placeholder="Choose your types" :allow-empty="false" @select="onSelect" @remove="onRemove">
             </multiselect>
           </div>
 
@@ -53,7 +53,7 @@
 
           <div class="option">
             <label for="value">Choose your most important values:</label>
-            <multiselect class='multi' v-model="this.selectedValues" :options="this.importantValues" :multiple="true" :close-on-select="false" placeholder="Choose your values"></multiselect>
+            <multiselect class='multi' min="3" max="6" v-model="this.selectedValues" :options="this.importantValues" :multiple="true" :close-on-select="false" placeholder="Choose your values"></multiselect>
           </div>
 
           <div class="option">
@@ -75,17 +75,17 @@
       components: { Multiselect },
       data(){
         return {
+          jobPostTitle: '',
           availableTimeDifferences: ['My Timezone only', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', 'Any'],
+          selectedTimeDifference:'',
+          pay: '',
           availableFreelanceTypes: [],
           selectedFreelanceTypes: '',
           selectedValues: [],
           importantValues: [],
-          selectedTimeDifference:'',
-          pay: '',
           mustHaveSkills: [],
           niceHaveSkills: [],
           availableSkills: [],
-          jobPostTitle: '',
           locations: ['Europe', 'Asia', 'North America',
                           'South America', 'Australia', 'Africa', 'Oceania'],
           selectedLocation: '',
@@ -94,27 +94,45 @@
       },
       methods: {
         async submitForm() {
-            let email = null
+            let user_email = null
             if (localStorage.getItem("email")){
-              email = localStorage.getItem("email")
+              user_email = localStorage.getItem("email")
+            }
+
+            if (this.selectedFreelanceTypes.length == 0) {
+              alert("Please select at least one freelancer type that you're looking for")
+              return
+            } else if (this.selectedValues.length < 3) {
+              alert("Please select at least one value that best aligns with yourself")
+              return
+            } else if (this.mustHaveSkills.length == 0) {
+              alert("Please select at least one must have skill that applicants should have")
+              return
+            } else if (this.niceHaveSkills.length == 0) {
+              alert("Please select at least one nice to have skill that applicants would ideally have")
+              return
             }
 
             const formData = {
-              email: email,
-              timeDifference: this.selectedTimeDifference,
-              pay: this.pay,
-              payType: this.selectedPayType,
-              freelanceTypes: this.workType,
+              email: user_email,
+              title: this.jobPostTitle,
+              time_difference: this.selectedTimeDifference,
+              hourly_rate: this.pay,
+              jobs: this.selectedFreelanceTypes,
+              must_have_skills: this.mustHaveSkills,
+              nice_have_skills: this.niceHaveSkills,
+              location: this.selectedLocation,
+              description: this.description,
               values: this.selectedValues
             };
 
-             axios.post("/api/freelancerform/", formData)
-              .then(() => {
-                this.$router.push('/my_profile')
-              })
-              .catch(error => {
-                console.log(error)
-              })
+            axios.post("/api/submit_freelancer_form/", formData)
+            .then(() => {
+              this.$router.push('/matching_goodworks')
+            })
+            .catch(error => {
+              console.log(error)
+            })
           },
           async getInfoData() {
               try {

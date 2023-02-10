@@ -30,22 +30,18 @@
 
           <div class="option">
             <label for="value">Type of freelance:</label>
-            <multiselect class='multi' v-model="this.selectedFreelanceTypes" :options="this.availableFreelanceTypes" :multiple="true" :close-on-select="false" placeholder="Choose your types" @select="onSelect" @remove="onRemove">
-            </multiselect>
+            <multiselect class='multi' v-model="this.selectedFreelanceTypes" :options="this.availableFreelanceTypes" :multiple="true" :close-on-select="false" placeholder="Choose your types" @select="onSelect" @remove="onRemove"></multiselect>
           </div>
 
           <div class="option">
-          <label for="value">Choose your most important Skills:</label>
-          <multiselect class='multi' v-model="this.skills" :options="this.availableSkills" :multiple="true" :close-on-select="false" placeholder="Choose your Skills">
-          </multiselect>
+            <label for="value">Choose your most important Skills:</label>
+            <multiselect class='multi' v-model="this.skills" :options="this.availableSkills" :multiple="true" :close-on-select="false" placeholder="Choose your Skills"></multiselect>
           </div>
 
           <div class="option">
-          <label for="value">Choose your most important values:</label>
-          <multiselect class='multi' v-model="this.selectedValues" :options="this.importantValues" :multiple="true" :close-on-select="false" placeholder="Choose your values">
-          </multiselect>
+            <label for="value">Choose your most important values:</label>
+            <multiselect class='multi' v-model="this.selectedValues" :options="this.importantValues" :multiple="true" :close-on-select="false" placeholder="Choose your values"></multiselect>
         </div>
-          
           <button @click="submitForm">Submit</button>
         </form>
       </div>
@@ -61,18 +57,20 @@
       data(){
         return {
           availableTimeDifferences: ['My Timezone only', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', 'Any'],
+          selectedTimeDifference:'',
+          selectedPayRange: '',
           availableFreelanceTypes: [],
+          selectedFreelanceTypes: '',
           selectedValues: [],
           importantValues: [],
-          selectedTimeDifference:'',
-          selectedFreelanceTypes: '',
-          pay: '',
-          selectedPayRange: '',
           skills: [],
           availableSkills: [],
         }
       },
       methods: {
+        showSkills(){
+          console.log(this.skills);
+        },
         async submitForm() {
             let email = null
             if (localStorage.getItem("email")){
@@ -81,10 +79,10 @@
 
             const formData = {
               email: email,
-              timeDifference: this.selectedTimeDifference,
-              pay: this.pay,
-              payType: this.selectedPayType,
+              time_difference: this.selectedTimeDifference,
+              pay_range: this.selectedPayRange,
               freelanceTypes: this.selectedFreelanceTypes,
+              skills: this.skills,
               values: this.selectedValues
             };
 
