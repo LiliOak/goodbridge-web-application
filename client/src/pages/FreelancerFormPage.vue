@@ -40,7 +40,7 @@
 
           <div class="option">
             <label for="value">Choose your most important values:</label>
-            <multiselect class='multi' v-model="this.selectedValues" :options="this.importantValues" :multiple="true" :close-on-select="false" placeholder="Choose your values"></multiselect>
+            <multiselect class='multi' min="2" max="6" v-model="this.selectedValues" :options="this.importantValues" :multiple="true" :close-on-select="false" placeholder="Choose your values"></multiselect>
         </div>
           <button @click="submitForm">Submit</button>
         </form>
