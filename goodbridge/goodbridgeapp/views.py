@@ -130,3 +130,10 @@ class GetSkillsView(APIView):
         skills = serializers.serialize("json", Skill.objects.filter(user_job=user_job)) 
         return JsonResponse(skills, safe=False)
         
+class GetUserJobs(APIView):
+    def get(self, request):
+        user_jobs = UserJob.objects.all()
+        user_jobs_strings = [str(job) for job in user_jobs]
+
+        return Response(user_jobs_strings, status=status.HTTP_200_OK)
+        

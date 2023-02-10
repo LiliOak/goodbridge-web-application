@@ -61,9 +61,7 @@
       data(){
         return {
           availableTimeDifferences: ['My Timezone only', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', 'Any'],
-          availableFreelanceTypes: ['Admin Support', 'Animation', 'Education', 'Illustrator', 'Graphic', 'Photography', 'PR', 'Social Media Manager',
-               'Brand Specialist', 'Logo Design', 'SEO Professional', 'UX/UI Design', 'Web Design', 'Front End Developer', 'Videography', 'Video Editing',
-               'Visual', 'Mixed Media Art', 'Writting', 'Copywriting', 'Blogging'],
+          availableFreelanceTypes: [],
           selectedValues: [],
           importantValues: [],
           selectedTimeDifference:'',
@@ -139,8 +137,14 @@
             this.skills = this.skills.filter(x => removedSkills.indexOf(x) === -1);
           });
         },
+        async getUserJobs(){
+          await axios.get("api/get_user_jobs/").then(response => {
+            this.availableFreelanceTypes = response.data;
+          });
+        }
       },
       created(){
+        this.getUserJobs();
         this.getInfoData();
         this.loadUser();
       }
