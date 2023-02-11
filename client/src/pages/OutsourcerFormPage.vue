@@ -4,23 +4,18 @@
         <form>
 
           <div class="option">
-            <label for="job_post_title">Title of Job Post</label>
-            <input type="text" name="job_post_title" v-model="this.jobPostTitle" id="job_post_title" placeholder="Job Title" required/>
+            <label for="job_post_title">Title of the job posting</label>
+            <input type="text" name="job_post_title" v-model="this.jobPostTitle" id="job_post_title" placeholder="Title" required/>
           </div>
           
           <div class="option">
             <label for="timeDifference">Allowable time difference</label>
-            <select v-model="this.selectedTimeDifference" required>
-              <option disabled value="" id="timeDifference">Please select one</option>
-              <option v-for="time_diff in this.availableTimeDifferences" v-bind:key="time_diff">
-                {{ time_diff }}
-              </option>
-            </select><br>
+            <multiselect class='multi' v-model="selectedTimeDifference" :options="this.availableTimeDifferences" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Specify a time difference"></multiselect>
           </div>
   
           <div class="option">
             <label for="location">Hourly rate/pay</label>
-            <input type="number" min="8" step="any" v-model="this.pay" required/>
+            <input type="number" min="8" step="any" v-model="this.pay" required placeholder="Pay rate per hour"/>
           </div>
 
           <div class="option">
@@ -30,25 +25,20 @@
           </div>
 
           <div class="option">
-          <label for="value">What are some must have skills?</label>
-          <multiselect class='multi' v-model="this.mustHaveSkills" :options="this.availableSkills" :multiple="true" :close-on-select="false" placeholder="Choose your Skills">
+          <label for="value">What are some must-have skills?</label>
+          <multiselect class='multi' v-model="this.mustHaveSkills" :options="this.availableSkills" :multiple="true" :close-on-select="false" placeholder="Choose your skills">
           </multiselect>
           </div>
 
           <div class="option">
-          <label for="value">What are some nice to have skills?</label>
-          <multiselect class='multi' v-model="this.niceHaveSkills" :options="this.availableSkills" :multiple="true" :close-on-select="false" placeholder="Choose your Skills">
+          <label for="value">What are some nice-to-have skills?</label>
+          <multiselect class='multi' v-model="this.niceHaveSkills" :options="this.availableSkills" :multiple="true" :close-on-select="false" placeholder="Choose your skills">
           </multiselect>
           </div>
 
           <div class="option">
             <label for="location">Where is the role based?</label>
-            <select v-model="selectedLocation">
-              <option disabled value="" id="location">Please select one</option>
-              <option v-for="loc in this.locations" v-bind:key="loc">
-                {{ loc }}
-              </option>
-            </select><br>
+            <multiselect class='multi' v-model="selectedLocation" :options="this.locations" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Specify a location"></multiselect>
           </div>
 
           <div class="option">
@@ -196,14 +186,12 @@
     <style scoped>
     h1{
       padding-top:1rem;
-    
     }
     .multi {
       min-width: 280px;
       border-width: 1px;
       border-color: -internal-light-dark(rgb(118, 118, 118), rgb(133, 133, 133));
       border-image: initial;
-      border-radius: 0px;
       margin-top: 0.6rem;
       margin-bottom: 0.6rem;
       border-radius: 10px;
@@ -214,9 +202,8 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      width: 350px;
+      width: 80%;
       padding: 30px;
-      
     }
     input {
       margin: 5px 0;
@@ -224,9 +211,10 @@
       padding: 10px;
       border: 1px solid #ccc;
       box-sizing: border-box;
+      border-radius: 5px;
     }
     button {
-      margin-top: 1.5rem;
+      margin-top: 2.5rem;
       margin-bottom: 1.5rem;
       width: 282px;
       padding: 13px;
@@ -237,48 +225,37 @@
       cursor: pointer;
       border-radius: 10px;
     }
-    @media (max-width: 480px) {
+    @media (max-width: 500px) {
       form {
         width: 100%;
       }
     }
     .container {
       background: #F5EAE7;
-      position: absolute;
+      position: relative;
       display: flex;
       top: 55%;
-      left: 50%;
-      transform: translate(-50%, -25%);
       width: 100%;
-      max-width: 400px;
-      margin:50px 0 0 0;
+      max-width: 700px;
+      margin:0 auto;
       border-radius: 10px;
-       
+      justify-content: center;
     }
-    select{
-      margin-top: 0.6rem;
-      margin-bottom: 0.6rem;
-      width: 280px;
-      height: 35px;
-      
-    }
-    option{
+    .option{
       text-align: center;
-    }
-    .option input{
-      border-radius: 10px;
-    }
-    .option select{
-      border-radius: 10px;
+      margin: 1rem;
+      width: 100%;
     }
 
     .option textarea{
       border-radius: 10px;
       width: 100%;
       height: 100%;
+      margin-bottom: 15px;
+      margin-top: 10px;
+      padding: 12px 10px;
+      box-sizing: border-box;
     }
-  
-    
   </style>
   
   
