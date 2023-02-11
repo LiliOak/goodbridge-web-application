@@ -122,3 +122,18 @@ class DecideWorkMatch(APIView):
         except (CustomUser.DoesNotExist, User.DoesNotExist, Freelancer.DoesNotExist, WorkMatch.DoesNotExist,
                 JobPost.DoesNotExist) as e:
             return Response(status=status.HTTP_400_BAD_REQUEST)
+        
+        
+class GetSkillsView(APIView):
+    def post(self, request):
+        user_job = UserJob.objects.get(user_job_name=request.data['selectedFreelanceTypes'])
+        skills = serializers.serialize("json", Skill.objects.filter(user_job=user_job)) 
+        return JsonResponse(skills, safe=False)
+        
+class GetUserJobs(APIView):
+    def get(self, request):
+        user_jobs = UserJob.objects.all()
+        user_jobs_strings = [str(job) for job in user_jobs]
+
+        return Response(user_jobs_strings, status=status.HTTP_200_OK)
+        
