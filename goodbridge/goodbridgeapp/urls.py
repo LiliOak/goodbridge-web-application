@@ -17,4 +17,7 @@ urlpatterns = [
     path('update_user/', UpdateUserView.as_view(), name="update_user"),
     path('goodworks/retrieve_works/', Goodworks.as_view(), name='retrieve_work_matches'),
     path('goodworks/change_workmatch_status/', DecideWorkMatch.as_view(), name='change_workmatch_status'),
+    path('get_skills/', GetSkillsView.as_view(), name='get_skills'),
+    path('get_user_jobs/', GetUserJobs.as_view(), name='get_user_jobs'),
+
 ]

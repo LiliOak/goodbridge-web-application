@@ -1,6 +1,6 @@
 <template>
     <div class="hello">
-      <h1>Hello {{ received_user.firstname }}</h1> 
+      <h1>Hey {{ received_user.firstname }}!</h1> 
       <h1>Where would you like to start your Journey?</h1>
       <br>
     </div>
@@ -13,13 +13,13 @@
         </router-link>
    
     
-        <router-link to='/matching_goodworks'>
+        <router-link to='/outsourcer_form'>
           <button class="button-slide2">
-            GoodWorks Matches
+            Outsourcer Matches
           </button>
         </router-link>
 
-        <router-link to='goodworksfreelancer_form'>
+        <router-link to='freelancer_form'>
           <button class="button-slide2">
             Freelancers Matches
           </button>
