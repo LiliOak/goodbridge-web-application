@@ -2,30 +2,14 @@
     <h1>Freelancer Form</h1>
       <div class="container">  
         <form>
-          
           <div class="option">
-            <label for="timeDifference">Allowable time difference</label>
-            <select v-model="selectedTimeDifference">
-              <option disabled value="" id="timeDifference">Please select one</option>
-              <option v-for="time_diff in this.availableTimeDifferences" v-bind:key="time_diff">
-                {{ time_diff }}
-              </option>
-            </select><br>
+            <label for="timeDifference">Allowable time difference:</label>
+            <multiselect class='multi' v-model="selectedTimeDifference" :options="this.availableTimeDifferences" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Specify a time difference"></multiselect>
           </div>
   
           <div class="option">
-            <label for="location">Hourly rate/pay</label>
-            <div class="pay">
-            <select v-model="this.selectedPayRange">
-              <option disabled value="" id="timeDifference">Please select one</option>
-              <option>£10-£20</option>
-              <option>£20-£30</option>
-              <option>£30-£40</option>
-              <option>£40-£50</option>
-              <option>£60-£70</option>
-              <option>£70+</option>
-            </select><br>
-            </div>
+            <label for="location">Hourly rate/pay:</label>
+            <multiselect class='multi' v-model="selectedPayRange" :options="this.availableTimeRanges" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Choose your pay range"></multiselect>
           </div>
 
           <div class="option">
@@ -57,6 +41,7 @@
       data(){
         return {
           availableTimeDifferences: ['My Timezone only', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', 'Any'],
+          availableTimeRanges: ['£10-£20', '£20-£30', '£30-£40', '£40-£50', '£50-£60', '£60-£70', '£70+'],
           selectedTimeDifference:'',
           selectedPayRange: '',
           availableFreelanceTypes: [],
@@ -153,34 +138,15 @@
     <style scoped>
     h1{
       padding-top:1rem;
-    
     }
     .multi {
       min-width: 280px;
       border-width: 1px;
       border-color: -internal-light-dark(rgb(118, 118, 118), rgb(133, 133, 133));
       border-image: initial;
-      border-radius: 0px;
       margin-top: 0.6rem;
       margin-bottom: 0.6rem;
       border-radius: 10px;
-    }
-
-    .pay {
-        display: flex;
-        width: 280px;
-        justify-content: space-between;
-    }
-
-    .pay select {
-        margin-left: 10px;
-        height: 35px;
-    }
-
-    .pay input {
-        height: 35px;
-        margin-top: 0.6rem;
-        margin-bottom: 0.6rem;
     }
     
     form {
@@ -188,16 +154,9 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      width: 350px;
+      width: 80%;
       padding: 30px;
       
-    }
-    input {
-      margin: 5px 0;
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #ccc;
-      box-sizing: border-box;
     }
     button {
       margin-top: 1.5rem;
@@ -211,36 +170,28 @@
       cursor: pointer;
       border-radius: 10px;
     }
-    @media (max-width: 480px) {
+    @media (max-width: 500px) {
       form {
         width: 100%;
       }
     }
     .container {
       background: #F5EAE7;
-      position: absolute;
+      position: relative;
       display: flex;
       top: 55%;
-      left: 50%;
-      transform: translate(-50%, -50%);
       width: 100%;
-      max-width: 400px;
-      margin:50px 0 0 0;
+      max-width: 700px;
+      margin:0 auto;
       border-radius: 10px;
-      
-      
+      justify-content: center;
     }
-    select{
-      margin-top: 0.6rem;
-      margin-bottom: 0.6rem;
-      width: 280px;
-      height: 35px;
-      
-    }
-    option{
+
+    .option{
       text-align: center;
+      margin: 1rem;
+      width: 100%;
     }
-  
     
   </style>
   
