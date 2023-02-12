@@ -7,14 +7,16 @@ import LoginWithEmailPage from '@/pages/LoginWithEmailPage';
 import UserInfoPage from '@/pages/UserInfoPage';
 import LandingPage from '@/pages/LandingPage';
 import GoodFriendsFormPage from '@/pages/GoodFriendsFormPage';
-import GoodWorksFreelancerFormPage from '@/pages/GoodWorksFreelancerFormPage';
+import FreelancerFormPage from '@/pages/FreelancerFormPage';
 import ContactUsPage from '@/pages/ContactUsPage';
 import AboutUsPage from '@/pages/AboutUsPage';
 import MyProfilePage from '@/pages/MyProfilePage';
 import MatchingGoodworksPage from '@/pages/MatchingGoodworksPage';
 import EditProfilePage from '@/pages/EditProfilePage';
-import UsersPage from '@/pages/UsersPage';
+import OutsourcerFormPage from '@/pages/OutsourcerFormPage';
 import {CheckUserInformation} from "@/lib";
+
+import UsersPage from '@/pages/UsersPage';
 
 function checkAuthentication(to, from, next) {
   const isAuthenticated = localStorage.getItem("isAuthenticated")
@@ -103,9 +105,9 @@ export default createRouter({
       beforeEnter: checkAuthentication,
     },
     {
-      path: '/goodworksfreelancer_form',
-      name: 'GoodWorksFreelancerFormPage',
-      component: GoodWorksFreelancerFormPage,
+      path: '/freelancer_form',
+      name: 'FreelancerFormPage',
+      component: FreelancerFormPage,
       beforeEnter: checkAuthentication,
     },
     {
@@ -138,6 +140,12 @@ export default createRouter({
       name: 'MatchingGoodworks',
       component: MatchingGoodworksPage,
       beforeEnter: checkAuthentication,
-    }
+    },
+    {
+      path: '/outsourcer_form',
+      name: 'OutsourcerFormPage',
+      component: OutsourcerFormPage,
+      beforeEnter: checkAuthentication,
+    },
   ],
 });
