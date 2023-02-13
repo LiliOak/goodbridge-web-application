@@ -31,7 +31,7 @@
 </style>
 
 <script>
-import {GetFriendMatches, AcceptFriendMatch, RejectFriendMatch} from "@/lib";
+import {GetFriendMatches, AcceptFriendMatch, RejectFriendMatch, fixLocation} from "@/lib";
 export default {
   data() {
     return {
@@ -43,7 +43,7 @@ export default {
       this.user_email = localStorage.getItem("email");
       GetFriendMatches(this.user_email).then(response => {
         this.friend_context_dict = response;
-        console.log(response);
+        if (this.friend_context_dict.location){this.friend_context_dict.location = fixLocation(this.friend_context_dict.location);};
       })
     },
     async acceptMatch() {
