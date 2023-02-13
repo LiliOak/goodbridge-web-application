@@ -47,7 +47,7 @@ export default {
   mounted() {
     axios
       .get('https://api.twitter.com/1.1/statuses/user_timeline.json', {
-        params: {
+          params: {
           screen_name: 'your_twitter_handle',
           count: 5
         }
