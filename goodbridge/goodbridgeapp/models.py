@@ -1,5 +1,6 @@
 from django.utils import timezone
 from django.db import models
+from timezone_field import TimeZoneField
 import pytz
 from django.contrib.auth.models import (
     BaseUserManager, AbstractBaseUser, PermissionsMixin

@@ -43,6 +43,7 @@ export default {
       this.user_email = localStorage.getItem("email");
       GetFriendMatches(this.user_email).then(response => {
         this.friend_context_dict = response;
+        console.log(response);
       })
     },
     async acceptMatch() {

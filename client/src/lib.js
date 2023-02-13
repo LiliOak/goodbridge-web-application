@@ -44,13 +44,13 @@ export async function GetWorkMatches(email) {
     return response.data
 }
 
-export async function AcceptWorkMatch(email) {
-    const response = await axios.post("/api/goodworks/change_workmatch_status/", {'email': email, 'status':1})
+export async function AcceptWorkMatch(user_id, job_id) {
+    const response = await axios.post("/api/goodworks/change_workmatch_status/", {'user_id': user_id,'job_id': job_id, 'status':1})
     return response.data
 }
 
-export async function RejectWorkMatch(email) {
-    const response = await axios.post("/api/goodworks/change_workmatch_status/", {'email': email, 'status':0})
+export async function RejectWorkMatch(user_id, job_id) {
+    const response = await axios.post("/api/goodworks/change_workmatch_status/", {'user_id': user_id,'job_id': job_id,  'status':0})
     return response.data
 }
 export async function GetFriendMatches(email) {

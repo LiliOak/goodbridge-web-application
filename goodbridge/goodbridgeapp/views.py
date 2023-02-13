@@ -87,13 +87,16 @@ class Goodworks(APIView):
             user = User.objects.get(user=custom_user)
             freelancer = Freelancer.objects.get(user=user)
             workmatch = WorkMatch.objects.filter(freelancer=freelancer, status=None).first()
+            if workmatch == None:
+                return Response("No matches.")
+
             workpost = workmatch.job_post
             values = []
             for value in workpost.outsourcer.social_values.all():
                 values.append(value.social_value_name)
             values = ', '.join(values)
         except ObjectDoesNotExist as e:
-            return Response(f"{e} does not exist")
+            return Response(f"{e}")
 
         job_context_dict = {
             'title': workpost.title,
@@ -103,7 +106,9 @@ class Goodworks(APIView):
             'location': workpost.location.location,
             'outsourcer': workpost.outsourcer.user.firstname + ' ' + workpost.outsourcer.user.surname,
             'outsourcer_id': workpost.outsourcer.pk,
-            'outsourcer_values': values
+            'outsourcer_values': values,
+            'user_id': user.pk,
+            'job_id': workpost.pk,
         }
 
         return Response(job_context_dict)
@@ -112,10 +117,9 @@ class DecideWorkMatch(APIView):
 
     def post(self, request):
         try:
-            custom_user = CustomUser.objects.get(email=request.data.get('email'))
-            user = User.objects.get(user=custom_user)
+            user = User.objects.get(user=request.data.get('user_id'))
             freelancer = Freelancer.objects.get(user=user)
-            work_match = WorkMatch.objects.filter(freelancer=freelancer, status=None).first()
+            work_match = WorkMatch.objects.get(freelancer=freelancer, job_post_id=request.data.get('job_id'))
             work_match.status = request.data.get('status')
             work_match.save()
             return Response(status=status.HTTP_200_OK)
@@ -133,7 +137,11 @@ class GoodFriends(APIView):
             friend_match = FriendMatch.objects.filter((Q(user1=user) & Q(status_user1=None)) | (Q(user2=user) & Q(status_user2=None))).first()
             if friend_match == None:
                 return Response("No matches.")
-            friend = friend_match.user2
+
+            if friend_match.user2==user:
+                friend = friend_match.user1
+            else:
+                friend = friend_match.user2
 
             values = []
             for value in friend.values.all():
@@ -162,7 +170,12 @@ class DecideFriendMatch(APIView):
             user = User.objects.get(pk=request.data.get('user_id'))
             friend = User.objects.get(pk=request.data.get('friend_id'))
             friend_match = FriendMatch.objects.get((Q(user1=user) & Q(user2=friend)) | (Q(user1=friend) & Q(user2=user)))
-            friend_match.status_user1 = request.data.get('user_status')
+
+            if friend_match.user1.pk==request.data.get('user_id'):
+                friend_match.status_user2 = request.data.get('user_status')
+            else:
+                friend_match.status_user1 = request.data.get('user_status')
+
             friend_match.save()
             return Response(status=status.HTTP_200_OK)
 
