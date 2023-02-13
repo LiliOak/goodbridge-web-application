@@ -43,7 +43,6 @@ class Matching(APIView):
         user = user_data['user']
         matching_type = request.GET.get('type', None)
 
-        # TODO: skill and pay rate margins ???
         SKILL_MARGIN = 0.2  # 20%
         PAY_RATE_MARGIN = 0.2  # 20%
 
@@ -51,7 +50,7 @@ class Matching(APIView):
         if matching_type == 'freelancer':
             result = matchWithOutsourcers(request, user, SKILL_MARGIN, PAY_RATE_MARGIN)
         else:
-            result = matchWithFreelancers(request, user, SKILL_MARGIN)
+            result = matchWithFreelancers(request, user, SKILL_MARGIN, PAY_RATE_MARGIN)
 
         return Response({'type': result})
 
@@ -73,37 +72,39 @@ def matchWithFreelancers(request, user, SKILL_MARGIN, PAY_RATE_MARGIN):
 
     job_location = request.data.get('location').upper().replace(' ', '_')
     job_location = get_object_or_404(Location, location=job_location)
-
-    job_hourly_rate = request.data.get('hourly_rate')
+    job_pay_range = request.data.get('pay_range')
     jobs = request.data.get('jobs')
-    job_skills_must_haves = request.data.get('must_have_skills')
-    job_skills_could_haves = request.data.get('could_have_skills')
-    outsourcer_company = request.data.get('company')
-    values = request.data.get('values')
 
-    time_diff_tolerance_string = request.data.get('tdf')
-    time_diff_tolerance = datetime.datetime.strptime(time_diff_tolerance_string, '%H:%M:%S').time()
-    user.time_diff_tolerance = time_diff_tolerance
+    job_skills_must_haves = request.data.get('must_have_skills')
+    must_haves = [get_object_or_404(Skill, skill_name=mhs, user_job__user_job_name__in=jobs).id for mhs in job_skills_must_haves]
+    job_skills_could_haves = request.data.get('nice_have_skills')
+    could_haves = [get_object_or_404(Skill, skill_name=cds, user_job__user_job_name__in=jobs).id for cds in job_skills_could_haves]
+
+    outsourcer_company = request.data.get('company')
+    values_strings = request.data.get('values')
+    values = [get_object_or_404(SocialValue, social_value_name=vs).id for vs in values_strings]
+
+    user.time_diff_tolerance = timeDifferenceTolerance(request.data.get('time_difference'))
     user.save()
 
     outsourcer = createOutsourcer(user, values, outsourcer_company)
 
     job_post = JobPost.objects.get_or_create(outsourcer=outsourcer, title=job_title, location=job_location,
-                                             hourly_rate=job_hourly_rate, description=job_description)[0]
+                                             hourly_rate=job_pay_range, description=job_description)[0]
     for job in jobs:
         job_object = get_object_or_404(UserJob, user_job_name=job)
         job_post.job_types.add(job_object.id)
 
-    setOutsourcerSkillSet(job_post, must_have_skills=job_skills_must_haves, could_have_skills=job_skills_could_haves)
-    matching_freelancers = getMatchingFreelancerIDs(job_post)
+    setOutsourcerSkillSet(job_post, must_have_skills=must_haves, could_have_skills=could_haves)
+    matching_freelancers = getMatchingFreelancerIDs(job_post, PAY_RATE_MARGIN)
 
     freelancers_skill_set = getFreelancersSkillSets(matching_freelancers)
 
     result = False
     for freelancer_id in freelancers_skill_set:
         if not matchSkills(freelancer_skill_set=freelancers_skill_set[freelancer_id],
-                           outsourcer_skill_set_must_haves=job_skills_must_haves,
-                           outsourcer_skill_set_could_haves=job_skills_could_haves,
+                           outsourcer_skill_set_must_haves=must_haves,
+                           outsourcer_skill_set_could_haves=could_haves,
                            skill_margin=SKILL_MARGIN):
             continue
 
@@ -183,7 +184,6 @@ def matchTimeZones(outsourcer_time_zone, outsourcer_time_diff_tolerance, freelan
     freelancer_dummy_datetime = datetime.datetime(2023, 1, 1, 0, 0, 0, 0, tzinfo=freelancer_time_zone)
     outsourcer_dummy_datetime = datetime.datetime(2023, 1, 1, 0, 0, 0, 0, tzinfo=outsourcer_time_zone)
 
-    print(freelancer_time_diff_tolerance, outsourcer_time_diff_tolerance)
     LARGEST_TIMEZONE_DIFFERENCE = '23:59:59'
     if not freelancer_time_diff_tolerance or not outsourcer_time_diff_tolerance:
         min_time_diff_tolerance = datetime.datetime.strptime(LARGEST_TIMEZONE_DIFFERENCE, '%H:%M:%S').time()
@@ -292,7 +292,7 @@ def matchSkills(outsourcer_skill_set_must_haves, outsourcer_skill_set_could_have
         return False
 
     skill_match_percentage = len(skill_match) / len(outsourcer_must_haves.union(outsourcer_could_haves))
-
+    print(skill_match_percentage)
     if skill_match_percentage >= skill_margin:
         return True
     else:
