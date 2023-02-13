@@ -43,7 +43,9 @@ export default {
       this.user_email = localStorage.getItem("email");
       GetFriendMatches(this.user_email).then(response => {
         this.friend_context_dict = response;
-        if (this.friend_context_dict.location){this.friend_context_dict.location = fixLocation(this.friend_context_dict.location);};
+        if (this.friend_context_dict.location){
+          this.friend_context_dict.location = fixLocation(this.friend_context_dict.location)
+        }
       })
     },
     async acceptMatch() {

@@ -5,7 +5,7 @@
         <div v-if="job_context_dict=='Freelancer matching query does not exist.'" >
           <p> You're not a freelancer!</p>
           <router-link to='/freelancer_form'>
-            <button class="button-for-buttoning">
+            <button class="button_for_buttoning">
               Become one!
             </button>
           </router-link>
