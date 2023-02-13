@@ -4,9 +4,7 @@
                 <div class="container" :style="{ bottom: footerVisible ? '0' : '-100px',backgroundColor:'#F9680A' }">
                     <div class="footer-content">
                     <p>
-                      <RouterLink to="/newsletter">
                         <a href="">Our Newsletter</a>
-                      </RouterLink> 
                     </p>
                     <p class="copy">
                         &copy;GoodBridge <span>2022</span>

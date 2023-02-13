@@ -14,9 +14,7 @@ import MyProfilePage from '@/pages/MyProfilePage';
 import MatchingGoodworksPage from '@/pages/MatchingGoodworksPage';
 import EditProfilePage from '@/pages/EditProfilePage';
 import OutsourcerFormPage from '@/pages/OutsourcerFormPage';
-import NewsletterPage from '@/pages/NewsletterPage';
 import {CheckUserInformation} from "@/lib";
-
 
 function checkAuthentication(to, from, next) {
   const isAuthenticated = localStorage.getItem("isAuthenticated")
@@ -141,12 +139,6 @@ export default createRouter({
       name: 'OutsourcerFormPage',
       component: OutsourcerFormPage,
       beforeEnter: checkAuthentication,
-    },
-    {
-      path: '/Newsletter',
-      name: 'NewsletterPage',
-      component: NewsletterPage,
-      
     },
   ],
 });

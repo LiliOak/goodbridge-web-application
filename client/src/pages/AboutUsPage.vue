@@ -2,7 +2,7 @@
     <div>
       <div class="slideshow-container">
         <img v-bind:src="currentImage"/>
-        <router-link to='/newsletter'>
+        <router-link to=''>
         <button>Sign-up to our Newsletter</button>
         </router-link>
       </div>

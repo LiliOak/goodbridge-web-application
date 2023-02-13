@@ -13,13 +13,10 @@
 
 <style scoped>
   p{
-  font-size: 2.5vh;
-}
-
-h1{
-  font-weight: bolder;
-  
-}
+    max-width: 50%;
+    margin: auto;
+    text-align: center;
+  }
 
 </style>
 
