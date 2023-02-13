@@ -1,7 +1,8 @@
 <template>
     <footer>
             <div class="copyright">
-                <div class="container">
+                <div class="container" :style="{ bottom: footerVisible ? '0' : '-100px',backgroundColor:'#F9680A' }">
+                    <div class="footer-content">
                     <p>
                         <a href="">Our Newsletter</a>
                     </p>
@@ -9,6 +10,7 @@
                         &copy;GoodBridge <span>2022</span>
                     </p>
                     <p>All Rights Reserved</p>
+                </div>
                 </div>
             </div>
         </footer>
@@ -23,6 +25,13 @@ footer{
     padding-top: 1rem;
     text-decoration: none;
 }
+.footer-content{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-left: 10px;
+    margin-right: 10px;
+}
 
 .copyright {
 
@@ -33,11 +42,12 @@ footer{
 }
 
 .copyright .container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-left: 1rem;
-    padding-right: 1rem;
+    position: fixed;
+
+    bottom: 0;
+    left: 0;
+    right: 0;
+    transition: bottom 0.5s;
 
 }
 
@@ -52,3 +62,26 @@ footer{
 
 
 </style>
+
+<script scoped>
+export default {
+  data() {
+    return {
+      footerVisible: false
+    };
+  },
+  mounted() {
+    window.addEventListener('scroll', this.handleScroll);
+  },
+  beforeUnmount() {
+    window.removeEventListener('scroll', this.handleScroll);
+  },
+  methods: {
+    handleScroll() {
+      const scrollPosition = window.pageYOffset;
+      this.footerVisible = scrollPosition > 200 ;
+    }
+  }
+};
+</script>
+

@@ -31,7 +31,7 @@
 
           <div class="values">
             <p for="values">Choose your values</p>
-            <multiselect v-model="this.values" :options=this.values_available :multiple="true" :close-on-select="false" placeholder="Choose your values">
+            <multiselect v-model="this.values" min="2" max="6" :options=this.values_available :multiple="true" :close-on-select="false" placeholder="Choose your values">
             </multiselect>
           </div>
 
