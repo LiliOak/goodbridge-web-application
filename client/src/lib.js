@@ -53,6 +53,20 @@ export async function RejectWorkMatch(email) {
     const response = await axios.post("/api/goodworks/change_workmatch_status/", {'email': email, 'status':0})
     return response.data
 }
+export async function GetFriendMatches(email) {
+    const response = await axios.post("/api/goodfriends/retrieve_friends/", {'email': email})
+    return response.data
+}
+
+export async function AcceptFriendMatch(friend_id, user_id) {
+    const response = await axios.post("/api/goodfriends/change_friend_status/", {'user_id': user_id, 'friend_id': friend_id, 'user_status':1})
+    return response.data
+}
+
+export async function RejectFriendMatch(friend_id, user_id) {
+    const response = await axios.post("/api/goodfriends/change_friend_status/", {'user_id': user_id, 'friend_id': friend_id, 'user_status':0})
+    return response.data
+}
 
 export async function Logout() {
     await ClearData();
