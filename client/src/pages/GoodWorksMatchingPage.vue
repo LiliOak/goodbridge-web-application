@@ -4,6 +4,11 @@
       <h1> GOODWORKS</h1>
         <div v-if="job_context_dict=='Freelancer matching query does not exist.'" >
           <p> You're not a freelancer!</p>
+          <router-link to='/freelancer_form'>
+            <button class="button-for-buttoning">
+              Become one!
+            </button>
+          </router-link>
         </div>
         <div v-else-if="job_context_dict=='No matches.'" >
           <p> No GoodWorks matching your current values. Come back another time!</p>
@@ -41,7 +46,7 @@ color: #C5B7F4;
 </style>
 
 <script>
-import {GetWorkMatches, AcceptWorkMatch, RejectWorkMatch} from "@/lib";
+import {GetWorkMatches, AcceptWorkMatch, RejectWorkMatch, fixLocation} from "@/lib";
 export default {
   data() {
     return {
@@ -54,9 +59,9 @@ export default {
       this.user_email = localStorage.getItem("email");
       GetWorkMatches(this.user_email).then(response => {
         this.job_context_dict = response;
-        console.log(response);
         if (this.job_context_dict.outsourcer) {
           this.outsourcer_link = this.job_context_dict.outsourcer.replace(/ /g, "_").concat("_").concat(this.job_context_dict.outsourcer_id);
+          this.job_context_dict.location = fixLocation(this.job_context_dict.location);
         }
       })
     },
