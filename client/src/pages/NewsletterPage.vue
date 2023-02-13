@@ -134,7 +134,7 @@ export default {
 
   @media (max-width: 768px) {
     section {
-      width: 80%;
+      width: 100%;
     }
   }
 
