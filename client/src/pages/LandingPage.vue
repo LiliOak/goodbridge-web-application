@@ -1,6 +1,6 @@
 <template>
     <div class="hello">
-      <h1>Hey {{ received_user.firstname }}!</h1> 
+      <h1>Hey {{ received_user.firstname }}!</h1>
       <h1>Where would you like to start your Journey?</h1>
       <br>
     </div>
@@ -53,7 +53,7 @@
   }
   .buttons{
   position: absolute;
-  
+
   flex-direction: column;
 
   bottom: 0.5em;
@@ -73,7 +73,7 @@ button{
   border: none;
   outline: none;
   cursor: pointer;
-  
+
 }
 
 @media screen and (max-width: 1200px) {
@@ -87,7 +87,7 @@ button {
   border-radius: 5px;
   font-size: 0.8em;
   padding: 1.5em 3.5em;
-  
+
 }
 
 
