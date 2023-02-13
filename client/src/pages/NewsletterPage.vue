@@ -6,6 +6,16 @@
       <p>{{ content }}</p>
     </div>
 
+    <div>
+    <section>
+      <h1>Latest from Twitter</h1>
+      <ul v-if="tweets">
+        <li v-for="tweet in tweets" :key="tweet.id">{{ tweet.text }}</li>
+      </ul>
+      <p v-else>Loading...</p>
+    </section>
+  </div>
+
     <div class="container">
     <header>
       <h1>Subscribe to our Newsletter</h1>
@@ -17,20 +27,38 @@
       <button type="submit">Subscribe</button>
     </form>
   </div>
+  
 
   </template>
 
 <script>
-
+import axios from 'axios';
 
 export default {
   data() {
     return{
+      tweets: null,
       title: 'Welcome to GoodBridge Newsletter',
       date: 'February 12, 2023',
       content: 'In this edition of our newsletter, we would like to share some exciting updates and news with you. Our team has been working hard to bring you new features and improvements to our platform. Stay tuned for more updates in the coming months. If you have any questions or feedback, please don t hesitate to reach out to us. Thank you for being a part of our community!'
     };
   },
+
+  mounted() {
+    axios
+      .get('https://api.twitter.com/1.1/statuses/user_timeline.json', {
+        params: {
+          screen_name: 'your_twitter_handle',
+          count: 5
+        }
+      })
+      .then(response => {
+        this.tweets = response.data;
+      })
+      .catch(error => {
+        console.error(error);
+      });
+  }
 
 };
 </script>
@@ -38,6 +66,10 @@ export default {
   
   
   <style scoped>
+
+
+
+
   h1 {
     text-align: center;
     font-size: 2rem;
@@ -88,6 +120,22 @@ export default {
     color: white;
     border: none;
     cursor: pointer;
+  }
+
+  section {
+    margin-top: 2rem;
+    width: 100%;
+  }
+
+  li {
+    list-style: none;
+    margin-bottom: 1rem;
+  }
+
+  @media (max-width: 768px) {
+    section {
+      width: 80%;
+    }
   }
 
  
