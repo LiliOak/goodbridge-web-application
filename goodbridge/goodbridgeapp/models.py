@@ -106,7 +106,7 @@ class User(models.Model):
 
 class Freelancer(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, unique=True)
-    hourly_rate = models.DecimalField(max_digits=10, decimal_places=2, default=0.00)
+    hourly_rate = models.CharField(max_length=8, default=None, null=True)
     # cv = models.FileField(upload_to='')
 
 
@@ -126,7 +126,7 @@ class JobPost(models.Model):
     outsourcer = models.ForeignKey(Outsourcer, on_delete=models.CASCADE)
     title = models.CharField(max_length=256, default="DEFAULT")
     location = models.ForeignKey(Location, on_delete=models.CASCADE)
-    hourly_rate = models.DecimalField(max_digits=10, decimal_places=2)
+    hourly_rate = models.CharField(max_length=8, default=None, null=True)
     description = models.TextField(blank=False)
     created_at = models.DateTimeField(auto_now_add=True)
     job_types = models.ManyToManyField(UserJob)
