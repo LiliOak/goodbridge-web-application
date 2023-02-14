@@ -15,6 +15,7 @@ import GoodWorksMatchingPage from '@/pages/GoodWorksMatchingPage';
 import GoodFriendsMatchingPage from '@/pages/GoodFriendsMatchingPage';
 import EditProfilePage from '@/pages/EditProfilePage';
 import OutsourcerFormPage from '@/pages/OutsourcerFormPage';
+import NewsletterPage from '@/pages/NewsletterPage';
 import {CheckUserInformation} from "@/lib";
 
 function checkAuthentication(to, from, next) {
@@ -108,6 +109,12 @@ export default createRouter({
       path: '/contact_us',
       name: 'ContactUsPage',
       component: ContactUsPage,
+      beforeEnter: beforeEnterMenuPage,
+    },
+    {
+      path: '/Newsletter',
+      name: 'NewsletterPage',
+      component: NewsletterPage,
       beforeEnter: beforeEnterMenuPage,
     },
     {
