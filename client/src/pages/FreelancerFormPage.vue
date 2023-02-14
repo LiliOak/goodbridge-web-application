@@ -67,7 +67,7 @@
 
              axios.post("/api/match/?type=freelancer", formData)
               .then(() => {
-                console.log("hey there")
+                this.$router.push('/matching_goodworks')
               })
               .catch(error => {
                 console.log(error)
