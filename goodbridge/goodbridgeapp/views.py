@@ -196,3 +196,25 @@ class GetUserJobs(APIView):
         user_jobs_strings = [str(job) for job in user_jobs]
 
         return Response(user_jobs_strings, status=status.HTTP_200_OK)
+
+class GetFreelancerAndOutsourcerIfExists(APIView):
+    def post(self, request):
+        custom_user = CustomUser.objects.get(email=request.data.get('email'))
+        user = User.objects.get(user=custom_user)
+
+        response = {}
+        try:
+            freelancer = Freelancer.objects.get(user=user)
+            response['isFreelancer'] = 1
+            response['freelancer'] = model_to_dict(freelancer, fields=('user'))
+        except Freelancer.DoesNotExist:
+            response['isFreelancer'] = 0
+            
+        try:
+            outsourcer = Outsourcer.objects.get(user=user)
+            response['isOutsourcer'] = 1
+            response['outsourcer'] = model_to_dict(outsourcer, fields=('user'))
+        except Outsourcer.DoesNotExist:
+            response['isOutsourcer'] = 0
+
+        return Response(response, status=status.HTTP_200_OK)

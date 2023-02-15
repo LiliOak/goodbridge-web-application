@@ -6,25 +6,18 @@
     </div>
 
     <div class="buttons">
-        <router-link to='/goodfriends_form'>
-          <button class="button-slide1">
-            GoodFriends Matches
-          </button>
-        </router-link>
-   
-    
-        <router-link to='/outsourcer_form'>
-          <button class="button-slide2">
-            Outsourcer Matches
-          </button>
-        </router-link>
+        <button type="button" @click="redirectGoodfriends" class="button-slide1" >
+          GoodFriends Matches
+        </button>
 
-        <router-link to='freelancer_form'>
-          <button class="button-slide2">
-            Freelancers Matches
-          </button>
-        </router-link>
-      </div>
+        <button type="button" @click="redirectOutsourcer" class="button-slide2">
+          Outsourcer Matches
+        </button>
+
+        <button type="button" @click="redirectFreelancer" class="button-slide2">
+          Freelancers Matches
+        </button>
+    </div>
 
 </template>
 
@@ -51,7 +44,7 @@
   a {
     color: #42b983;
   }
-  .buttons{
+.buttons{
   position: absolute;
 
   flex-direction: column;
@@ -130,12 +123,15 @@ button {
   </style>
 
 <script>
-  import {GetUser} from '@/lib'
+  import {GetUser, GetFreelancerAndOutsourcerIfExists} from '@/lib'
   export default {
     data() {
           return {
               user_email: '',
-              received_user: ''
+              received_user: '',
+              is_freelancer: false,
+              is_outsourcer: false,
+
           }
       },
     props: ['forceRerender'],
@@ -152,11 +148,33 @@ button {
             console.log(error);
           }
         }
-      }
+      },
+      async getFreelancerAndOutsourcer(){
+        if (this.user_email !== ''){
+          GetFreelancerAndOutsourcerIfExists(this.user_email).then(response => {
+            this.is_freelancer = response.isFreelancer
+            this.is_outsourcer = response.isOutsourcer            
+          });
+        }
+      },
+      async redirectGoodfriends(){
+        this.$router.push('/goodfriends_form');
+      },
+      async redirectFreelancer(){
+        this.is_freelancer ? this.$router.push('/freelancer_matches') : this.$router.push('/freelancer_form');
+      },
+      async redirectOutsourcer(){
+        this.is_outsourcer ? this.$router.push('/outsourcer_matches') : this.$router.push('/outsourcer_form');
+
+      },
+
     },
+    
     created(){
       this.forceRerender()
       this.getUser();
+      this.getFreelancerAndOutsourcer();
+
     },
   }
 </script>

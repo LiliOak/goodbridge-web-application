@@ -21,5 +21,6 @@ urlpatterns = [
     path('goodfriends/change_friend_status/', DecideFriendMatch.as_view(), name='change_friend_status'),
     path('get_skills/', GetSkillsView.as_view(), name='get_skills'),
     path('get_user_jobs/', GetUserJobs.as_view(), name='get_user_jobs'),
+    path('get_freelancer_and_outsourcer_if_exists', GetFreelancerAndOutsourcerIfExists.as_view(), name='get_freelancer_and_outsourcer_if_exists'),
 
 ]
