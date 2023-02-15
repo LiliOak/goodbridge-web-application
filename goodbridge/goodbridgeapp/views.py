@@ -324,7 +324,7 @@ def matchRateOfPay(outsourcer_pay_rate, freelancer_pay_rate, PAY_RATE_MARGIN):
         outsourcer_pay_range[0] *= (1.0 - PAY_RATE_MARGIN)
         outsourcer_pay_range[1] *= (1.0 + PAY_RATE_MARGIN)
         return outsourcer_pay_range[0] <= freelancer_pay_range[0] <= outsourcer_pay_range[1] \
-               or outsourcer_pay_range[0] <= freelancer_pay_range[2] <= outsourcer_pay_range[1]
+               or outsourcer_pay_range[0] <= freelancer_pay_range[1] <= outsourcer_pay_range[1]
 
 
 # Match according to location => job type => rate of pay
