@@ -75,6 +75,8 @@ button{
   top:30%;
   left: 10%;
   right: 10%;
+  width: 40%;
+  margin: auto;
 }
 button {
   border-radius: 5px;
