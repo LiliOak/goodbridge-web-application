@@ -7,7 +7,7 @@
                   <ul class="nav-menu">
                       <li class="nav-item custom-header-li">
                           <a href="">
-                            <router-link to="/">
+                            <router-link to="/" active-class="active" exact-active-class="active">
                               <font-awesome-icon class='icon' icon="fa-solid fa-house" />
                               Home
                             </router-link>
@@ -15,7 +15,7 @@
                       </li>
                       <li class="nav-item custom-header-li">
                           <a href="">
-                            <router-link to="/about-Us">
+                            <router-link to="/about-Us" active-class="active" exact-active-class="active">
                               <font-awesome-icon class='icon' icon="fa-solid fa-circle-info" />
                                 About-Us
                             </router-link>
@@ -23,7 +23,7 @@
                       </li>
                       <li class="nav-item custom-header-li">
                           <a href="">
-                            <router-link to="/howItWorks">
+                            <router-link to="/howItWorks" active-class="active" exact-active-class="active">
                               <font-awesome-icon class='icon' icon="fa-solid fa-question" />
                               How-It-Works
                             </router-link>
@@ -32,14 +32,14 @@
 
                       <li class="nav-item custom-header-li">
                           <a href="">
-                            <router-link to="/contact_us">
+                            <router-link to="/contact_us" active-class="active" exact-active-class="active">
                               <font-awesome-icon class='icon' icon="fa-solid fa-envelope" />Contact-Us
                             </router-link>
                           </a>
                       </li>
                       <li class="nav-item custom-header-li" v-if="isAuthenticated">
                         <a href="">
-                          <router-link to="/matching_goodworks">
+                          <router-link to="/matching_goodworks" active-class="active" exact-active-class="active">
                             <font-awesome-icon class='icon' icon="fa-solid fa-briefcase" />
                             Find GoodWorks
                           </router-link>
@@ -48,7 +48,7 @@
                       </li>
                     <li class="nav-item custom-header-li" v-if="isAuthenticated">
                       <a href="">
-                        <router-link to="/matching_goodfriends">
+                        <router-link to="/matching_goodfriends" active-class="active" exact-active-class="active">
                           <font-awesome-icon class='icon' icon="fa-solid fa-handshake" />
                           Find GoodFriends
                         </router-link>
@@ -57,7 +57,7 @@
                     </li>
                       <li class="nav-item custom-header-li" v-if="isAuthenticated">
                         <a href="">
-                          <router-link to="/" @click="Logout">
+                          <router-link to="/" @click="Logout" active-class="active" exact-active-class="active">
                             <font-awesome-icon class='icon' icon="fa-solid fa-sign-out" />
                             Log out
                           </router-link>
@@ -65,7 +65,7 @@
                       </li>
                       <li class="nav-item custom-header-li" v-if="isAuthenticated">
                         <a href="">
-                          <router-link to="/my_profile">
+                          <router-link to="/my_profile" active-class="active" exact-active-class="active">
                             <font-awesome-icon icon="fa-solid fa-user" />
                             Profile
                           </router-link>
@@ -114,6 +114,9 @@ export default {
 padding: 0;
 margin: 0;
 box-sizing: border-box;
+}
+.nav-item a.active{
+  color: #F9680A;
 }
 
 header {
