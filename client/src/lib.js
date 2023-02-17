@@ -2,7 +2,7 @@ import axios from "axios";
 import store from '@/store/index.js';
 import router from '@/router/index.js'
 
-export async function Login(props, routeTo, isFilledUserInfo, setAuthentication = false) {
+export async function Login(props, routeTo, isFilledUserInfo) {
     let errors = null;
     await axios.post("api/login/", props)
         .then(response => {
@@ -13,13 +13,13 @@ export async function Login(props, routeTo, isFilledUserInfo, setAuthentication 
               store.commit('setRefresh', refresh)
 
               axios.defaults.headers.common['Authorization'] = "JWT " + access
-              if (access && setAuthentication) {
-                  localStorage.setItem("isAuthenticated", JSON.parse('true'));
+              if (access && isFilledUserInfo) {
+                  sessionStorage.setItem("isAuthenticated", JSON.parse('true'));
               }
 
-              localStorage.setItem("access", access)
-              localStorage.setItem("refresh", refresh)
-              localStorage.setItem("email", props.email)
+              sessionStorage.setItem("access", access)
+              sessionStorage.setItem("refresh", refresh)
+              sessionStorage.setItem("email", props.email)
 
               if (!isFilledUserInfo) {
                   router.push('/info')
@@ -61,7 +61,7 @@ export async function Logout() {
 export async function ClearData() {
     const states = ["access", "refresh", "email", "isAuthenticated"];
     states.forEach((state) => {
-        localStorage.removeItem(state)
+        sessionStorage.removeItem(state)
     })
     store.commit('resetState')
 }

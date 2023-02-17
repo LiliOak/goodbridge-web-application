@@ -54,7 +54,7 @@ export default {
   },
   methods: {
     async getData() {
-      this.user_email = localStorage.getItem("email");
+      this.user_email = sessionStorage.getItem("email");
       GetWorkMatches(this.user_email).then(response => {
         this.job_context_dict = response;
         try {
@@ -66,11 +66,11 @@ export default {
       })
     },
     async acceptMatch() {
-      this.user_email = localStorage.getItem("email");
+      this.user_email = sessionStorage.getItem("email");
       AcceptWorkMatch(this.user_email).then(window.location.reload())
     },
     async rejectMatch() {
-      this.user_email = localStorage.getItem("email");
+      this.user_email = sessionStorage.getItem("email");
       RejectWorkMatch(this.user_email).then(window.location.reload())
     },
   },

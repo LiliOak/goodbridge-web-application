@@ -8,9 +8,9 @@ export default createStore({
     },
     mutations: {
         initializeStore(state) {
-            if (localStorage.getItem("access")) {
-                state.access = localStorage.getItem("access")
-                state.refresh = localStorage.getItem("refresh")
+            if (sessionStorage.getItem("access")) {
+                state.access = sessionStorage.getItem("access")
+                state.refresh = sessionStorage.getItem("refresh")
                 state.isAuthenticated = true
             }
             else {

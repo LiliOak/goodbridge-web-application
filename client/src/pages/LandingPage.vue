@@ -141,10 +141,10 @@ button {
     props: ['forceRerender'],
     methods: {
       async getUser(){
-        const isAuthenticated = localStorage.getItem("isAuthenticated")
+        const isAuthenticated = sessionStorage.getItem("isAuthenticated")
         if (isAuthenticated) {
           try {
-            this.user_email = localStorage.getItem("email")
+            this.user_email = sessionStorage.getItem("email")
             GetUser(this.user_email).then(response => {
               this.received_user = response
             })
