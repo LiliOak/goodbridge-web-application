@@ -1,3 +1,4 @@
+import datetime
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
@@ -7,6 +8,7 @@ from django.core.exceptions import ObjectDoesNotExist
 from .serializers import UserGetSerializer, UserCreateSerializer, UserAuthSerializer, UserUpdateSerializer
 from .models import *
 from django.core import serializers
+from django.shortcuts import get_object_or_404
 import json
 import pytz
 from django.db.models import Q
@@ -35,12 +37,361 @@ class RegisterUserInfoView(APIView):
         return JsonResponse(serializer.data)
 
 
+class Matching(APIView):
+    def post(self, request):
+        user_email = request.data.get('email')
+        user = getUserData(user_email)
+        matching_type = request.GET.get('type', None)
+
+        SKILL_MARGIN = 0.2  # 20%
+        PAY_RATE_MARGIN = 0.2  # 20%
+
+        result = False
+        if matching_type == 'freelancer':
+            result = matchWithOutsourcers(request, user, SKILL_MARGIN, PAY_RATE_MARGIN)
+        else:
+            result = matchWithFreelancers(request, user, SKILL_MARGIN, PAY_RATE_MARGIN)
+
+        return Response({'type': result})
+
+
+def createOutsourcer(user, values, company):
+    outsourcer = Outsourcer.objects.get_or_create(user=user, company=company)[0]
+
+    for value in values:
+        value_object = get_object_or_404(SocialValue, id=value)
+        if value_object not in outsourcer.social_values.all():
+            outsourcer.social_values.add(value_object.id)
+
+    return outsourcer
+
+
+def matchWithFreelancers(request, user, SKILL_MARGIN, PAY_RATE_MARGIN):
+    job_title = request.data.get('title')
+    job_description = request.data.get('description')
+
+    job_location = request.data.get('location').upper().replace(' ', '_')
+    job_location = get_object_or_404(Location, location=job_location)
+    job_pay_range = request.data.get('pay_range')
+    jobs = request.data.get('jobs')
+
+    job_skills_must_haves = request.data.get('must_have_skills')
+    must_haves = [get_object_or_404(Skill, skill_name=mhs, user_job__user_job_name__in=jobs).id for mhs in job_skills_must_haves]
+    job_skills_could_haves = request.data.get('nice_have_skills')
+    could_haves = [get_object_or_404(Skill, skill_name=cds, user_job__user_job_name__in=jobs).id for cds in job_skills_could_haves]
+
+    outsourcer_company = request.data.get('company')
+    values_strings = request.data.get('values')
+    values = [get_object_or_404(SocialValue, social_value_name=vs).id for vs in values_strings]
+
+    user.time_diff_tolerance = timeDifferenceTolerance(request.data.get('time_difference'))
+    user.save()
+
+    outsourcer = createOutsourcer(user, values, outsourcer_company)
+
+    job_post = JobPost.objects.get_or_create(outsourcer=outsourcer, title=job_title, location=job_location,
+                                             hourly_rate=job_pay_range, description=job_description)[0]
+    for job in jobs:
+        job_object = get_object_or_404(UserJob, user_job_name=job)
+        job_post.job_types.add(job_object.id)
+
+    setOutsourcerSkillSet(job_post, must_have_skills=must_haves, could_have_skills=could_haves)
+    matching_freelancers = getMatchingFreelancerIDs(job_post, PAY_RATE_MARGIN)
+
+    if not matching_freelancers:
+        return False
+
+    freelancers_skill_set = getFreelancersSkillSets(matching_freelancers)
+
+    result = False
+    for freelancer_id in freelancers_skill_set:
+        if not matchSkills(freelancer_skill_set=freelancers_skill_set[freelancer_id],
+                           outsourcer_skill_set_must_haves=must_haves,
+                           outsourcer_skill_set_could_haves=could_haves,
+                           skill_margin=SKILL_MARGIN):
+            continue
+
+        if not matchValues(outsourcer_id=outsourcer.id, freelancer_id=freelancer_id):
+            continue
+
+        freelancer = get_object_or_404(Freelancer, id=freelancer_id)
+        WorkMatch.objects.get_or_create(freelancer=freelancer, outsourcer=outsourcer, job_post=job_post)
+        result = True
+    return result
+
+
+def matchWithOutsourcers(request, user, SKILL_MARGIN, PAY_RATE_MARGIN):
+    skills_strings = request.data.get('skills')
+    skills = [get_object_or_404(Skill, skill_name=ss).id for ss in skills_strings]
+
+    jobs = request.data.get('freelanceTypes')
+    hourly_rate = request.data.get('pay_range')  # refactor this
+
+    user.time_diff_tolerance = timeDifferenceTolerance(request.data.get('time_difference'))
+    user.save()
+
+    freelancer = Freelancer.objects.get_or_create(user=user)[0]
+    freelancer.hourly_rate = hourly_rate
+    freelancer.save()
+
+    setFreelancerSkillSet(freelancer, skills)
+
+    # Get all the outsourcers which relate to the matching job posts
+    # and their corresponding skills only if there is a match in rates of pay
+    matching_job_posts = getMatchingJobIDs(freelancer, jobs, PAY_RATE_MARGIN)
+
+    outsourcers_skill_set = getOutsourcersSkillSets(matching_job_posts)
+    freelancer_skill_set = skills
+
+    if not outsourcers_skill_set['skills']:
+        return False
+    # Add them to a dictionary
+    result = False
+    for outsourcer_id in outsourcers_skill_set['skills']:
+        job_post_id = outsourcers_skill_set['job_posts'][outsourcer_id]
+        related_job_post = get_object_or_404(JobPost, id=job_post_id)
+
+        skills_match = matchSkills(
+            outsourcer_skill_set_must_haves=outsourcers_skill_set['skills'][outsourcer_id]['must_haves'],
+            outsourcer_skill_set_could_haves=outsourcers_skill_set['skills'][outsourcer_id]['could_haves'],
+            freelancer_skill_set=freelancer_skill_set,
+            skill_margin=SKILL_MARGIN)
+        if not skills_match:
+            continue
+
+        values_match = matchValues(outsourcer_id=outsourcer_id, freelancer_id=freelancer.id)
+        if not values_match:
+            continue
+
+        outsourcer = get_object_or_404(Outsourcer, id=outsourcer_id)
+        WorkMatch.objects.get_or_create(freelancer=freelancer, outsourcer=outsourcer, job_post=related_job_post)
+        result = True
+    return result
+
+
+def timeDifferenceTolerance(time_diff_tolerance_string):
+    if time_diff_tolerance_string == "My Timezone only":
+        time_diff_tolerance_string = '00:00'
+    elif time_diff_tolerance_string == "Any":
+        time_diff_tolerance_string = None
+
+    if time_diff_tolerance_string:
+        time_diff_tolerance_string += ':00'
+        time_diff_tolerance = datetime.datetime.strptime(time_diff_tolerance_string, '%H:%M:%S').time()
+    else:
+        time_diff_tolerance = time_diff_tolerance_string
+
+    return time_diff_tolerance
+
+
+def matchTimeZones(outsourcer_time_zone, outsourcer_time_diff_tolerance, freelancer_time_zone,
+                   freelancer_time_diff_tolerance):
+    freelancer_dummy_datetime = datetime.datetime(2023, 1, 1, 0, 0, 0, 0, tzinfo=freelancer_time_zone)
+    outsourcer_dummy_datetime = datetime.datetime(2023, 1, 1, 0, 0, 0, 0, tzinfo=outsourcer_time_zone)
+
+    LARGEST_TIMEZONE_DIFFERENCE = '23:59:59'
+    if not freelancer_time_diff_tolerance or not outsourcer_time_diff_tolerance:
+        min_time_diff_tolerance = datetime.datetime.strptime(LARGEST_TIMEZONE_DIFFERENCE, '%H:%M:%S').time()
+    else:
+        min_time_diff_tolerance = min(outsourcer_time_diff_tolerance, freelancer_time_diff_tolerance)
+
+    min_time_diff_tolerance_timedelta = datetime.timedelta(hours=min_time_diff_tolerance.hour,
+                                                           minutes=min_time_diff_tolerance.minute,
+                                                           seconds=min_time_diff_tolerance.second)
+    time_zone_diff = abs(
+        freelancer_dummy_datetime.astimezone(datetime.timezone.utc) - outsourcer_dummy_datetime.astimezone(
+            datetime.timezone.utc))
+
+    return time_zone_diff <= min_time_diff_tolerance_timedelta
+
+
+def getFreelancersSkillSets(matching_freelancers):
+    matching_freelance_entries = FreelancerSkillSet.objects.filter(freelancer__in=matching_freelancers)
+    freelancers = matching_freelance_entries.order_by().values('freelancer').distinct()
+
+    freelancers_skill_set = {}
+    for index in range(len(freelancers)):
+        freelancer_id = freelancers[index]['freelancer']
+        skills = matching_freelance_entries.filter(freelancer=freelancer_id).values('skill')
+        freelancers_skill_set[freelancer_id] = [skill['skill'] for skill in skills]
+
+    return freelancers_skill_set
+
+
+# Get the matching outsourcers skills according to the matching job posts
+def getOutsourcersSkillSets(matching_job_posts):
+    matching_outsourcer_entries = OutsourcerSkillSet.objects.filter(job_post__in=matching_job_posts)
+    outsourcers = matching_outsourcer_entries.order_by().values('outsourcer', 'job_post').distinct()
+
+    outsourcers_skill_set = {}
+    for index in range(len(outsourcers)):
+        outsourcers_skill_set['skills'] = {}
+        outsourcers_skill_set['job_posts'] = {}
+
+        outsourcer_id = outsourcers[index]['outsourcer']
+        outsourcers_skill_set['skills'][outsourcer_id] = {}
+        outsourcers_skill_set['job_posts'][outsourcer_id] = {}
+
+        skills = matching_outsourcer_entries.filter(outsourcer=outsourcer_id).values('skill', 'required')
+        outsourcers_skill_set['skills'][outsourcer_id]['must_haves'] = [skill['skill'] for skill in skills if
+                                                                        skill['required']]
+        outsourcers_skill_set['skills'][outsourcer_id]['could_haves'] = [skill['skill'] for skill in skills if
+                                                                         not skill['required']]
+        outsourcers_skill_set['job_posts'][outsourcer_id] = outsourcers[index]['job_post']
+
+    return outsourcers_skill_set
+
+
+# Set the freelancer skill set
+def setFreelancerSkillSet(freelancer, skills):
+    for skill in skills:
+        skill = get_object_or_404(Skill, id=skill)
+        FreelancerSkillSet.objects.get_or_create(freelancer=freelancer, skill=skill)
+
+
+def setOutsourcerSkillSet(job_post, must_have_skills, could_have_skills):
+    outsourcer = job_post.outsourcer
+    for skill in must_have_skills:
+        skill = get_object_or_404(Skill, id=skill)
+        OutsourcerSkillSet.objects.get_or_create(job_post=job_post, outsourcer=outsourcer, skill=skill, required=True)
+
+    for skill in could_have_skills:
+        if skill in must_have_skills:
+            continue  # overlapping skills are allowed but should not be duplicated
+        skill = get_object_or_404(Skill, id=skill)
+        OutsourcerSkillSet.objects.get_or_create(job_post=job_post, outsourcer=outsourcer, skill=skill, required=False)
+
+
+# Match outsourcer and freelancer according to social values
+def matchValues(outsourcer_id, freelancer_id):
+    freelancer = get_object_or_404(Freelancer, id=freelancer_id)
+    freelancer_values = freelancer.user.values
+    outsourcer = get_object_or_404(Outsourcer, id=outsourcer_id)
+    outsourcer_values = outsourcer.social_values
+
+    outsourcer_set_values = set()
+    for value in outsourcer_values.all():
+        outsourcer_set_values.add(value.id)
+
+    freelancer_set_values = set()
+    for value in freelancer_values.all():
+        freelancer_set_values.add(value.id)
+
+    matching_values = outsourcer_set_values.intersection(freelancer_set_values)
+
+    # To be refactored
+    if len(matching_values) > 0:
+        return True
+    else:
+        return False
+
+
+# Match outsourcer and freelancer according to skills
+def matchSkills(outsourcer_skill_set_must_haves, outsourcer_skill_set_could_haves, freelancer_skill_set, skill_margin):
+    outsourcer_must_haves = set(outsourcer_skill_set_must_haves)
+    outsourcer_could_haves = set(outsourcer_skill_set_could_haves)
+    freelancer_skills = set(freelancer_skill_set)
+
+    skill_match = freelancer_skills.intersection(outsourcer_must_haves)
+    if len(skill_match) <= 0:
+        return False
+
+    skill_match_percentage = len(skill_match) / len(outsourcer_must_haves.union(outsourcer_could_haves))
+    print(skill_match_percentage)
+    if skill_match_percentage >= skill_margin:
+        return True
+    else:
+        return False
+
+
+# Match according to pay rate
+def matchRateOfPay(outsourcer_pay_rate, freelancer_pay_rate, PAY_RATE_MARGIN):
+    outsourcer_pay_range = outsourcer_pay_rate.replace("£", "")
+    freelancer_pay_range = freelancer_pay_rate.replace("£", "")
+
+    if outsourcer_pay_rate.__contains__('+'):
+        outsourcer_pay_range = float(outsourcer_pay_range.replace('+', ''))
+        outsourcer_pay_range *= (1.0 - PAY_RATE_MARGIN)
+    elif freelancer_pay_rate.__contains__('+'):
+        freelancer_pay_range = float(freelancer_pay_range.replace('+', ''))
+    else:
+        outsourcer_pay_range = [float(number) for number in outsourcer_pay_range.split('-')]
+        freelancer_pay_range = [float(number) for number in freelancer_pay_range.split('-')]
+
+    if len(outsourcer_pay_range) == len(freelancer_pay_range) == 1:
+        return True
+    elif len(outsourcer_pay_range) == 2 and len(freelancer_pay_range) == 1:
+        outsourcer_pay_range[0] *= (1.0 - PAY_RATE_MARGIN)
+        outsourcer_pay_range[1] *= (1.0 + PAY_RATE_MARGIN)
+        return outsourcer_pay_range[0] <= freelancer_pay_range[0] <= outsourcer_pay_range[1]
+    elif len(outsourcer_pay_range) == 1 and len(freelancer_pay_range) == 2:
+        return freelancer_pay_range[0] <= outsourcer_pay_range[0] <= freelancer_pay_range[1]
+    else:
+        outsourcer_pay_range[0] *= (1.0 - PAY_RATE_MARGIN)
+        outsourcer_pay_range[1] *= (1.0 + PAY_RATE_MARGIN)
+        return outsourcer_pay_range[0] <= freelancer_pay_range[0] <= outsourcer_pay_range[1] \
+               or outsourcer_pay_range[0] <= freelancer_pay_range[1] <= outsourcer_pay_range[1]
+
+
+# Match according to location => job type => rate of pay
+def getMatchingJobIDs(freelancer, jobs, PAY_RATE_MARGIN):
+    # getting only those job posts that have the same work_type
+    job_posts = JobPost.objects.filter(job_types__user_job_name__in=jobs)
+    matching_ids = []
+    for jp in job_posts:
+        freelancer_timezone = freelancer.user.timezone
+        freelancer_time_diff_tolerance = freelancer.user.time_diff_tolerance
+        outsourcer_user = Outsourcer.objects.get_or_create(id=jp.outsourcer.id)[0].user
+        outsourcer_timezone = outsourcer_user.timezone
+        outsourcer_time_diff_tolerance = outsourcer_user.time_diff_tolerance
+        timezones_match = matchTimeZones(freelancer_time_zone=freelancer_timezone,
+                                         freelancer_time_diff_tolerance=freelancer_time_diff_tolerance,
+                                         outsourcer_time_zone=outsourcer_timezone,
+                                         outsourcer_time_diff_tolerance=outsourcer_time_diff_tolerance)
+
+        if not timezones_match:
+            continue
+        if not matchRateOfPay(jp.hourly_rate, freelancer.hourly_rate, PAY_RATE_MARGIN):
+            continue
+
+        matching_ids.append(jp.id)
+
+    return matching_ids
+
+
+def getMatchingFreelancerIDs(job_post, PAY_RATE_MARGIN):  # add a job check - would required db changes
+    matching_users = []
+    for user in User.objects.all():
+        freelancer_timezone = user.timezone
+        freelancer_time_diff_tolerance = user.time_diff_tolerance
+        outsourcer_user = Outsourcer.objects.get_or_create(id=job_post.outsourcer.id)[0].user
+        outsourcer_timezone = outsourcer_user.timezone
+        outsourcer_time_diff_tolerance = outsourcer_user.time_diff_tolerance
+        timezones_match = matchTimeZones(freelancer_time_zone=freelancer_timezone,
+                                         freelancer_time_diff_tolerance=freelancer_time_diff_tolerance,
+                                         outsourcer_time_zone=outsourcer_timezone,
+                                         outsourcer_time_diff_tolerance=outsourcer_time_diff_tolerance)
+        if not timezones_match:
+            continue
+        matching_users.append(user)
+
+    freelancers = Freelancer.objects.filter(user__in=matching_users)
+    return [fl.id for fl in freelancers if matchRateOfPay(job_post.hourly_rate, fl.hourly_rate, PAY_RATE_MARGIN)]
+
+
+# Get the user according to the email passed
+def getUserData(email):
+    custom_user = CustomUser.objects.get(email=email)
+    user = get_object_or_404(User, user=custom_user)
+    return user
+
+
 class CheckUserInfoFilled(APIView):
     def post(self, request):
         user_email = request.data.get('email')
         custom_user = CustomUser.objects.get(email=user_email)
         isUserInfoFilled = custom_user.is_userinfo_filled
-        return Response({'isUserInfoFilled' : isUserInfoFilled})
+        return Response({'isUserInfoFilled': isUserInfoFilled})
 
 
 def index(request):
@@ -50,8 +401,7 @@ def index(request):
 class RetrieveUserView(APIView):
     def post(self, request):
         user_email = request.data.get('email')
-        custom_user = CustomUser.objects.get(email=user_email)
-        user = User.objects.get(user=custom_user)
+        user = getUserData(user_email)
         dict_user = model_to_dict(user, fields=('id', 'firstname', 'surname', 'timezone', 'location', 'values'))
 
         dict_user['timezone'] = str(dict_user.get('timezone'))
@@ -66,11 +416,9 @@ class RetrieveUserView(APIView):
 
 class UpdateUserView(APIView):
     def post(self, request):
-
         request.data['location'] = request.data.get("location").replace(" ", "_").upper()
         user_email = request.data.get("email")
-        custom_user = CustomUser.objects.get(email=user_email)
-        user = User.objects.get(user=custom_user)
+        user = getUserData(user_email)
 
         serializer = UserUpdateSerializer(user, data=request.data, partial=True, context={'request': request})
         serializer.is_valid(raise_exception=True)
@@ -80,30 +428,31 @@ class UpdateUserView(APIView):
 
 
 class Goodworks(APIView):
-
     def post(self, request):
         try:
-            custom_user = CustomUser.objects.get(email=request.data.get('email'))
-            user = User.objects.get(user=custom_user)
-            freelancer = Freelancer.objects.get(user=user)
-            workmatch = WorkMatch.objects.filter(freelancer=freelancer, status=None).first()
-            if workmatch == None:
-                return Response("No matches.")
+            user = getUserData(request.data.get('email'))
+            role = request.GET.get('role', None)
+            if role == "freelancer":
+                workmatch = getFreelancerJobPost(user)
+            else:
+                workmatch = getOutsourcerJobPost(user)
+
+            if not workmatch:
+                raise ObjectDoesNotExist()
 
             workpost = workmatch.job_post
-            values = []
-            for value in workpost.outsourcer.social_values.all():
-                values.append(value.social_value_name)
-            values = ', '.join(values)
+            values = [value.social_value_name for value in workpost.outsourcer.social_values.all()]
+            jobs = [job.user_job_name for job in workpost.job_types.all()]
         except ObjectDoesNotExist as e:
             return Response(f"{e}")
 
         job_context_dict = {
             'title': workpost.title,
-            'work_type': workpost.work_type,
+            'jobs': jobs,
             'description': workpost.description,
             'hourly_rate': workpost.hourly_rate,
             'location': workpost.location.location,
+            'company': workpost.outsourcer.company,
             'outsourcer': workpost.outsourcer.user.firstname + ' ' + workpost.outsourcer.user.surname,
             'outsourcer_id': workpost.outsourcer.pk,
             'outsourcer_values': values,
@@ -113,19 +462,29 @@ class Goodworks(APIView):
 
         return Response(job_context_dict)
 
-class DecideWorkMatch(APIView):
 
+def getFreelancerJobPost(user):
+    freelancer = Freelancer.objects.get(user=user)
+    workmatch = WorkMatch.objects.filter(freelancer=freelancer, freelancer_confirmed=None).first()
+    return workmatch
+
+def getOutsourcerJobPost(user):
+    outsourcer = Outsourcer.objects.get(user=user)
+    workmatch = WorkMatch.objects.filter(outsourcer=outsourcer, outsourcer_confirmed=None).first()
+    return workmatch
+
+
+class DecideWorkMatch(APIView):
     def post(self, request):
         try:
-            user = User.objects.get(user=request.data.get('user_id'))
+            user = getUserData(request.data.get('email'))
             freelancer = Freelancer.objects.get(user=user)
-            work_match = WorkMatch.objects.get(freelancer=freelancer, job_post_id=request.data.get('job_id'))
-            work_match.status = request.data.get('status')
+            work_match = WorkMatch.objects.filter(freelancer=freelancer, freelancer_confirmed=None).first()
+            work_match.freelancer_confirmed = request.data.get('status')
             work_match.save()
             return Response(status=status.HTTP_200_OK)
 
-        except (CustomUser.DoesNotExist, User.DoesNotExist, Freelancer.DoesNotExist, WorkMatch.DoesNotExist,
-                JobPost.DoesNotExist) as e:
+        except ObjectDoesNotExist as e:
             return Response(status=status.HTTP_400_BAD_REQUEST)
 
 
@@ -189,6 +548,7 @@ class GetSkillsView(APIView):
         user_job = UserJob.objects.get(user_job_name=request.data['selectedFreelanceTypes'])
         skills = serializers.serialize("json", Skill.objects.filter(user_job=user_job))
         return JsonResponse(skills, safe=False)
+
 
 class GetUserJobs(APIView):
     def get(self, request):

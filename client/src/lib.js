@@ -39,8 +39,8 @@ export async function GetUser(email) {
     return response.data
 }
 
-export async function GetWorkMatches(email) {
-    const response = await axios.post("/api/goodworks/retrieve_works/", {'email': email})
+export async function GetWorkMatches(email, role) {
+    const response = await axios.post(`/api/goodworks/retrieve_works/?role=${role}`, {'email': email})
     return response.data
 }
 
