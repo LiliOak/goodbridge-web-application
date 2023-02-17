@@ -97,6 +97,9 @@ def matchWithFreelancers(request, user, SKILL_MARGIN, PAY_RATE_MARGIN):
     setOutsourcerSkillSet(job_post, must_have_skills=must_haves, could_have_skills=could_haves)
     matching_freelancers = getMatchingFreelancerIDs(job_post, PAY_RATE_MARGIN)
 
+    if not matching_freelancers:
+        return False
+
     freelancers_skill_set = getFreelancersSkillSets(matching_freelancers)
 
     result = False
@@ -139,6 +142,8 @@ def matchWithOutsourcers(request, user, SKILL_MARGIN, PAY_RATE_MARGIN):
     outsourcers_skill_set = getOutsourcersSkillSets(matching_job_posts)
     freelancer_skill_set = skills
 
+    if not outsourcers_skill_set['skills']:
+        return False
     # Add them to a dictionary
     result = False
     for outsourcer_id in outsourcers_skill_set['skills']:
