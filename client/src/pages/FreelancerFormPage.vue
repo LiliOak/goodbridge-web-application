@@ -31,7 +31,7 @@
     <script>
     import Multiselect from 'vue-multiselect';
     import axios from 'axios';
-    import {GetUser, fixLocation} from '@/lib';
+    import {GetUser, fixLocation, GetFreelancerAndOutsourcerIfExists} from '@/lib';
   
     export default {
       components: { Multiselect },
@@ -48,9 +48,6 @@
         }
       },
       methods: {
-        showSkills(){
-          console.log(this.skills);
-        },
         async submitForm() {
             let email = null
             if (localStorage.getItem("email")){
@@ -90,6 +87,7 @@
             this.user_email = localStorage.getItem("email");
             GetUser(this.user_email).then(response => {
                 let user = response;
+                this.selectedTimeDifference = user.time_diff_tolerance.slice(0, -3);
                 this.selectedLocation = fixLocation(user.location);
                 let regex_pattern = /\[|\]|'/g;
                 this.selectedValues = user.values.replaceAll(regex_pattern, '').split(", ");
@@ -118,12 +116,26 @@
           await axios.get("api/get_user_jobs/").then(response => {
             this.availableFreelanceTypes = response.data;
           });
-        }
+        },
+        async getFreelancerAndOutsourcer(){
+          await GetFreelancerAndOutsourcerIfExists(this.user_email).then(response => {
+            this.isFreelancer = response.isFreelancer;
+            this.selectedPayRange = response.freelancer_hourly_rate;
+            this.selectedFreelanceTypes = response.freelancer_work_types;
+
+            this.selectedFreelanceTypes.forEach(freelanceType =>{
+              this.onSelect(freelanceType);
+            });
+            this.skills = response.freelancer_skills;
+            
+          });
+        },
       },
       created(){
         this.getUserJobs();
         this.getInfoData();
         this.loadUser();
+        this.getFreelancerAndOutsourcer();
       }
     }
     </script>

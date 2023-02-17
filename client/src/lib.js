@@ -94,6 +94,11 @@ export async function CheckUserInformation(email) {
     return result
 }
 
+export async function GetFreelancerAndOutsourcerIfExists(email) {
+    let response = await axios.post("/api/get_freelancer_and_outsourcer_if_exists", {'email': email})
+    return response.data;
+}
+
 export function fixLocation(location){
 
     let location_words = location.split("_");

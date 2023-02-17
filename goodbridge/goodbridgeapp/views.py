@@ -126,7 +126,7 @@ def matchWithOutsourcers(request, user, SKILL_MARGIN, PAY_RATE_MARGIN):
 
     jobs = request.data.get('freelanceTypes')
     hourly_rate = request.data.get('pay_range')  # refactor this
-    print(jobs)
+    
 
     user.time_diff_tolerance = timeDifferenceTolerance(request.data.get('time_difference'))
     user.save()
@@ -134,10 +134,16 @@ def matchWithOutsourcers(request, user, SKILL_MARGIN, PAY_RATE_MARGIN):
     freelancer = Freelancer.objects.get_or_create(user=user)[0]
     freelancer.hourly_rate = hourly_rate
 
+    freelancer.work_types.set([])
     for job in jobs:
         job_id = UserJob.objects.get(user_job_name=job)
         freelancer.work_types.add(job_id)
     freelancer.save()
+
+    # delete all freelancer skills
+    freelancer_skills = FreelancerSkillSet.objects.filter(freelancer=freelancer)
+    for skill in freelancer_skills:
+        skill.delete()
 
     setFreelancerSkillSet(freelancer, skills)
 
@@ -407,7 +413,7 @@ class RetrieveUserView(APIView):
     def post(self, request):
         user_email = request.data.get('email')
         user = getUserData(user_email)
-        dict_user = model_to_dict(user, fields=('id', 'firstname', 'surname', 'timezone', 'location', 'values'))
+        dict_user = model_to_dict(user, fields=('id', 'firstname', 'surname', 'timezone', 'location', 'values', 'time_diff_tolerance'))
 
         dict_user['timezone'] = str(dict_user.get('timezone'))
         dict_user['location'] = Location.objects.get(id=dict_user.get('location')).location
@@ -561,3 +567,32 @@ class GetUserJobs(APIView):
         user_jobs_strings = [str(job) for job in user_jobs]
 
         return Response(user_jobs_strings, status=status.HTTP_200_OK)
+
+
+class GetFreelancerAndOutsourcerIfExists(APIView):
+    def post(self, request):
+        custom_user = CustomUser.objects.get(email=request.data.get('email'))
+        user = User.objects.get(user=custom_user)
+
+        response = {}
+        try:
+            freelancer = Freelancer.objects.get(user=user)
+            response['isFreelancer'] = 1
+            freelancer_dict = model_to_dict(freelancer)
+            response['time_diff_tolerance'] = user.time_diff_tolerance
+            response['freelancer_hourly_rate'] = freelancer_dict['hourly_rate']
+            response['freelancer_work_types'] = [str(job) for job in freelancer_dict['work_types']]
+
+            skills = FreelancerSkillSet.objects.filter(freelancer=freelancer)
+            response['freelancer_skills'] = [str(skill) for skill in skills]
+        except Freelancer.DoesNotExist:
+            response['isFreelancer'] = 0
+            
+        try:
+            outsourcer = Outsourcer.objects.get(user=user)
+            response['isOutsourcer'] = 1
+            response['outsourcer'] = model_to_dict(outsourcer, fields=('user'))
+        except Outsourcer.DoesNotExist:
+            response['isOutsourcer'] = 0
+
+        return Response(response, status=status.HTTP_200_OK)
