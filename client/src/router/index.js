@@ -44,10 +44,7 @@ async function beforeEnterHome(to, from, next) {
 
 async function beforeEnterMenuPage(to, from, next) {
   let email = sessionStorage.getItem("email")
-  if (!email) {
-    next()
-  }
-  if (await CheckUserInformation(email)) {
+  if (!email || await CheckUserInformation(email)) {
     next()
   }
   else {
