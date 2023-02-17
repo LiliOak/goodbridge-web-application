@@ -168,5 +168,7 @@ class SkillSet(models.Model):
 
 class FriendMatch(models.Model):
     id = models.AutoField(primary_key=True)
-    user1 = models.OneToOneField(User, on_delete=models.CASCADE, related_name='user1')
-    user2 = models.OneToOneField(User, on_delete=models.CASCADE, related_name='user2')
+    user1 = models.ForeignKey(User, on_delete=models.CASCADE, related_name='user1')
+    user2 = models.ForeignKey(User, on_delete=models.CASCADE, related_name='user2')
+    status_user1 = models.BooleanField(null=True, default=None)
+    status_user2 = models.BooleanField(null=True, default=None)

@@ -9,6 +9,7 @@ from .models import *
 from django.core import serializers
 import json
 import pytz
+from django.db.models import Q
 
 
 class RegisterView(APIView):
@@ -86,13 +87,16 @@ class Goodworks(APIView):
             user = User.objects.get(user=custom_user)
             freelancer = Freelancer.objects.get(user=user)
             workmatch = WorkMatch.objects.filter(freelancer=freelancer, status=None).first()
+            if workmatch == None:
+                return Response("No matches.")
+
             workpost = workmatch.job_post
             values = []
             for value in workpost.outsourcer.social_values.all():
                 values.append(value.social_value_name)
             values = ', '.join(values)
         except ObjectDoesNotExist as e:
-            return Response(f"{e} does not exist")
+            return Response(f"{e}")
 
         job_context_dict = {
             'title': workpost.title,
@@ -102,7 +106,9 @@ class Goodworks(APIView):
             'location': workpost.location.location,
             'outsourcer': workpost.outsourcer.user.firstname + ' ' + workpost.outsourcer.user.surname,
             'outsourcer_id': workpost.outsourcer.pk,
-            'outsourcer_values': values
+            'outsourcer_values': values,
+            'user_id': user.pk,
+            'job_id': workpost.pk,
         }
 
         return Response(job_context_dict)
@@ -111,10 +117,9 @@ class DecideWorkMatch(APIView):
 
     def post(self, request):
         try:
-            custom_user = CustomUser.objects.get(email=request.data.get('email'))
-            user = User.objects.get(user=custom_user)
+            user = User.objects.get(user=request.data.get('user_id'))
             freelancer = Freelancer.objects.get(user=user)
-            work_match = WorkMatch.objects.filter(freelancer=freelancer, status=None).first()
+            work_match = WorkMatch.objects.get(freelancer=freelancer, job_post_id=request.data.get('job_id'))
             work_match.status = request.data.get('status')
             work_match.save()
             return Response(status=status.HTTP_200_OK)
@@ -122,18 +127,72 @@ class DecideWorkMatch(APIView):
         except (CustomUser.DoesNotExist, User.DoesNotExist, Freelancer.DoesNotExist, WorkMatch.DoesNotExist,
                 JobPost.DoesNotExist) as e:
             return Response(status=status.HTTP_400_BAD_REQUEST)
-        
-        
+
+
+class GoodFriends(APIView):
+
+    def post(self, request):
+        try:
+            custom_user = CustomUser.objects.get(email=request.data.get('email'))
+            user = User.objects.get(user=custom_user)
+            friend_match = FriendMatch.objects.filter((Q(user1=user) & Q(status_user1=None)) | (Q(user2=user) & Q(status_user2=None))).first()
+            if friend_match == None:
+                return Response("No matches.")
+
+            if friend_match.user2==user:
+                friend = friend_match.user1
+            else:
+                friend = friend_match.user2
+
+            values = []
+            for value in friend.values.all():
+                values.append(value.social_value_name)
+
+            values = ', '.join(values)
+        except ObjectDoesNotExist as e:
+            return Response(f"{e} does not exist")
+
+        friend_context_dict = {
+            'name': friend.firstname + ' ' + friend.surname,
+            'values': values,
+            'location': friend.location.location,
+            'timezone': str(friend.timezone),
+            'timezone_difference': str(friend.time_diff_tolerance)[:5:],
+            'friend_id': friend.pk,
+            'user_id': user.pk
+        }
+
+        return Response(friend_context_dict)
+
+class DecideFriendMatch(APIView):
+
+    def post(self, request):
+        try:
+            user = User.objects.get(pk=request.data.get('user_id'))
+            friend = User.objects.get(pk=request.data.get('friend_id'))
+            friend_match = FriendMatch.objects.get((Q(user1=user) & Q(user2=friend)) | (Q(user1=friend) & Q(user2=user)))
+
+            if friend_match.user1.pk==request.data.get('user_id'):
+                friend_match.status_user2 = request.data.get('user_status')
+            else:
+                friend_match.status_user1 = request.data.get('user_status')
+
+            friend_match.save()
+            return Response(status=status.HTTP_200_OK)
+
+        except (CustomUser.DoesNotExist, User.DoesNotExist, FriendMatch.DoesNotExist) as e:
+            return Response(status=status.HTTP_400_BAD_REQUEST)
+
+
 class GetSkillsView(APIView):
     def post(self, request):
         user_job = UserJob.objects.get(user_job_name=request.data['selectedFreelanceTypes'])
-        skills = serializers.serialize("json", Skill.objects.filter(user_job=user_job)) 
+        skills = serializers.serialize("json", Skill.objects.filter(user_job=user_job))
         return JsonResponse(skills, safe=False)
-        
+
 class GetUserJobs(APIView):
     def get(self, request):
         user_jobs = UserJob.objects.all()
         user_jobs_strings = [str(job) for job in user_jobs]
 
         return Response(user_jobs_strings, status=status.HTTP_200_OK)
-        
