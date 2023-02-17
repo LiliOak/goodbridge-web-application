@@ -99,7 +99,6 @@ router-link {
   margin: 1vw;
   border-radius: 10px;
   border: none;
-  padding: 10px;
   background: #F9680A;
   font-size: 1.5vw;
   cursor: pointer;

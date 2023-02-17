@@ -11,9 +11,11 @@ import FreelancerFormPage from '@/pages/FreelancerFormPage';
 import ContactUsPage from '@/pages/ContactUsPage';
 import AboutUsPage from '@/pages/AboutUsPage';
 import MyProfilePage from '@/pages/MyProfilePage';
-import MatchingGoodworksPage from '@/pages/MatchingGoodworksPage';
+import GoodWorksMatchingPage from '@/pages/GoodWorksMatchingPage';
+import GoodFriendsMatchingPage from '@/pages/GoodFriendsMatchingPage';
 import EditProfilePage from '@/pages/EditProfilePage';
 import OutsourcerFormPage from '@/pages/OutsourcerFormPage';
+import NewsletterPage from '@/pages/NewsletterPage';
 import {CheckUserInformation} from "@/lib";
 
 function checkAuthentication(to, from, next) {
@@ -107,6 +109,12 @@ export default createRouter({
       beforeEnter: beforeEnterMenuPage,
     },
     {
+      path: '/Newsletter',
+      name: 'NewsletterPage',
+      component: NewsletterPage,
+      beforeEnter: beforeEnterMenuPage,
+    },
+    {
       path: '/About-Us',
       name: 'AboutUsPage',
       component: AboutUsPage,
@@ -127,8 +135,14 @@ export default createRouter({
     },
     {
       path: '/matching_goodworks',
-      name: 'MatchingGoodworks',
-      component: MatchingGoodworksPage,
+      name: 'MatchingGoodWorks',
+      component: GoodWorksMatchingPage,
+      beforeEnter: checkAuthentication,
+    },
+    {
+      path: '/matching_goodfriends',
+      name: 'MatchingGoodFriends',
+      component: GoodFriendsMatchingPage,
       beforeEnter: checkAuthentication,
     },
     {
