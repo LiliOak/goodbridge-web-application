@@ -103,10 +103,16 @@ class User(models.Model):
     def __str__(self):
         return f"{self.firstname} {self.surname}"
 
+class UserJob(models.Model):
+    user_job_name = models.CharField(max_length=128, unique=True)
 
+    def __str__(self):
+        return self.user_job_name
+    
 class Freelancer(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, unique=True)
     hourly_rate = models.CharField(max_length=8, default=None, null=True)
+    work_types = models.ManyToManyField(UserJob)
     # cv = models.FileField(upload_to='')
 
 
@@ -115,11 +121,7 @@ class Outsourcer(models.Model):
     social_values = models.ManyToManyField(SocialValue)
     company = models.CharField(max_length=256, default=None)
 
-class UserJob(models.Model):
-    user_job_name = models.CharField(max_length=128, unique=True)
 
-    def __str__(self):
-        return self.user_job_name
 
 
 class JobPost(models.Model):

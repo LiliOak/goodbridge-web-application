@@ -126,12 +126,17 @@ def matchWithOutsourcers(request, user, SKILL_MARGIN, PAY_RATE_MARGIN):
 
     jobs = request.data.get('freelanceTypes')
     hourly_rate = request.data.get('pay_range')  # refactor this
+    print(jobs)
 
     user.time_diff_tolerance = timeDifferenceTolerance(request.data.get('time_difference'))
     user.save()
 
     freelancer = Freelancer.objects.get_or_create(user=user)[0]
     freelancer.hourly_rate = hourly_rate
+
+    for job in jobs:
+        job_id = UserJob.objects.get(user_job_name=job)
+        freelancer.work_types.add(job_id)
     freelancer.save()
 
     setFreelancerSkillSet(freelancer, skills)
