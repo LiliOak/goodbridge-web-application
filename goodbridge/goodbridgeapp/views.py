@@ -267,9 +267,12 @@ def matchSkills(outsourcer_skill_set_must_haves, outsourcer_skill_set_could_have
     outsourcer_could_haves = set(outsourcer_skill_set_could_haves)
     freelancer_skills = set(freelancer_skill_set)
 
-    skill_match = freelancer_skills.intersection(outsourcer_must_haves)
-    if len(skill_match) <= 0:
+    skill_match_must_haves = freelancer_skills.intersection(outsourcer_must_haves)
+    if len(skill_match_must_haves) <= 0:
         return False
+
+    skill_match_could_haves = freelancer_skills.intersection(outsourcer_could_haves)
+    skill_match = skill_match_must_haves.union(skill_match_could_haves)
 
     skill_match_percentage = len(skill_match) / len(outsourcer_must_haves.union(outsourcer_could_haves))
     if skill_match_percentage > skill_margin:
