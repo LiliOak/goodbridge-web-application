@@ -5,7 +5,6 @@ import pytz
 from django.contrib.auth.models import (
     BaseUserManager, AbstractBaseUser, PermissionsMixin
 )
-from django.contrib.auth.hashers import make_password
 
 
 class CustomUserManager(BaseUserManager):
@@ -98,6 +97,7 @@ class User(models.Model):
     timezone = TimeZoneField(default='UTC', choices=[(tz, tz) for tz in pytz.all_timezones])
     time_diff_tolerance = models.TimeField(auto_now=False, null=True, auto_now_add=False, help_text="The allowable matching time difference")
     values = models.ManyToManyField(SocialValue)
+    bio = models.TextField(blank=True, default=None, null=True)
 
     def __str__(self):
         return f"{self.firstname} {self.surname}"
@@ -105,15 +105,14 @@ class User(models.Model):
 
 class Freelancer(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, unique=True)
-    # company = models.CharField(max_length=256)
-    # hourly_rate = models.DecimalField(max_digits=10, decimal_places=2)
+    hourly_rate = models.DecimalField(max_digits=10, decimal_places=2, default=0.00)
     # cv = models.FileField(upload_to='')
 
 
 class Outsourcer(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, unique=True)
     social_values = models.ManyToManyField(SocialValue)
-
+    company = models.CharField(max_length=256, default=None)
 
 class UserJob(models.Model):
     user_job_name = models.CharField(max_length=128, unique=True)
@@ -125,12 +124,11 @@ class UserJob(models.Model):
 class JobPost(models.Model):
     outsourcer = models.ForeignKey(Outsourcer, on_delete=models.CASCADE)
     title = models.CharField(max_length=256, default="DEFAULT")
-    work_type = models.CharField(max_length=256, help_text="Type of work")
     location = models.ForeignKey(Location, on_delete=models.CASCADE)
     hourly_rate = models.DecimalField(max_digits=10, decimal_places=2)
     description = models.TextField(blank=False)
     created_at = models.DateTimeField(auto_now_add=True)
-    roles = models.ManyToManyField(UserJob)
+    job_types = models.ManyToManyField(UserJob)
 
 
 class Skill(models.Model):
@@ -145,20 +143,21 @@ class WorkMatch(models.Model):
     freelancer = models.ForeignKey(Freelancer, on_delete=models.CASCADE)
     outsourcer = models.ForeignKey(Outsourcer, on_delete=models.CASCADE)
     job_post = models.ForeignKey(JobPost, on_delete=models.CASCADE)
-    status = models.BooleanField(null=True, default=None)
+    outsourcer_confirmed = models.BooleanField(null=True, default=None)
+    freelancer_confirmed = models.BooleanField(null=True, default=None)
 
 
-class SkillSet(models.Model):
-    STATUSES = (
-        ("FREE", 'Freelancer'),
-        ("OUT", 'Outsourcer'),
-    )
-
-    user_id = models.ForeignKey(User, on_delete=models.CASCADE)
-    user_status = models.CharField(max_length=20, choices=STATUSES, default='FREE')
-    user_job = models.ForeignKey(UserJob, on_delete=models.CASCADE)
+class FreelancerSkillSet(models.Model):
+    freelancer = models.ForeignKey(Freelancer, on_delete=models.CASCADE)
     skill = models.ForeignKey(Skill, on_delete=models.CASCADE)
-    required = models.BooleanField(verbose_name='Required')
+
+
+class OutsourcerSkillSet(models.Model):
+    outsourcer = models.ForeignKey(Outsourcer, on_delete=models.CASCADE)
+    job_post = models.ForeignKey(JobPost, on_delete=models.CASCADE)
+    skill = models.ForeignKey(Skill, on_delete=models.CASCADE)
+    required = models.BooleanField(verbose_name='Required', default=False)
+
 
 # Many-to-many relationships
 
@@ -172,3 +171,4 @@ class FriendMatch(models.Model):
     user2 = models.ForeignKey(User, on_delete=models.CASCADE, related_name='user2')
     status_user1 = models.BooleanField(null=True, default=None)
     status_user2 = models.BooleanField(null=True, default=None)
+
