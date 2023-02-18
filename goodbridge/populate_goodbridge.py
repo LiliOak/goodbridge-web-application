@@ -173,6 +173,7 @@ def populate():
          "values": ["Sexual Health", "Mental Health", "Disability Right"],
          "freelancer_data": {
              "hourly_rate": 13.00,
+             "time_diff_tolerance": datetime.time(3, 0, 0),
              "skill_set": [
                  {"user_job": "Photography",
                   "skills": ["Experience capturing portraits",
@@ -195,6 +196,7 @@ def populate():
          "values": ["Sexual Health", "Climate Justice"],
          "freelancer_data": {
              "hourly_rate": 12.00,
+             "time_diff_tolerance": datetime.time(2, 0, 0),
              "skill_set": [
                  {"user_job": "Photography",
                   "skills": ["Experience capturing nature", ]},
@@ -217,7 +219,6 @@ def populate():
          "values": ["COVID19", "Mental Health", "Voting Rights"],
          "freelancer_data": None,
          "outsourcer_data": {
-             "social_values": ["Sexual Health", "Mental Health"],
              "company": "The Great Lens"
          }},
     ]
@@ -230,6 +231,8 @@ def populate():
          "description": "The Christmas fair should be photographed on the 23th December.",
          "created_at": datetime.datetime(2022, 10, 27, 12, 0, 0, tzinfo=pytz.UTC),
          "job_types": ["Photography", ],
+         "social_values": ["Sexual Health", "Mental Health"],
+         "time_diff_tolerance": datetime.time(1, 30, 0),
          "skill_set": [
              {"user_job": "Photography",
               "skills": [("Experience capturing portraits", True),
@@ -312,6 +315,7 @@ def add_user(dictionary):
 def add_freelancer(dictionary):
     freelancer = Freelancer.objects.get_or_create(user=dictionary["user"])[0]
     freelancer.hourly_rate = dictionary["freelancer_data"]["hourly_rate"]
+    freelancer.time_diff_tolerance = dictionary["freelancer_data"]["time_diff_tolerance"]
     freelancer.save()
 
     data_dictionary = dictionary.copy()
@@ -338,11 +342,6 @@ def add_outsourcer(dictionary):
     outsourcer = Outsourcer.objects.get_or_create(user=dictionary["user"],
                                                   company=dictionary["outsourcer_data"]["company"])[0]
 
-    for value_name in dictionary["outsourcer_data"]["social_values"]:
-        value = SocialValue.objects.get(social_value_name=value_name)
-        outsourcer.social_values.add(value)
-
-    outsourcer.save()
     return outsourcer
 
 
@@ -356,13 +355,18 @@ def add_job_post(dictionary):
                                              title=dictionary["title"],
                                              location=location,
                                              hourly_rate=dictionary["hourly_rate"],
-                                             description=dictionary["description"])[0]
+                                             description=dictionary["description"],
+                                             time_diff_tolerance=dictionary["time_diff_tolerance"])[0]
 
     job_post.created_at = dictionary["created_at"]
 
     for user_job_required in dictionary["skill_set"]:
         user_job = UserJob.objects.get(user_job_name=user_job_required["user_job"])
         job_post.job_types.add(user_job)
+
+    for value_name in dictionary["social_values"]:
+        value = SocialValue.objects.get(social_value_name=value_name)
+        job_post.social_values.add(value)
 
     job_post.save()
 
