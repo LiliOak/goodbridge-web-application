@@ -160,6 +160,7 @@ def matchWithOutsourcers(request, user, SKILL_MARGIN, PAY_RATE_MARGIN):
             continue
 
         values_match = matchValues(job_post=related_job_post, freelancer=freelancer)
+
         if not values_match:
             continue
 
@@ -271,6 +272,7 @@ def matchValues(job_post, freelancer):
     for value in job_post_values.all():
         job_post_set_values.add(value.id)
 
+
     freelancer_set_values = set()
     for value in freelancer_values.all():
         freelancer_set_values.add(value.id)
@@ -298,7 +300,7 @@ def matchSkills(outsourcer_skill_set_must_haves, outsourcer_skill_set_could_have
     skill_match = skill_match_must_haves.union(skill_match_could_haves)
 
     skill_match_percentage = len(skill_match) / len(outsourcer_must_haves.union(outsourcer_could_haves))
-    print(skill_match_percentage)
+
     if skill_match_percentage >= skill_margin:
         return True
     else:

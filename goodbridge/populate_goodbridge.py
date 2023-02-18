@@ -341,7 +341,6 @@ def add_freelancer_skill_set(dictionary):
 def add_outsourcer(dictionary):
     outsourcer = Outsourcer.objects.get_or_create(user=dictionary["user"],
                                                   company=dictionary["outsourcer_data"]["company"])[0]
-
     return outsourcer
 
 
