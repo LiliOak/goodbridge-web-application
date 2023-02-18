@@ -41,7 +41,7 @@ class CustomUserManager(BaseUserManager):
 
 class CustomUser(AbstractBaseUser, PermissionsMixin):
     email = models.EmailField(max_length=255, verbose_name='email address', unique=True)
-    date_joined = models.DateTimeField(default=timezone.now())
+    date_joined = models.DateTimeField(default=timezone.now)
     last_login = models.DateTimeField(null=True)
     is_staff = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)
@@ -107,13 +107,14 @@ class User(models.Model):
 class Freelancer(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, unique=True)
     hourly_rate = models.CharField(max_length=8, default=None, null=True)
+    time_diff_tolerance = models.TimeField(auto_now=False, null=True, auto_now_add=False, help_text="The allowable matching time difference")
     # cv = models.FileField(upload_to='')
 
 
 class Outsourcer(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, unique=True)
-    social_values = models.ManyToManyField(SocialValue)
     company = models.CharField(max_length=256, default=None)
+
 
 class UserJob(models.Model):
     user_job_name = models.CharField(max_length=128, unique=True)
@@ -130,6 +131,8 @@ class JobPost(models.Model):
     description = models.TextField(blank=False)
     created_at = models.DateTimeField(auto_now_add=True)
     job_types = models.ManyToManyField(UserJob)
+    social_values = models.ManyToManyField(SocialValue)
+    time_diff_tolerance = models.TimeField(auto_now=False, null=True, auto_now_add=False, help_text="The allowable matching time difference")
 
 
 class Skill(models.Model):
