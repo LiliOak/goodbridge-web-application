@@ -40,12 +40,21 @@
                       <li class="nav-item custom-header-li" v-if="isAuthenticated">
                         <a href="">
                           <router-link to="/matching_goodworks">
-                            <font-awesome-icon class='icon' icon="fa-solid fa-handshake" />
+                            <font-awesome-icon class='icon' icon="fa-solid fa-briefcase" />
                             Find GoodWorks
                           </router-link>
 
                         </a>
                       </li>
+                    <li class="nav-item custom-header-li" v-if="isAuthenticated">
+                      <a href="">
+                        <router-link to="/matching_goodfriends">
+                          <font-awesome-icon class='icon' icon="fa-solid fa-handshake" />
+                          Find GoodFriends
+                        </router-link>
+
+                      </a>
+                    </li>
                       <li class="nav-item custom-header-li" v-if="isAuthenticated">
                         <a href="">
                           <router-link to="/" @click="Logout">
@@ -178,7 +187,7 @@ transition: all 0.3s ease-in-out;
 background-color: #F5EAE7;
 }
 
-@media(max-width:768px) {
+@media(max-width:1300px) {
 .hamburger {
   display: block;
 }

@@ -5,7 +5,6 @@ import pytz
 from django.contrib.auth.models import (
     BaseUserManager, AbstractBaseUser, PermissionsMixin
 )
-from django.contrib.auth.hashers import make_password
 
 
 class CustomUserManager(BaseUserManager):
