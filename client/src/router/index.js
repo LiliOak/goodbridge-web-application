@@ -18,6 +18,8 @@ import OutsourcerFormPage from '@/pages/OutsourcerFormPage';
 import NewsletterPage from '@/pages/NewsletterPage';
 import {CheckUserInformation} from "@/lib";
 
+import UsersPage from '@/pages/UsersPage';
+
 function checkAuthentication(to, from, next) {
   const isAuthenticated = localStorage.getItem("isAuthenticated")
   if (isAuthenticated) {
@@ -61,6 +63,11 @@ async function beforeEnterMenuPage(to, from, next) {
 export default createRouter({
   history: createWebHistory(),
   routes: [
+      {
+      path: '/test',
+      name: 'UsersPage',
+      component: UsersPage,
+    },
     {
       path: '/',
       name: 'MainPage',

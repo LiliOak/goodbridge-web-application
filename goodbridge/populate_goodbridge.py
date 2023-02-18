@@ -5,7 +5,7 @@ os.environ.setdefault('DJANGO_SETTINGS_MODULE',
 
 import django
 django.setup()
-from goodbridgeapp.models import SocialValue, User, Freelancer, Outsourcer, JobPost, UserJob, Skill, FriendMatch, Location, WorkMatch, SkillSet, CustomUser
+from goodbridgeapp.models import SocialValue, User, Freelancer, Outsourcer, JobPost, UserJob, Skill, FriendMatch, Location, WorkMatch, FreelancerSkillSet, OutsourcerSkillSet, CustomUser
 import datetime
 import pytz
 
@@ -169,8 +169,10 @@ def populate():
          "location": "Europe",
          "timezone": pytz.timezone("Europe/London"),
          "time_diff_tolerance": datetime.time(3, 0, 0),
-         "values": ["Sexual Health", "Mental Health"],
+         "bio": "Every moment is a miracle and my photos capture this beauty.",
+         "values": ["Sexual Health", "Mental Health", "Disability Right"],
          "freelancer_data": {
+             "hourly_rate": 13.00,
              "skill_set": [
                  {"user_job": "Photography",
                   "skills": ["Experience capturing portraits",
@@ -186,11 +188,13 @@ def populate():
         {"firstname": "Tom",
          "surname": "Tomlinson",
          "email": "tom.tomlinson@gmail.com",
-         "location": "North_America",
-         "timezone": pytz.timezone("US/Eastern"),
+         "location": "Europe",
+         "timezone": pytz.timezone("Europe/Riga"),
          "time_diff_tolerance": datetime.time(2, 0, 0),
-         "values": ["Sexual Health", ],
+         "bio": "I like taking photos of the wild and also animate various stories.",
+         "values": ["Sexual Health", "Climate Justice"],
          "freelancer_data": {
+             "hourly_rate": 12.00,
              "skill_set": [
                  {"user_job": "Photography",
                   "skills": ["Experience capturing nature", ]},
@@ -209,33 +213,28 @@ def populate():
          "location": "Europe",
          "timezone": pytz.timezone("Europe/Amsterdam"),
          "time_diff_tolerance": datetime.time(1, 30, 0),
+         "bio": "I was inspired to help people understand themselves better via photography and created a company named The Great Lens for this cause.",
          "values": ["COVID19", "Mental Health", "Voting Rights"],
          "freelancer_data": None,
          "outsourcer_data": {
-             "social_values": ["Sexual Health", ],
-             "skill_set": [
-                 {"user_job": "Photography",
-                  "skills": [("Experience capturing portraits", True),
-                             ("Proficiency in photo-editing software such as Premiere, After Effects, Photoshop, and Illustrator", False), ]},
-             ]
+             "social_values": ["Sexual Health", "Mental Health"],
+             "company": "The Great Lens"
          }},
     ]
 
     job_posts = [
         {"outsourcer": "andy.anderson@gmail.com",
-         "title": "DEFAULT",
-         "work_type": "Christmas Fair Photography",
-         "location": "Asia",
+         "title": "Christmas Fair Photography",
+         "location": "Europe",
          "hourly_rate": 12.50,
          "description": "The Christmas fair should be photographed on the 23th December.",
          "created_at": datetime.datetime(2022, 10, 27, 12, 0, 0, tzinfo=pytz.UTC),
-         "roles": ["Photography", ],
-         "matched_freelancers": ["john.johnson@gmail.com"]},
-    ]
-
-    friend_matches = [
-        {"user1": "john.johnson@gmail.com",
-         "user2": "andy.anderson@gmail.com"},
+         "job_types": ["Photography", ],
+         "skill_set": [
+             {"user_job": "Photography",
+              "skills": [("Experience capturing portraits", True),
+                         ("Experience capturing nature", True)]}
+         ]}
     ]
 
     new_social_values = [add_social_value(value) for value in social_values]
@@ -243,7 +242,6 @@ def populate():
     new_user_jobs = [add_user_job(user_job) for user_job in user_jobs]
     new_users = [add_custom_user(user) for user in users]
     new_job_posts = [add_job_post(job_post) for job_post in job_posts]
-    new_friend_matches = [add_friends(friend_pair) for friend_pair in friend_matches]
 
 
 def add_social_value(name):
@@ -294,6 +292,7 @@ def add_user(dictionary):
     user.surname = dictionary["surname"]
     user.timezone = dictionary["timezone"]
     user.time_diff_tolerance = dictionary["time_diff_tolerance"]
+    user.bio = dictionary["bio"]
 
     for value_name in dictionary["values"]:
         value = SocialValue.objects.get(social_value_name=value_name)
@@ -312,40 +311,38 @@ def add_user(dictionary):
 
 def add_freelancer(dictionary):
     freelancer = Freelancer.objects.get_or_create(user=dictionary["user"])[0]
+    freelancer.hourly_rate = dictionary["freelancer_data"]["hourly_rate"]
     freelancer.save()
 
+    data_dictionary = dictionary.copy()
+    data_dictionary["freelancer"] = freelancer
+
     for user_job_description in dictionary["freelancer_data"]["skill_set"]:
-        data_dictionary = dictionary.copy()
-        data_dictionary["user_status"] = "Freelancer"
-        data_dictionary["user_job"] = UserJob.objects.get(user_job_name=user_job_description["user_job"])
-        data_dictionary["required"] = False
+        user_job = UserJob.objects.get(user_job_name=user_job_description["user_job"])
 
         for skill_name in user_job_description["skills"]:
-            data_dictionary["skill"] = Skill.objects.get(skill_name=skill_name, user_job=data_dictionary["user_job"])
-            add_skill_set(data_dictionary)
+            data_dictionary["skill"] = Skill.objects.get(skill_name=skill_name, user_job=user_job)
+            add_freelancer_skill_set(data_dictionary)
 
     return freelancer
 
 
+def add_freelancer_skill_set(dictionary):
+    freelancer_skill_set = FreelancerSkillSet.objects.get_or_create(freelancer=dictionary["freelancer"],
+                                                                    skill=dictionary["skill"])[0]
+    freelancer_skill_set.save()
+    return freelancer_skill_set
+
+
 def add_outsourcer(dictionary):
-    outsourcer = Outsourcer.objects.get_or_create(user=dictionary["user"])[0]
+    outsourcer = Outsourcer.objects.get_or_create(user=dictionary["user"],
+                                                  company=dictionary["outsourcer_data"]["company"])[0]
 
     for value_name in dictionary["outsourcer_data"]["social_values"]:
         value = SocialValue.objects.get(social_value_name=value_name)
         outsourcer.social_values.add(value)
 
     outsourcer.save()
-
-    for user_job_description in dictionary["outsourcer_data"]["skill_set"]:
-        data_dictionary = dictionary.copy()
-        data_dictionary["user_status"] = "Outsourcer"
-        data_dictionary["user_job"] = UserJob.objects.get(user_job_name=user_job_description["user_job"])
-
-        for skill_name, requirement in user_job_description["skills"]:
-            data_dictionary["skill"] = Skill.objects.get(skill_name=skill_name, user_job=data_dictionary["user_job"])
-            data_dictionary["required"] = requirement
-            add_skill_set(data_dictionary)
-
     return outsourcer
 
 
@@ -357,56 +354,40 @@ def add_job_post(dictionary):
 
     job_post = JobPost.objects.get_or_create(outsourcer=outsourcer,
                                              title=dictionary["title"],
-                                             work_type=dictionary["work_type"],
                                              location=location,
                                              hourly_rate=dictionary["hourly_rate"],
                                              description=dictionary["description"])[0]
 
     job_post.created_at = dictionary["created_at"]
 
-    for user_job_required in dictionary["roles"]:
-        role = UserJob.objects.get(user_job_name=user_job_required)
-        job_post.roles.add(role)
+    for user_job_required in dictionary["skill_set"]:
+        user_job = UserJob.objects.get(user_job_name=user_job_required["user_job"])
+        job_post.job_types.add(user_job)
 
     job_post.save()
 
-    for matched_freelancer_email in dictionary["matched_freelancers"]:
-        data_dictionary = {"outsourcer": outsourcer, "freelancer_email": matched_freelancer_email, "job_post": job_post}
-        add_work_match(data_dictionary)
+    data_dictionary = dictionary.copy()
+    data_dictionary["outsourcer"] = outsourcer
+    data_dictionary["job_post"] = job_post
+
+    for user_job_description in dictionary["skill_set"]:
+        user_job = UserJob.objects.get(user_job_name=user_job_description["user_job"])
+
+        for skill_name, requirement in user_job_description["skills"]:
+            data_dictionary["skill"] = Skill.objects.get(skill_name=skill_name, user_job=user_job)
+            data_dictionary["required"] = requirement
+            add_outsourcer_skill_set(data_dictionary)
 
     return job_post
 
 
-def add_skill_set(dictionary):
-    skill_set = SkillSet.objects.get_or_create(user_id=dictionary["user"],
-                                               user_status=dictionary["user_status"],
-                                               user_job=dictionary["user_job"],
-                                               skill=dictionary["skill"],
-                                               required=dictionary["required"])[0]
-    skill_set.save()
-    return skill_set
-
-
-def add_work_match(dictionary):
-    corresponding_custom_user = CustomUser.objects.get(email=dictionary["freelancer_email"])
-    corresponding_user = User.objects.get(user=corresponding_custom_user)
-    freelancer = Freelancer.objects.get(user=corresponding_user)
-    work_match = WorkMatch.objects.get_or_create(freelancer=freelancer,
-                                                 outsourcer=dictionary["outsourcer"],
-                                                 job_post=dictionary["job_post"])[0]
-
-    work_match.save()
-    return work_match
-
-
-def add_friends(dictionary):
-    corresponding_custom_user1 = CustomUser.objects.get(email=dictionary["user1"])
-    corresponding_custom_user2 = CustomUser.objects.get(email=dictionary["user2"])
-    user1 = User.objects.get(user=corresponding_custom_user1)
-    user2 = User.objects.get(user=corresponding_custom_user2)
-    friend_pair = FriendMatch.objects.get_or_create(user1=user1, user2=user2)[0]
-    friend_pair.save()
-    return friend_pair
+def add_outsourcer_skill_set(dictionary):
+    outsourcer_skill_set = OutsourcerSkillSet.objects.get_or_create(outsourcer=dictionary["outsourcer"],
+                                                                    job_post=dictionary["job_post"],
+                                                                    skill=dictionary["skill"],
+                                                                    required=dictionary["required"])[0]
+    outsourcer_skill_set.save()
+    return outsourcer_skill_set
 
 
 if __name__ == '__main__':
