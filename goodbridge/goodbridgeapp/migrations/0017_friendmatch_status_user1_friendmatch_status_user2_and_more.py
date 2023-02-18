@@ -2,6 +2,7 @@
 
 import datetime
 from django.db import migrations, models
+import django.db.models.deletion
 
 
 class Migration(migrations.Migration):
@@ -20,5 +21,17 @@ class Migration(migrations.Migration):
             model_name='friendmatch',
             name='status_user2',
             field=models.BooleanField(default=None, null=True),
+        ),
+        migrations.AlterField(
+            model_name='friendmatch',
+            name='user1',
+            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='user1',
+                                    to='goodbridgeapp.user'),
+        ),
+        migrations.AlterField(
+            model_name='friendmatch',
+            name='user2',
+            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='user2',
+                                    to='goodbridgeapp.user'),
         ),
     ]
