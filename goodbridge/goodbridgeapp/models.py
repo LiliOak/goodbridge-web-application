@@ -5,7 +5,6 @@ import pytz
 from django.contrib.auth.models import (
     BaseUserManager, AbstractBaseUser, PermissionsMixin
 )
-from django.contrib.auth.hashers import make_password
 
 
 class CustomUserManager(BaseUserManager):
@@ -111,7 +110,7 @@ class UserJob(models.Model):
     
 class Freelancer(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, unique=True)
-    hourly_rate = models.CharField(max_length=8, default=None, null=True)
+    hourly_rate = models.CharField(max_digits=10, decimal_places=2, default=0.00)
     work_types = models.ManyToManyField(UserJob)
     # cv = models.FileField(upload_to='')
 
@@ -120,7 +119,6 @@ class Outsourcer(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, unique=True)
     social_values = models.ManyToManyField(SocialValue)
     company = models.CharField(max_length=256, default=None)
-
 
 
 

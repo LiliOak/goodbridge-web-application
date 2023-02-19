@@ -138,7 +138,7 @@
       },
       methods: {
         async displayUser(){
-          this.user_email = localStorage.getItem("email");
+          this.user_email = sessionStorage.getItem("email");
           GetUser(this.user_email).then(response => {
               this.user = response;
               this.user.location = fixLocation(this.user.location);

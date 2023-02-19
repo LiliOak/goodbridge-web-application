@@ -94,8 +94,8 @@
       methods: {
         async submitForm() {
             let user_email = null
-            if (localStorage.getItem("email")){
-              user_email = localStorage.getItem("email")
+            if (sessionStorage.getItem("email")){
+              user_email = sessionStorage.getItem("email")
             }
 
             if (this.selectedFreelanceTypes.length == 0) {
@@ -148,7 +148,7 @@
               }
           },
           async loadUser(){
-            this.user_email = localStorage.getItem("email");
+            this.user_email = sessionStorage.getItem("email");
             GetUser(this.user_email).then(response => {
                 let user = response;
                 this.selectedLocation = fixLocation(user.location);
