@@ -336,7 +336,7 @@ def getMatchingFreelancerIDs(job_post):  # add a job check - would required db c
 def getUserData(email):
     custom_user = CustomUser.objects.get(email=email)
     user = get_object_or_404(User, user=custom_user)
-    return {'user': user}
+    return user
 
 
 class CheckUserInfoFilled(APIView):
