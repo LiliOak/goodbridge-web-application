@@ -58,8 +58,8 @@
         },
         async submitForm() {
             let email = null
-            if (localStorage.getItem("email")){
-              email = localStorage.getItem("email")
+            if (sessionStorage.getItem("email")){
+              email = sessionStorage.getItem("email")
             }
 
             const formData = {
@@ -93,7 +93,7 @@
               }
           },
           async loadUser(){
-            this.user_email = localStorage.getItem("email");
+            this.user_email = sessionStorage.getItem("email");
             GetUser(this.user_email).then(response => {
                 let user = response;
                 this.selectedLocation = fixLocation(user.location);
