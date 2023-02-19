@@ -19,7 +19,7 @@ import NewsletterPage from '@/pages/NewsletterPage';
 import {CheckUserInformation} from "@/lib";
 
 function checkAuthentication(to, from, next) {
-  const isAuthenticated = localStorage.getItem("isAuthenticated")
+  const isAuthenticated = sessionStorage.getItem("isAuthenticated")
   if (isAuthenticated) {
     next()
   }
@@ -27,9 +27,9 @@ function checkAuthentication(to, from, next) {
 }
 
 async function beforeEnterHome(to, from, next) {
-  const isAuthenticated = localStorage.getItem("isAuthenticated")
+  const isAuthenticated = sessionStorage.getItem("isAuthenticated")
   if (isAuthenticated) {
-    let email = localStorage.getItem("email")
+    let email = sessionStorage.getItem("email")
     if (await CheckUserInformation(email)) {
           next('/landing_page')
     }
@@ -45,11 +45,8 @@ async function beforeEnterHome(to, from, next) {
 }
 
 async function beforeEnterMenuPage(to, from, next) {
-  let email = localStorage.getItem("email")
-  if (!email) {
-    next()
-  }
-  if (await CheckUserInformation(email)) {
+  let email = sessionStorage.getItem("email")
+  if (!email || await CheckUserInformation(email)) {
     next()
   }
   else {
