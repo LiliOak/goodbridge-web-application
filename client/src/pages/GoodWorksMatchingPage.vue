@@ -66,7 +66,7 @@ export default {
   },
   methods: {
     async getData() {
-      this.user_email = localStorage.getItem("email");
+      this.user_email = sessionStorage.getItem("email");
       GetWorkMatches(this.user_email, 'freelancer').then(response => {
         this.job_context_dict = response;
         if (this.job_context_dict.outsourcer) {
