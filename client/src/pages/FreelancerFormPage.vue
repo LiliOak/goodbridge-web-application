@@ -1,53 +1,47 @@
 <template>
+  <body>
     <h1>Freelancer Form</h1>
-      <div class="container">  
-        <form>
-          <div class="option">
-            <label for="timeDifference">Allowable time difference:</label>
-            <multiselect class='multi' v-model="selectedTimeDifference" :options="this.availableTimeDifferences" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Specify a time difference"></multiselect>
-          </div>
-  
-          <div class="option">
-            <label for="location">Hourly rate/pay:</label>
-            <multiselect class='multi' v-model="selectedPayRange" :options="this.availableTimeRanges" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Choose your pay range"></multiselect>
-          </div>
-
-          <div class="option">
-            <label for="value">Type of freelance:</label>
-            <multiselect class='multi' v-model="this.selectedFreelanceTypes" :options="this.availableFreelanceTypes" :multiple="true" :close-on-select="false" placeholder="Choose your types" @select="onSelect" @remove="onRemove"></multiselect>
-          </div>
-
-          <div class="option">
-            <label for="value">Choose your most important Skills:</label>
-            <multiselect class='multi' v-model="this.skills" :options="this.availableSkills" :multiple="true" :close-on-select="false" placeholder="Choose your Skills"></multiselect>
-          </div>
-
-          <div class="option">
-            <label for="value">Choose your most important values:</label>
-            <multiselect class='multi' min="2" max="6" v-model="this.selectedValues" :options="this.importantValues" :multiple="true" :close-on-select="false" placeholder="Choose your values"></multiselect>
+    <div class="container">
+      <form @submit.prevent="submitForm">
+        <div class="option">
+          <label for="timeDifference">Allowable time difference:</label>
+          <multiselect class='multi' v-model="selectedTimeDifference" :options="this.availableTimeDifferences" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Specify a time difference"></multiselect>
         </div>
-          <button @click="submitForm">Submit</button>
-        </form>
-      </div>
-    </template>
+
+        <div class="option">
+          <label for="location">Hourly rate/pay:</label>
+          <multiselect class='multi' v-model="selectedPayRange" :options="this.availablePayRanges" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Choose your pay range"></multiselect>
+        </div>
+
+        <div class="option">
+          <label for="value">Type of freelance:</label>
+          <multiselect class='multi' v-model="this.selectedFreelanceTypes" :options="this.availableFreelanceTypes" :multiple="true" :close-on-select="false" placeholder="Choose your types" @select="onSelect" @remove="onRemove"></multiselect>
+        </div>
+
+        <div class="option">
+          <label for="value">Choose your most important Skills:</label>
+          <multiselect class='multi' v-model="this.skills" :options="this.availableSkills" :multiple="true" :close-on-select="false" placeholder="Choose your Skills"></multiselect>
+        </div>
+        <button>Submit</button>
+      </form>
+    </div>
+  </body>
+</template>
     
     <script>
     import Multiselect from 'vue-multiselect';
     import axios from 'axios';
-    import {GetUser, fixLocation} from '@/lib';
   
     export default {
       components: { Multiselect },
       data(){
         return {
           availableTimeDifferences: ['My Timezone only', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', 'Any'],
-          availableTimeRanges: ['£10-£20', '£20-£30', '£30-£40', '£40-£50', '£50-£60', '£60-£70', '£70+'],
+          availablePayRanges: ['£10-£20', '£20-£30', '£30-£40', '£40-£50', '£50-£60', '£60-£70', '£70+'],
           selectedTimeDifference:'',
           selectedPayRange: '',
           availableFreelanceTypes: [],
           selectedFreelanceTypes: '',
-          selectedValues: [],
-          importantValues: [],
           skills: [],
           availableSkills: [],
         }
@@ -67,39 +61,16 @@
               time_difference: this.selectedTimeDifference,
               pay_range: this.selectedPayRange,
               freelanceTypes: this.selectedFreelanceTypes,
-              skills: this.skills,
-              values: this.selectedValues
+              skills: this.skills
             };
 
-             axios.post("/api/freelancerform/", formData)
+             axios.post("/api/match/?type=freelancer", formData)
               .then(() => {
-                this.$router.push('/my_profile')
+                this.$router.push('/matching_goodworks')
               })
               .catch(error => {
                 console.log(error)
               })
-          },
-          async getInfoData() {
-              try {
-                const response = await axios.get('/api/infodata/');
-                let responseValues = JSON.parse(response.data.values);
-
-                Object.keys(responseValues).forEach(key => {
-                  this.importantValues.push(responseValues[key]['fields']['social_value_name'])
-                })
-
-              } catch (error) {
-                  console.log(error);
-              }
-          },
-          async loadUser(){
-            this.user_email = sessionStorage.getItem("email");
-            GetUser(this.user_email).then(response => {
-                let user = response;
-                this.selectedLocation = fixLocation(user.location);
-                let regex_pattern = /\[|\]|'/g;
-                this.selectedValues = user.values.replaceAll(regex_pattern, '').split(", ");
-            })
         },
         async onSelect(selectedFreelanceTypes) {
           await axios.post("api/get_skills/", {'selectedFreelanceTypes': selectedFreelanceTypes,}).then(response => {
@@ -128,8 +99,6 @@
       },
       created(){
         this.getUserJobs();
-        this.getInfoData();
-        this.loadUser();
       }
     }
     </script>
