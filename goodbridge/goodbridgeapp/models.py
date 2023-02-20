@@ -143,11 +143,17 @@ class Skill(models.Model):
 
 
 class WorkMatch(models.Model):
+    CONFIRMATION_STATUS = [
+        ('yes', 'Yes'),
+        ('maybe', 'Maybe'),
+        ('no', 'No'),
+    ]
+
     freelancer = models.ForeignKey(Freelancer, on_delete=models.CASCADE)
     outsourcer = models.ForeignKey(Outsourcer, on_delete=models.CASCADE)
     job_post = models.ForeignKey(JobPost, on_delete=models.CASCADE)
-    outsourcer_confirmed = models.BooleanField(null=True, default=None)
-    freelancer_confirmed = models.BooleanField(null=True, default=None)
+    outsourcer_confirmed = models.CharField(max_length=5, null=True, default=None, choices=CONFIRMATION_STATUS)
+    freelancer_confirmed = models.CharField(max_length=5, null=True, default=None, choices=CONFIRMATION_STATUS)
 
 
 class FreelancerSkillSet(models.Model):

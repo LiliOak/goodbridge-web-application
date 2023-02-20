@@ -29,7 +29,7 @@
           <p>Company: {{job_context_dict.company}}</p>
           <p> Outsourcer values: {{job_context_dict.outsourcer_values.join(', ')}}</p>
           <button type="button" title="Accept" id="accept_button" @click="acceptMatch" class="button_for_buttoning"><font-awesome-icon icon="fa-solid fa-check" /></button>
-          <button type="button" title="Maybe" id="maybe_button" class="button_for_buttoning"><font-awesome-icon icon="fa-solid fa-question" /></button>
+          <button type="button" title="Maybe" id="maybe_button" @click="maybeMatch" class="button_for_buttoning"><font-awesome-icon icon="fa-solid fa-question" /></button>
           <button type="button" title="Reject" id="reject_button" @click="rejectMatch" class="button_for_buttoning"><font-awesome-icon icon="fa-solid fa-xmark" /></button>
         </div>
     </div>
@@ -56,7 +56,7 @@ color: #C5B7F4;
 </style>
 
 <script>
-import {GetWorkMatches, AcceptWorkMatch, RejectWorkMatch, fixLocation} from "@/lib";
+import {GetWorkMatches, AcceptWorkMatch, RejectWorkMatch, MaybeWorkMatch, fixLocation} from "@/lib";
 export default {
   data() {
     return {
@@ -76,11 +76,14 @@ export default {
       })
     },
     async acceptMatch() {
-      await AcceptWorkMatch(this.job_context_dict.user_id, this.job_context_dict.job_id).then(window.location.reload())
+      await AcceptWorkMatch(this.job_context_dict.user_id, this.job_context_dict.job_id)
     },
     async rejectMatch() {
       await RejectWorkMatch(this.job_context_dict.user_id, this.job_context_dict.job_id).then(window.location.reload())
     },
+    async maybeMatch() {
+      await MaybeWorkMatch(this.job_context_dict.user_id, this.job_context_dict.job_id).then(window.location.reload())
+    }
   },
   created(){
     this.getData();
