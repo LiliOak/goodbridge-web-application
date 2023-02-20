@@ -31,7 +31,6 @@
     <script>
     import Multiselect from 'vue-multiselect';
     import axios from 'axios';
-    import {GetUser, fixLocation} from '@/lib';
   
     export default {
       components: { Multiselect },
@@ -72,28 +71,6 @@
               .catch(error => {
                 console.log(error)
               })
-          },
-          async getInfoData() {
-              try {
-                const response = await axios.get('/api/infodata/');
-                let responseValues = JSON.parse(response.data.values);
-
-                Object.keys(responseValues).forEach(key => {
-                  this.importantValues.push(responseValues[key]['fields']['social_value_name'])
-                })
-
-              } catch (error) {
-                  console.log(error);
-              }
-          },
-          async loadUser(){
-            this.user_email = sessionStorage.getItem("email");
-            GetUser(this.user_email).then(response => {
-                let user = response;
-                this.selectedLocation = fixLocation(user.location);
-                let regex_pattern = /\[|\]|'/g;
-                this.selectedValues = user.values.replaceAll(regex_pattern, '').split(", ");
-            })
         },
         async onSelect(selectedFreelanceTypes) {
           await axios.post("api/get_skills/", {'selectedFreelanceTypes': selectedFreelanceTypes,}).then(response => {
@@ -122,8 +99,6 @@
       },
       created(){
         this.getUserJobs();
-        this.getInfoData();
-        this.loadUser();
       }
     }
     </script>
