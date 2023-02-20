@@ -40,7 +40,7 @@ class CustomUserManager(BaseUserManager):
 
 class CustomUser(AbstractBaseUser, PermissionsMixin):
     email = models.EmailField(max_length=255, verbose_name='email address', unique=True)
-    date_joined = models.DateTimeField(default=timezone.now())
+    date_joined = models.DateTimeField(default=timezone.now)
     last_login = models.DateTimeField(null=True)
     is_staff = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)
@@ -105,14 +105,15 @@ class User(models.Model):
 
 class Freelancer(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, unique=True)
-    hourly_rate = models.DecimalField(max_digits=10, decimal_places=2, default=0.00)
+    hourly_rate = models.CharField(max_length=8, default=None, null=True)
+    time_diff_tolerance = models.TimeField(auto_now=False, null=True, auto_now_add=False, help_text="The allowable matching time difference")
     # cv = models.FileField(upload_to='')
 
 
 class Outsourcer(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, unique=True)
-    social_values = models.ManyToManyField(SocialValue)
     company = models.CharField(max_length=256, default=None)
+
 
 class UserJob(models.Model):
     user_job_name = models.CharField(max_length=128, unique=True)
@@ -125,10 +126,12 @@ class JobPost(models.Model):
     outsourcer = models.ForeignKey(Outsourcer, on_delete=models.CASCADE)
     title = models.CharField(max_length=256, default="DEFAULT")
     location = models.ForeignKey(Location, on_delete=models.CASCADE)
-    hourly_rate = models.DecimalField(max_digits=10, decimal_places=2)
+    hourly_rate = models.CharField(max_length=8, default=None, null=True)
     description = models.TextField(blank=False)
     created_at = models.DateTimeField(auto_now_add=True)
     job_types = models.ManyToManyField(UserJob)
+    social_values = models.ManyToManyField(SocialValue)
+    time_diff_tolerance = models.TimeField(auto_now=False, null=True, auto_now_add=False, help_text="The allowable matching time difference")
 
 
 class Skill(models.Model):
@@ -140,11 +143,17 @@ class Skill(models.Model):
 
 
 class WorkMatch(models.Model):
+    CONFIRMATION_STATUS = [
+        ('yes', 'Yes'),
+        ('maybe', 'Maybe'),
+        ('no', 'No'),
+    ]
+
     freelancer = models.ForeignKey(Freelancer, on_delete=models.CASCADE)
     outsourcer = models.ForeignKey(Outsourcer, on_delete=models.CASCADE)
     job_post = models.ForeignKey(JobPost, on_delete=models.CASCADE)
-    outsourcer_confirmed = models.BooleanField(null=True, default=None)
-    freelancer_confirmed = models.BooleanField(null=True, default=None)
+    outsourcer_confirmed = models.CharField(max_length=5, null=True, default=None, choices=CONFIRMATION_STATUS)
+    freelancer_confirmed = models.CharField(max_length=5, null=True, default=None, choices=CONFIRMATION_STATUS)
 
 
 class FreelancerSkillSet(models.Model):
