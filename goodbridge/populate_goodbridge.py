@@ -172,7 +172,7 @@ def populate():
          "bio": "Every moment is a miracle and my photos capture this beauty.",
          "values": ["Sexual Health", "Mental Health", "Disability Right"],
          "freelancer_data": {
-             "hourly_rate": 13.00,
+             "hourly_rate": "£20-£30",
              "time_diff_tolerance": datetime.time(3, 0, 0),
              "skill_set": [
                  {"user_job": "Photography",
@@ -195,7 +195,7 @@ def populate():
          "bio": "I like taking photos of the wild and also animate various stories.",
          "values": ["Sexual Health", "Climate Justice"],
          "freelancer_data": {
-             "hourly_rate": 12.00,
+             "hourly_rate": "£20-£30",
              "time_diff_tolerance": datetime.time(2, 0, 0),
              "skill_set": [
                  {"user_job": "Photography",
@@ -227,7 +227,7 @@ def populate():
         {"outsourcer": "andy.anderson@gmail.com",
          "title": "Christmas Fair Photography",
          "location": "Europe",
-         "hourly_rate": 12.50,
+         "hourly_rate": "£20-£30",
          "description": "The Christmas fair should be photographed on the 23th December.",
          "created_at": datetime.datetime(2022, 10, 27, 12, 0, 0, tzinfo=pytz.UTC),
          "job_types": ["Photography", ],
