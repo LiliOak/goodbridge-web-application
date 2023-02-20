@@ -76,7 +76,7 @@ export default {
       })
     },
     async acceptMatch() {
-      await AcceptWorkMatch(this.job_context_dict.user_id, this.job_context_dict.job_id)
+      await AcceptWorkMatch(this.job_context_dict.user_id, this.job_context_dict.job_id).then(window.location.reload())
     },
     async rejectMatch() {
       await RejectWorkMatch(this.job_context_dict.user_id, this.job_context_dict.job_id).then(window.location.reload())
