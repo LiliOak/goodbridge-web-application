@@ -478,9 +478,13 @@ def getOutsourcerJobPost(user):
 class DecideWorkMatch(APIView):
     def post(self, request):
         try:
-            user = getUserData(request.data.get('email'))
-            freelancer = Freelancer.objects.get(user=user)
-            work_match = WorkMatch.objects.filter(freelancer=freelancer, freelancer_confirmed=None).first()
+            user_id = request.data.get('user_id')
+            job_post_id = request.data.get('job_id')
+            user = get_object_or_404(User, id=user_id)
+            freelancer = get_object_or_404(Freelancer, user=user)
+            job_post = get_object_or_404(JobPost, id=job_post_id)
+
+            work_match = WorkMatch.objects.filter(freelancer=freelancer, job_post=job_post, freelancer_confirmed=None).first()
             work_match.freelancer_confirmed = request.data.get('status')
 
             work_match.save()
