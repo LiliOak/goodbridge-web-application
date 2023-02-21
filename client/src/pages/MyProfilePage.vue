@@ -1,7 +1,6 @@
 <template>
     <div class="container">
       <h1>My Profile</h1>
-
       <div class="box">
         <table>
           <tr>
@@ -66,6 +65,9 @@
 
 <style scoped>
 
+  td{
+    padding-bottom: 15px;
+  }
   .push-down{
     margin-bottom: 175px;
   }
@@ -112,6 +114,11 @@
   table{
     margin: auto;
     text-align: center;
+    padding: 10px;
+  }
+
+  div button{
+    margin: 5%;
     padding: 10px;
   }
 

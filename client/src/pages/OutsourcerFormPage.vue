@@ -101,7 +101,7 @@
             if (this.selectedFreelanceTypes.length == 0) {
               alert("Please select at least one freelancer type that you're looking for")
               return
-            } else if (this.selectedValues.length < 3) {
+            } else if (this.selectedValues.length < 1) {
               alert("Please select at least one value that best aligns with yourself")
               return
             } else if (this.mustHaveSkills.length == 0) {

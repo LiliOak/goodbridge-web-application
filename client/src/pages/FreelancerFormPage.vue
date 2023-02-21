@@ -14,6 +14,16 @@
         </div>
 
         <div class="option">
+          <label for="timeDifference">Allowable time difference:</label>
+          <multiselect class='multi' v-model="selectedTimeDifference" :options="this.availableTimeDifferences" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Specify a time difference"></multiselect>
+        </div>
+
+        <div class="option">
+          <label for="location">Hourly rate/pay:</label>
+          <multiselect class='multi' v-model="selectedPayRange" :options="this.availablePayRanges" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Choose your pay range"></multiselect>
+        </div>
+
+        <div class="option">
           <label for="value">Type of freelance:</label>
           <multiselect class='multi' v-model="this.selectedFreelanceTypes" :options="this.availableFreelanceTypes" :multiple="true" :close-on-select="false" placeholder="Choose your types" @select="onSelect" @remove="onRemove"></multiselect>
         </div>
