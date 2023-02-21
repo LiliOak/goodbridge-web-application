@@ -137,8 +137,8 @@ class JobPost(models.Model):
     job_types = models.ManyToManyField(UserJob)
     social_values = models.ManyToManyField(SocialValue)
     time_diff_tolerance = models.TimeField(auto_now=False, null=True, auto_now_add=False, help_text="The allowable matching time difference")
-    must_have_skills = models.ManyToManyField(Skill)
-    nice_have_skills = models.ManyToManyField(Skill)
+    must_have_skills = models.ManyToManyField(Skill, related_name="must_have_skills")
+    nice_have_skills = models.ManyToManyField(Skill, related_name="nice_have_skills")
 
 
 class WorkMatch(models.Model):
