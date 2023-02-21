@@ -156,25 +156,13 @@
                 this.selectedValues = user.values.replaceAll(regex_pattern, '').split(", ");
             })
         },
-        async onSelect(selectedFreelanceTypes) {
-          await axios.post("api/get_skills/", {'selectedFreelanceTypes': selectedFreelanceTypes,}).then(response => {
+        async onSelect(selectedFreelanceType) {
+          this.availableSkills = []
+          await axios.post("api/get_skills/", {'selectedFreelanceTypes': selectedFreelanceType,}).then(response => {
             let responseValues = JSON.parse(response.data);
             responseValues.forEach(response_item => {
               this.availableSkills.push(response_item['fields']['skill_name']);
-
             })
-          });
-        },
-        async onRemove(selectedFreelanceTypes) {
-          await axios.post("api/get_skills/", {'selectedFreelanceTypes': selectedFreelanceTypes,}).then(response => {
-            let responseValues = JSON.parse(response.data);
-            let removedSkills = [];
-            responseValues.forEach(response_item => {
-              removedSkills.push(response_item['fields']['skill_name']);
-            })
-            this.availableSkills = this.availableSkills.filter(x => removedSkills.indexOf(x) === -1);
-            this.niceHaveSkills = this.niceHaveSkills.filter(x => removedSkills.indexOf(x) === -1);
-            this.mustHaveSkills = this.mustHaveSkills.filter(x => removedSkills.indexOf(x) === -1);
           });
         },
         async getUserJobs(){
