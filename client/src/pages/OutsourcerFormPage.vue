@@ -25,7 +25,7 @@
 
           <div class="option">
             <label>What types of freelancers are you looking for?</label>
-            <multiselect class='multi' v-model="this.selectedFreelanceTypes" :options="this.availableFreelanceTypes" :multiple="true" :close-on-select="false" placeholder="Choose your types" :allow-empty="false" @select="onSelect" @remove="onRemove">
+            <multiselect class='multi' v-model="this.selectedFreelanceType" :options="this.availableFreelanceTypes" :close-on-select="true" placeholder="Choose your types" :allow-empty="false" @select="onSelect" @remove="onRemove">
             </multiselect>
           </div>
 
@@ -78,7 +78,7 @@
           availablePayRanges: ['£10-£20', '£20-£30', '£30-£40', '£40-£50', '£50-£60', '£60-£70', '£70+'],
           selectedPayRange: '',
           availableFreelanceTypes: [],
-          selectedFreelanceTypes: '',
+          selectedFreelanceType: '',
           selectedValues: [],
           importantValues: [],
           mustHaveSkills: [],
@@ -98,16 +98,16 @@
               user_email = sessionStorage.getItem("email")
             }
 
-            if (this.selectedFreelanceTypes.length == 0) {
-              alert("Please select at least one freelancer type that you're looking for")
+            if (this.selectedFreelanceType === '') {
+              alert("Please specify a freelance type")
               return
             } else if (this.selectedValues.length < 1) {
               alert("Please select at least one value that best aligns with yourself")
               return
-            } else if (this.mustHaveSkills.length == 0) {
+            } else if (this.mustHaveSkills.length === 0) {
               alert("Please select at least one must have skill that applicants should have")
               return
-            } else if (this.niceHaveSkills.length == 0) {
+            } else if (this.niceHaveSkills.length === 0) {
               alert("Please select at least one nice to have skill that applicants would ideally have")
               return
             }
@@ -117,7 +117,7 @@
               title: this.jobPostTitle,
               time_difference: this.selectedTimeDifference,
               pay_range: this.selectedPayRange,
-              jobs: this.selectedFreelanceTypes,
+              job: this.selectedFreelanceType,
               must_have_skills: this.mustHaveSkills,
               nice_have_skills: this.niceHaveSkills,
               location: this.selectedLocation,
