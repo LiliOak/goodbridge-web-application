@@ -1,7 +1,7 @@
 <template>
   <body class="main">
   <div class="container_for_content">
-    <h1> GOODWORKS</h1>
+    <h1 v-if="job_context_dict.outsourcer">Outsourcers</h1>
     <div v-if="job_context_dict === 'Freelancer matching query does not exist.'" >
         <p> You're not a freelancer!</p>
         <router-link to='/freelancer_form'>
@@ -10,8 +10,8 @@
           </button>
         </router-link>
       </div>
-      <div v-else-if="job_context_dict === 'No matches.'" >
-          <p> No GoodWorks matching your current values. Come back another time!</p>
+      <div v-else-if="job_context_dict === ''" >
+          <p> No outsourcers matching your current values at the moment. Come back another time!</p>
       </div>
       <div v-else-if="job_context_dict" >
       <!--#TODO add job picture -->
@@ -63,13 +63,13 @@ export default {
     },
     methods: {
       async acceptMatch() {
-        await AcceptWorkMatch(this.job_context_dict.user_id, this.job_context_dict.job_id).then(window.location.reload())
+        await AcceptWorkMatch(this.job_context_dict.user_id, this.job_context_dict.job_id, 'freelancer').then(window.location.reload())
       },
       async rejectMatch() {
-        await RejectWorkMatch(this.job_context_dict.user_id, this.job_context_dict.job_id).then(window.location.reload())
+        await RejectWorkMatch(this.job_context_dict.user_id, this.job_context_dict.job_id, 'freelancer').then(window.location.reload())
       },
       async maybeMatch() {
-        await MaybeWorkMatch(this.job_context_dict.user_id, this.job_context_dict.job_id).then(window.location.reload())
+        await MaybeWorkMatch(this.job_context_dict.user_id, this.job_context_dict.job_id, 'freelancer').then(window.location.reload())
       }
     }
   }

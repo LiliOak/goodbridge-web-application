@@ -441,26 +441,43 @@ class Goodworks(APIView):
         except ObjectDoesNotExist as e:
             return Response(f"{e}")
 
-        job_context_dict = {
-            'title': workpost.title,
-            'jobs': jobs,
-            'description': workpost.description,
-            'hourly_rate': workpost.hourly_rate,
-            'location': workpost.location.location,
-            'company': workpost.outsourcer.company,
-            'outsourcer': workpost.outsourcer.user.firstname + ' ' + workpost.outsourcer.user.surname,
-            'outsourcer_id': workpost.outsourcer.pk,
-            'outsourcer_values': values,
-            'user_id': user.pk,
-            'job_id': workpost.pk,
-        }
+        if role == "freelancer":
+            job_context_dict = {
+                'title': workpost.title,
+                'jobs': jobs,
+                'description': workpost.description,
+                'hourly_rate': workpost.hourly_rate,
+                'location': workpost.location.location,
+                'company': workpost.outsourcer.company,
+                'outsourcer': workpost.outsourcer.user.firstname + ' ' + workpost.outsourcer.user.surname,
+                'outsourcer_id': workpost.outsourcer.pk,
+                'outsourcer_values': values,
+                'user_id': user.pk,
+                'job_id': workpost.pk,
+            }
+        else:
+            freelancer_values = [value.social_value_name for value in user.values.all()]
+            job_context_dict = {
+                'freelancer': workmatch.freelancer.user.firstname + ' ' + workmatch.freelancer.user.surname,
+                'timezone': str(user.timezone),
+                'location': user.location.location,
+                'jobs': jobs,
+                'values': freelancer_values,
+                'user_id': user.pk,
+                'job_id': workpost.pk,
+            }
 
         return Response(job_context_dict)
 
 
 def getFreelancerJobPost(user):
     freelancer = Freelancer.objects.get(user=user)
-    workmatch = WorkMatch.objects.filter(freelancer=freelancer, freelancer_confirmed=None).first()
+    try:
+        outsourcer = Outsourcer.objects.get(user=user)
+        workmatch = WorkMatch.objects.exclude(outsourcer=outsourcer).filter(freelancer=freelancer, freelancer_confirmed=None).first()
+    except ObjectDoesNotExist:
+        workmatch = WorkMatch.objects.filter(freelancer=freelancer, freelancer_confirmed=None).first()
+
     return workmatch
 
 def getOutsourcerJobPost(user):
@@ -473,15 +490,23 @@ class DecideWorkMatch(APIView):
     def post(self, request):
         try:
             user_id = request.data.get('user_id')
-            job_post_id = request.data.get('job_id')
             user = get_object_or_404(User, id=user_id)
-            freelancer = get_object_or_404(Freelancer, user=user)
+            job_post_id = request.data.get('job_id')
             job_post = get_object_or_404(JobPost, id=job_post_id)
 
-            work_match = WorkMatch.objects.filter(freelancer=freelancer, job_post=job_post, freelancer_confirmed=None).first()
-            work_match.freelancer_confirmed = request.data.get('status')
-
-            work_match.save()
+            action_taker = request.data.get('action_taker')
+            if action_taker == 'freelancer':
+                freelancer = get_object_or_404(Freelancer, user=user)
+                work_match = WorkMatch.objects.filter(freelancer=freelancer, job_post=job_post,
+                                                      freelancer_confirmed=None).first()
+                work_match.freelancer_confirmed = request.data.get('status')
+                work_match.save()
+            else:
+                outsourcer = get_object_or_404(Outsourcer, user=user)
+                work_match = WorkMatch.objects.filter(outsourcer=outsourcer, job_post=job_post,
+                                                      outsourcer_confirmed=None).first()
+                work_match.outsourcer_confirmed = request.data.get('status')
+                work_match.save()
             return Response(status=status.HTTP_200_OK)
 
         except ObjectDoesNotExist as e:

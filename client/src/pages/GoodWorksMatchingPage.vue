@@ -1,17 +1,21 @@
 <template>
   <body class="main">
+    <h1>Goodworks</h1>
     <OutsourcerCard :job_context_dict="job_context_dict" :outsourcer_link="'outsourcer_link'"/>
+    <FreelancerCard :freelancer_context_dict="freelancer_context_dict" :freelancer_link="''"/>
   </body>
 </template>
 
 <script>
 import {GetWorkMatches, fixLocation} from "@/lib";
 import OutsourcerCard from "@/components/OutsourcerCard";
+import FreelancerCard from "@/components/FreelancerCard";
 export default {
-  components: {OutsourcerCard},
+  components: {FreelancerCard, OutsourcerCard},
   data() {
     return {
       job_context_dict: '',
+      freelancer_context_dict: '',
       outsourcer_link: '',
     }
   },
@@ -23,6 +27,13 @@ export default {
         if (this.job_context_dict.outsourcer) {
           this.outsourcer_link = this.job_context_dict.outsourcer.replace(/ /g, "_").concat("_").concat(this.job_context_dict.outsourcer_id);
           this.job_context_dict.location = fixLocation(this.job_context_dict.location);
+        }
+      })
+
+      GetWorkMatches(this.user_email, 'outsourcer').then(response => {
+        this.freelancer_context_dict = response;
+        if (this.freelancer_context_dict.freelancer) {
+          this.freelancer_context_dict.location = fixLocation(this.freelancer_context_dict.location);
         }
       })
     },
