@@ -4,10 +4,7 @@
       <div class="box">
         <h1>My Profile</h1>
 
-        {{picture}}
-        <div id="here_goes_the_fucking_image">
-
-        </div>
+        <img class="profile_picture" id="here_goes_the_fucking_image">
 
         <table>
           <tr>
@@ -87,14 +84,12 @@
     data() {
           return {
               user: '',
-              picture: ''
           }
       },
       methods: {
         async displayUser(){
           GetUser(this.user_email).then(response => {
               this.user = response;
-
               this.user.location = fixLocation(this.user.location);
               let regex_pattern = /\[|\]|'/g;
               this.user.values = this.user.values.replaceAll(regex_pattern, '');
@@ -102,17 +97,8 @@
         },
         async displayImage() {
           GetUserPicture(this.user_email).then(response => {
-            console.log(URL.createObjectURL(response));
-            console.log(response)
-
-
-            this.picture = 'data:image/jpeg;base64,' + btoa(response);
-
-
-            const img = new Image();
-            img.src = this.picture;
-            document.getElementById("here_goes_the_fucking_image").appendChild(img);
-              }
+            document.getElementById("here_goes_the_fucking_image").src = response;
+            }
           )
         }
       },

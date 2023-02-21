@@ -88,9 +88,10 @@ from django.http import JsonResponse
 
 
 class RetrieveUserPicture(APIView):
-    def post(self, request):
+    def get(self, request):
         try:
-            custom_user = CustomUser.objects.get(email=request.data.get('email'))
+            user_email = request.query_params['email']
+            custom_user = CustomUser.objects.get(email=user_email)
             user = User.objects.get(user=custom_user)
 
             with open(user.picture.path, 'rb') as f:

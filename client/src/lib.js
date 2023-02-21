@@ -40,16 +40,9 @@ export async function GetUser(email) {
 }
 
 export async function GetUserPicture(email) {
-    const response = await axios.post("/api/retrieve_user_picture/", {'email': email})
-    return response.data
+    const response = await axios.get("/api/retrieve_user_picture/", {params: {'email': email}});
+    return response.request.responseURL //do not question the ways of the lord
 
-    //const data = response.json();
-    //const pictureUrl = data.picture_url;
-
-    // display the picture in your template
-    //const imgElement = document.createElement('img');
-    //imgElement.setAttribute('src', pictureUrl);
-    //document.getElementById('picture-container').appendChild(imgElement);
 }
 
 
