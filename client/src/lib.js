@@ -39,6 +39,20 @@ export async function GetUser(email) {
     return response.data
 }
 
+export async function GetUserPicture(email) {
+    const response = await axios.post("/api/retrieve_user_picture/", {'email': email})
+    return response.data
+
+    //const data = response.json();
+    //const pictureUrl = data.picture_url;
+
+    // display the picture in your template
+    //const imgElement = document.createElement('img');
+    //imgElement.setAttribute('src', pictureUrl);
+    //document.getElementById('picture-container').appendChild(imgElement);
+}
+
+
 export async function GetWorkMatches(email) {
     const response = await axios.post("/api/goodworks/retrieve_works/", {'email': email})
     return response.data

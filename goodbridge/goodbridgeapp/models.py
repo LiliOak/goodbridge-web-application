@@ -105,20 +105,8 @@ class User(models.Model):
 
     def __str__(self):
         return f"{self.firstname} {self.surname}"
-    # Images renaming
-    def path_and_rename(instance, filename):
-        upload_to = 'profile_images'
-        ext = filename.split('.')[-1]
-        # get filename
-        if instance.pk:
-            filename = '{}.{}'.format(instance.pk, ext)
-        else:
-            # set filename as random string
-            filename = '{}.{}'.format(uuid4().hex, ext)
-        # return the whole path to the file
-        return os.path.join(settings.MEDIA_ROOT, 'profile_pics', filename)
 
-    picture = models.ImageField(default=os.path.join(settings.MEDIA_ROOT, 'profile_pics', 'default.jpg'), upload_to=path_and_rename)
+    picture = models.ImageField(default=os.path.join(settings.MEDIA_ROOT, 'profile_pics', 'default.jpg'))
 
 
 class Freelancer(models.Model):
