@@ -162,7 +162,6 @@
         async getFreelancerAndOutsourcer(){
           await GetFreelancerAndOutsourcerIfExists(this.user_email).then(response => {
             this.isFreelancer = response.isFreelancer;
-            console.log(response);
             this.time_diff_tolerance = response.time_diff_tolerance.slice(0, -3);
             this.freelancer_hourly_rate = response.freelancer_hourly_rate;
             this.freelancer_work_types = response.freelancer_work_types.join(', ');

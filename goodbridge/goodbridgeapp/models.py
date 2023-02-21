@@ -112,6 +112,7 @@ class Freelancer(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, unique=True)
     hourly_rate = models.CharField(max_length=8, default=None, null=True)
     work_types = models.ManyToManyField(UserJob)
+    time_diff_tolerance = models.TimeField(auto_now=False, null=True, auto_now_add=False, help_text="The allowable matching time difference")
     # cv = models.FileField(upload_to='')
 
 
