@@ -181,13 +181,27 @@
           await axios.get("api/get_user_jobs/").then(response => {
             this.availableFreelanceTypes = response.data;
           });
-        }
+        },
+        async getJobPost(){
+          let job_post_id = sessionStorage.getItem("job_id");
+          if (job_post_id){
+            sessionStorage.removeItem("job_id");
+            await axios.post("api/get_job_post", {'job_post_id': job_post_id}).then(response => {
+              console.log(response.data);
+              this.jobPostTitle = response.data.job_post.title;
+              this.selectedTimeDifference = response.data.job_post.time_diff_tolerance;
+              this.selectedPayRange = response.data.job_post.hourly_rate
+              this.selectedFreelanceTypes = response.data.job_post.job_types
+              
+            });
+          }
+        },
       },
       created(){
         this.getUserJobs();
         this.getInfoData();
-        this.loadUser();   
-             
+        this.loadUser();
+        this.getJobPost();             
       }
     }
     </script>

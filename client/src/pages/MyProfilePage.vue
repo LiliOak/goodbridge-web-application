@@ -35,8 +35,8 @@
         </div>
       </div>
 
-      <div v-if="this.isFreelancer===1" class="freelancer-container">
-        <h4>Freelancer Information</h4>
+      <div v-if="this.isFreelancer===1" class="box">
+        <h3>Freelancer Information</h3>
         <table>
           <tr>
             <td class="label">Time Diff Tolerance</td>
@@ -58,6 +58,57 @@
         <div>
           <button type="button" class="button_for_buttoning" @click="redirectFreelancerForm">Edit</button>
         </div>
+      </div>
+
+      <div v-if="this.isOutsourcer===1" class="box">
+        <h3>Outsourcer Information</h3>
+        
+        <table>
+          <tr>
+            <td class="label">Your Company</td>
+            <td> {{ this.outsourcer_company }}</td>
+          </tr>
+
+        </table>
+
+        <div class="jobs" v-for="job_post in this.job_posts" v-bind:key="job_post">
+          <table>
+            <tr>
+              <td class="label">Title</td>
+              <td> {{ job_post.title }}</td>
+            </tr>
+
+            <tr>
+              <td class="label">Location</td>
+              <td> {{ job_post.location }}</td>
+            </tr>
+
+            <tr>
+              <td class="label">Hourly Rate</td>
+              <td> {{ job_post.hourly_rate }}</td>
+            </tr>
+
+            <tr>
+              <td class="label">Time Diff Tolerance</td>
+              <td> {{ job_post.time_diff_tolerance }}</td>
+            </tr>
+
+            <tr>
+              <td class="label">Job Types</td>
+              <td v-for="job_type in job_post.job_types" v-bind:key="job_type"> {{ job_type }}</td>
+            </tr>
+
+            <tr>
+              <td class="label">Description</td>
+              <td> {{ job_post.description }}</td>
+            </tr>
+          </table>
+
+          <div>
+            <button type="button" class="button_for_buttoning" @click="redirectOutoutsourcerForm(job_post.id)">Edit</button>
+          </div>          
+        </div>
+
       </div>
       <div class="push-down"></div>
     </div>
@@ -87,9 +138,10 @@
     width: 60%;
     border: 2px solid gray;
     background-color: #F5EAE7;
+    padding-bottom: 5%;
   }
 
-  .freelancer-container{
+  .jobs{
     display: table;
     align-items:center;
     text-align: center;
@@ -98,9 +150,9 @@
     margin-top: 3%;
     margin-left: auto;
     margin-right: auto;
-    width: 60%;
+    width: 80%;
     border: 2px solid gray;
-    background-color: #F5EAE7;
+    background-color: #BAE4F3;
   }
 
   /* For when we have profile pictures, this will make it look nice */
@@ -141,6 +193,8 @@
               freelancer_hourly_rate: '',
               freelancer_work_types: [],
               freelancer_skills: [],
+              outsourcer_company: '',
+              job_posts: {},
           }
       },
       methods: {
@@ -154,10 +208,14 @@
           })
         },
         async editProfile(){
-          this.$router.push('/edit_profile')
+          this.$router.push('/edit_profile');
         },
         async redirectFreelancerForm(){
-          this.$router.push('/freelancer_form')
+          this.$router.push('/freelancer_form');
+        },
+        async redirectOutoutsourcerForm(job_id){
+          sessionStorage.setItem("job_id", job_id);
+          this.$router.push('/outsourcer_form');
         },
         async getFreelancerAndOutsourcer(){
           await GetFreelancerAndOutsourcerIfExists(this.user_email).then(response => {
@@ -166,7 +224,14 @@
             this.freelancer_hourly_rate = response.freelancer_hourly_rate;
             this.freelancer_work_types = response.freelancer_work_types.join(', ');
             this.freelancer_skills = response.freelancer_skills.join(', ');
+        
+            this.isOutsourcer = response.isOutsourcer;
+            this.outsourcer_company = response.outsourcer.company;
+            this.job_posts = response.job_posts;
             
+            Object.keys(this.job_posts).forEach(id => {
+              this.job_posts[id].location = fixLocation(this.job_posts[id].location);
+            })
           });
         }
       },

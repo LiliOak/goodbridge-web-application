@@ -615,8 +615,33 @@ class GetFreelancerAndOutsourcerIfExists(APIView):
         try:
             outsourcer = Outsourcer.objects.get(user=user)
             response['isOutsourcer'] = 1
-            response['outsourcer'] = model_to_dict(outsourcer, fields=('user'))
+            response['outsourcer'] = model_to_dict(outsourcer)
+            job_posts = JobPost.objects.filter(outsourcer=outsourcer)
+            # good: id, title, hourly_rate, description
+            # needs amended: location, time_diff_tolerance, job_types, social_values
+                
+            job_post_dict = {job.id: model_to_dict(job, fields=('id', 'title', 'hourly_rate', 'description')) for job in job_posts}
+            for id, job_dict in job_post_dict.items():
+                job = JobPost.objects.filter(id=id)[0]
+                job_dict['location'] = str(job.location)
+                job_dict['time_diff_tolerance'] = str(job.time_diff_tolerance)
+                job_dict['job_types'] = [str(job_type) for job_type in job.job_types.all()]
+                job_dict['social_values'] = [str(soc_value) for soc_value in job.social_values.all()]
+            response['job_posts'] = job_post_dict
+
         except Outsourcer.DoesNotExist:
             response['isOutsourcer'] = 0
 
+        return Response(response, status=status.HTTP_200_OK)
+    
+
+class GetJobPost(APIView):
+    def post(self, request):
+        job_post = JobPost.objects.filter(id=request.data.get('job_post_id'))[0]
+        response = {}
+        response['job_post'] = model_to_dict(job_post, fields=('title', 'hourly_rate', 'description'))
+        response['job_post']['location'] = str(job_post.location)
+        response['job_post']['time_diff_tolerance'] = str(job_post.time_diff_tolerance)
+        response['job_post']['job_types'] = [str(job_type) for job_type in job_post.job_types.all()]
+        response['job_post']['social_values'] = [str(soc_value) for soc_value in job_post.social_values.all()]
         return Response(response, status=status.HTTP_200_OK)

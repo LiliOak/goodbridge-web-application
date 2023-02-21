@@ -23,4 +23,5 @@ urlpatterns = [
     path('get_skills/', GetSkillsView.as_view(), name='get_skills'),
     path('get_user_jobs/', GetUserJobs.as_view(), name='get_user_jobs'),
     path('get_freelancer_and_outsourcer_if_exists', GetFreelancerAndOutsourcerIfExists.as_view(), name='get_freelancer_and_outsourcer_if_exists'),
+    path('get_job_post', GetJobPost.as_view(), name='get_job_post'),
 ]

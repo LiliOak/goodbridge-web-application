@@ -120,7 +120,13 @@ class Outsourcer(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, unique=True)
     company = models.CharField(max_length=256, default=None)
 
+class Skill(models.Model):
+    skill_name = models.CharField(max_length=128)
+    user_job = models.ForeignKey(UserJob, on_delete=models.CASCADE)
 
+    def __str__(self):
+        return self.skill_name
+    
 class JobPost(models.Model):
     outsourcer = models.ForeignKey(Outsourcer, on_delete=models.CASCADE)
     title = models.CharField(max_length=256, default="DEFAULT")
@@ -131,14 +137,8 @@ class JobPost(models.Model):
     job_types = models.ManyToManyField(UserJob)
     social_values = models.ManyToManyField(SocialValue)
     time_diff_tolerance = models.TimeField(auto_now=False, null=True, auto_now_add=False, help_text="The allowable matching time difference")
-
-
-class Skill(models.Model):
-    skill_name = models.CharField(max_length=128)
-    user_job = models.ForeignKey(UserJob, on_delete=models.CASCADE)
-
-    def __str__(self):
-        return self.skill_name
+    must_have_skills = models.ManyToManyField(Skill)
+    nice_have_skills = models.ManyToManyField(Skill)
 
 
 class WorkMatch(models.Model):
