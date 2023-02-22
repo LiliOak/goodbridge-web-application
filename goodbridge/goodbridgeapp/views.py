@@ -10,6 +10,10 @@ from django.core import serializers
 import json
 import pytz
 from django.db.models import Q
+from PIL import Image
+import base64
+from django.core.files.base import ContentFile
+from django.views.decorators.csrf import csrf_exempt
 
 
 class RegisterView(APIView):
@@ -61,12 +65,14 @@ class RetrieveUserView(APIView):
         values = [str(value) for value in dict_user.get('values')]
         dict_user['values'] = str(values)
 
+        dict_user['picture_url'] = "../" + user.picture.url[user.picture.url.find("asset")::]
+
         return Response(dict_user)
 
 
 class UpdateUserView(APIView):
+    @csrf_exempt
     def post(self, request):
-
         request.data['location'] = request.data.get("location").replace(" ", "_").upper()
         user_email = request.data.get("email")
         custom_user = CustomUser.objects.get(email=user_email)
@@ -76,7 +82,40 @@ class UpdateUserView(APIView):
         serializer.is_valid(raise_exception=True)
         serializer.save()
 
+        image_data = request.data.get('image')
+        if image_data is not None:
+            image_data = base64.b64decode(image_data.split(",")[1])
+            if "default" not in user.picture.path:
+                os.remove(user.picture.path)
+            image_name = os.path.join("profile_pics", str(user.pk) + ".jpg")
+            user.picture.save(image_name, ContentFile(image_data))
+
         return Response(data=serializer.data, status=status.HTTP_200_OK)
+
+
+from django.conf import settings
+from django.http import JsonResponse
+
+
+class RetrieveUserPicture(APIView):
+    def get(self, request):
+        try:
+            user_email = request.query_params['email']
+            custom_user = CustomUser.objects.get(email=user_email)
+            user = User.objects.get(user=custom_user)
+
+            with open(user.picture.path, 'rb') as f:
+                image_data = f.read()
+
+            image = Image.open(user.picture.path)
+            content_type = image.get_format_mimetype() #FOR SOME FUCKING REASON THIS IS VITAL SO DO NOT!! GET!!! RID!!!!!
+
+            return HttpResponse(image_data, content_type=content_type)
+
+
+        except ObjectDoesNotExist as e:
+            return Response(f"{e}")
+
 
 
 class Goodworks(APIView):
@@ -164,6 +203,7 @@ class GoodFriends(APIView):
 
         return Response(friend_context_dict)
 
+
 class DecideFriendMatch(APIView):
 
     def post(self, request):
@@ -189,6 +229,7 @@ class GetSkillsView(APIView):
         user_job = UserJob.objects.get(user_job_name=request.data['selectedFreelanceTypes'])
         skills = serializers.serialize("json", Skill.objects.filter(user_job=user_job))
         return JsonResponse(skills, safe=False)
+
 
 class GetUserJobs(APIView):
     def get(self, request):
