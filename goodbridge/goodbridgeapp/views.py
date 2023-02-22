@@ -96,10 +96,9 @@ def matchWithFreelancers(request, user, SKILL_MARGIN, PAY_RATE_MARGIN):
         job_post.description = job_description
         job_post.time_diff_tolerance = time_diff_tolerance
         job_post.job_types.set([])
+        user_job = UserJob.objects.get(user_job_name=job)
+        job_post.job_types.add(user_job)
         job_post.social_values.set([])
-        for job in jobs:
-            user_job = UserJob.objects.get(user_job_name=job)
-            job_post.job_types.add(user_job)
 
         for value in values:
             job_post.social_values.add(value)
@@ -119,6 +118,10 @@ def matchWithFreelancers(request, user, SKILL_MARGIN, PAY_RATE_MARGIN):
     job_object = get_object_or_404(UserJob, user_job_name=job)
     job_post.job_types.add(job_object.id)
 
+    # delete all job post skills
+    job_post_skills = OutsourcerSkillSet.objects.filter(job_post=job_post)
+    for skill in job_post_skills:
+        skill.delete()
     setOutsourcerSkillSet(job_post, must_have_skills=must_haves, could_have_skills=could_haves)
     matching_freelancers = getMatchingFreelancerIDs(job_post, PAY_RATE_MARGIN)
 
@@ -669,7 +672,7 @@ class GetJobPost(APIView):
         response['job_post'] = model_to_dict(job_post, fields=('title', 'hourly_rate', 'description'))
         response['job_post']['location'] = str(job_post.location)
         response['job_post']['time_diff_tolerance'] = str(job_post.time_diff_tolerance)
-        response['job_post']['job_types'] = [str(job_type) for job_type in job_post.job_types.all()]
+        response['job_post']['job_types'] = [str(job_type) for job_type in job_post.job_types.all()][0]
         response['job_post']['social_values'] = [str(soc_value) for soc_value in job_post.social_values.all()]
         response['job_post']['must_haves'] = [str(skill) for skill in OutsourcerSkillSet.objects.filter(job_post=job_post, required=True)]
         response['job_post']['could_haves'] = [str(skill) for skill in OutsourcerSkillSet.objects.filter(job_post=job_post, required=False)]

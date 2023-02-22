@@ -160,6 +160,8 @@
         },
         async onSelect(selectedFreelanceType) {
           this.availableSkills = []
+          this.mustHaveSkills = []
+          this.niceHaveSkills = []
           await axios.post("api/get_skills/", {'selectedFreelanceTypes': selectedFreelanceType,}).then(response => {
             let responseValues = JSON.parse(response.data);
             responseValues.forEach(response_item => {
@@ -177,12 +179,11 @@
           if (job_post_id){
             sessionStorage.removeItem("job_id");
             await axios.post("api/get_job_post", {'job_post_id': job_post_id}).then(response => {
-              console.log(response.data);
               this.jobPostTitle = response.data.job_post.title;
               this.selectedTimeDifference = response.data.job_post.time_diff_tolerance.slice(0, -3);
               this.selectedPayRange = response.data.job_post.hourly_rate
-              this.selectedFreelanceTypes = response.data.job_post.job_types
-              this.onSelect(this.selectedFreelanceTypes[0]);
+              this.selectedFreelanceType = response.data.job_post.job_types
+              this.onSelect(this.selectedFreelanceType);
               this.mustHaveSkills = response.data.job_post.must_haves
               this.niceHaveSkills = response.data.job_post.could_haves
               this.description = response.data.job_post.description
