@@ -88,7 +88,8 @@
                           'South America', 'Australia', 'Africa', 'Oceania'],
           selectedLocation: '',
           description: '',
-          company: ''
+          company: '',
+          job_post_id: '',
         }
       },
       methods: {
@@ -124,6 +125,7 @@
               description: this.description,
               values: this.selectedValues,
               company: this.company,
+              id: this.job_post_id
             };
 
             axios.post("/api/match/?type=outsourcer", formData)
@@ -189,9 +191,15 @@
             await axios.post("api/get_job_post", {'job_post_id': job_post_id}).then(response => {
               console.log(response.data);
               this.jobPostTitle = response.data.job_post.title;
-              this.selectedTimeDifference = response.data.job_post.time_diff_tolerance;
+              this.selectedTimeDifference = response.data.job_post.time_diff_tolerance.slice(0, -3);
               this.selectedPayRange = response.data.job_post.hourly_rate
               this.selectedFreelanceTypes = response.data.job_post.job_types
+              this.onSelect(this.selectedFreelanceTypes[0]);
+              this.mustHaveSkills = response.data.job_post.must_haves
+              this.niceHaveSkills = response.data.job_post.could_haves
+              this.description = response.data.job_post.description
+              this.company = response.data.job_post.outsourcers_company
+              this.job_post_id = job_post_id
               
             });
           }

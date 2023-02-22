@@ -86,10 +86,34 @@ def matchWithFreelancers(request, user, SKILL_MARGIN, PAY_RATE_MARGIN):
 
     time_diff_tolerance = timeDifferenceTolerance(request.data.get('time_difference'))
 
-    job_post = JobPost.objects.get_or_create(outsourcer=outsourcer, title=job_title, location=job_location,
-                                             hourly_rate=job_pay_range, description=job_description,
-                                             time_diff_tolerance=time_diff_tolerance)[0]
-    job_post = createJobPostValues(values, job_post)
+    id = request.data.get('id')
+    if id != '':
+        job_post = JobPost.objects.get(id=id)
+        job_post.title = job_title
+        job_post.location = job_location
+        job_post.hourly_rate = job_pay_range
+        job_post.description = job_description
+        job_post.time_diff_tolerance = time_diff_tolerance
+        job_post.job_types.set([])
+        job_post.social_values.set([])
+        for job in jobs:
+            user_job = UserJob.objects.get(user_job_name=job)
+            job_post.job_types.add(user_job)
+
+        for value in values:
+            job_post.social_values.add(value)
+
+        job_post.save()
+
+        job_post.outsourcer.company = outsourcer_company
+        job_post.outsourcer.save()
+
+    else:
+
+        job_post = JobPost.objects.get_or_create(outsourcer=outsourcer, title=job_title, location=job_location,
+                                                hourly_rate=job_pay_range, description=job_description,
+                                                time_diff_tolerance=time_diff_tolerance)[0]
+        job_post = createJobPostValues(values, job_post)
 
     for job in jobs:
         job_object = get_object_or_404(UserJob, user_job_name=job)
@@ -627,6 +651,9 @@ class GetFreelancerAndOutsourcerIfExists(APIView):
                 job_dict['time_diff_tolerance'] = str(job.time_diff_tolerance)
                 job_dict['job_types'] = [str(job_type) for job_type in job.job_types.all()]
                 job_dict['social_values'] = [str(soc_value) for soc_value in job.social_values.all()]
+                job_dict['must_haves'] = [str(skill) for skill in OutsourcerSkillSet.objects.filter(outsourcer=outsourcer, job_post=job, required=True)]
+                job_dict['could_haves'] = [str(skill) for skill in OutsourcerSkillSet.objects.filter(outsourcer=outsourcer, job_post=job, required=False)]
+
             response['job_posts'] = job_post_dict
 
         except Outsourcer.DoesNotExist:
@@ -638,10 +665,14 @@ class GetFreelancerAndOutsourcerIfExists(APIView):
 class GetJobPost(APIView):
     def post(self, request):
         job_post = JobPost.objects.filter(id=request.data.get('job_post_id'))[0]
+        outsourcer = job_post.outsourcer
         response = {}
         response['job_post'] = model_to_dict(job_post, fields=('title', 'hourly_rate', 'description'))
         response['job_post']['location'] = str(job_post.location)
         response['job_post']['time_diff_tolerance'] = str(job_post.time_diff_tolerance)
         response['job_post']['job_types'] = [str(job_type) for job_type in job_post.job_types.all()]
         response['job_post']['social_values'] = [str(soc_value) for soc_value in job_post.social_values.all()]
+        response['job_post']['must_haves'] = [str(skill) for skill in OutsourcerSkillSet.objects.filter(job_post=job_post, required=True)]
+        response['job_post']['could_haves'] = [str(skill) for skill in OutsourcerSkillSet.objects.filter(job_post=job_post, required=False)]
+        response['job_post']['outsourcers_company'] = outsourcer.company
         return Response(response, status=status.HTTP_200_OK)

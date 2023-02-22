@@ -14,16 +14,6 @@
         </div>
 
         <div class="option">
-          <label for="timeDifference">Allowable time difference:</label>
-          <multiselect class='multi' v-model="selectedTimeDifference" :options="this.availableTimeDifferences" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Specify a time difference"></multiselect>
-        </div>
-
-        <div class="option">
-          <label for="location">Hourly rate/pay:</label>
-          <multiselect class='multi' v-model="selectedPayRange" :options="this.availablePayRanges" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Choose your pay range"></multiselect>
-        </div>
-
-        <div class="option">
           <label for="value">Type of freelance:</label>
           <multiselect class='multi' v-model="this.selectedFreelanceTypes" :options="this.availableFreelanceTypes" :multiple="true" :close-on-select="false" placeholder="Choose your types" @select="onSelect" @remove="onRemove"></multiselect>
         </div>
@@ -97,7 +87,6 @@
             this.user_email = sessionStorage.getItem("email");
             GetUser(this.user_email).then(response => {
                 let user = response;
-                this.selectedTimeDifference = user.time_diff_tolerance.slice(0, -3);
                 this.selectedLocation = fixLocation(user.location);
                 let regex_pattern = /\[|\]|'/g;
                 this.selectedValues = user.values.replaceAll(regex_pattern, '').split(", ");
@@ -130,14 +119,15 @@
         async getFreelancerAndOutsourcer(){
           await GetFreelancerAndOutsourcerIfExists(this.user_email).then(response => {
             this.isFreelancer = response.isFreelancer;
-            this.selectedPayRange = response.freelancer_hourly_rate;
-            this.selectedFreelanceTypes = response.freelancer_work_types;
+            if (this.isFreelancer === 1) {
+              this.selectedPayRange = response.freelancer_hourly_rate;
+              this.selectedFreelanceTypes = response.freelancer_work_types;
 
-            this.selectedFreelanceTypes.forEach(freelanceType =>{
-              this.onSelect(freelanceType);
-            });
-            this.skills = response.freelancer_skills;
-            
+              this.selectedFreelanceTypes.forEach(freelanceType =>{
+                this.onSelect(freelanceType);
+              });
+              this.skills = response.freelancer_skills;
+            }
           });
         },
       },

@@ -99,6 +99,16 @@
             </tr>
 
             <tr>
+              <td class="label">Must Have Skills</td>
+              <ul v-for="skill in job_post.must_haves" v-bind:key="skill"> {{ skill }}</ul>
+            </tr>
+
+            <tr>
+              <td class="label">Could Have Skills</td>
+              <ul v-for="skill in job_post.could_haves" v-bind:key="skill"> {{ skill }}</ul>
+            </tr>
+
+            <tr>
               <td class="label">Description</td>
               <td> {{ job_post.description }}</td>
             </tr>
@@ -220,18 +230,22 @@
         async getFreelancerAndOutsourcer(){
           await GetFreelancerAndOutsourcerIfExists(this.user_email).then(response => {
             this.isFreelancer = response.isFreelancer;
-            this.time_diff_tolerance = response.time_diff_tolerance.slice(0, -3);
-            this.freelancer_hourly_rate = response.freelancer_hourly_rate;
-            this.freelancer_work_types = response.freelancer_work_types.join(', ');
-            this.freelancer_skills = response.freelancer_skills.join(', ');
-        
             this.isOutsourcer = response.isOutsourcer;
-            this.outsourcer_company = response.outsourcer.company;
-            this.job_posts = response.job_posts;
-            
-            Object.keys(this.job_posts).forEach(id => {
-              this.job_posts[id].location = fixLocation(this.job_posts[id].location);
-            })
+
+            if (this.isFreelancer === 1) {
+              this.time_diff_tolerance = response.time_diff_tolerance.slice(0, -3);
+              this.freelancer_hourly_rate = response.freelancer_hourly_rate;
+              this.freelancer_work_types = response.freelancer_work_types.join(', ');
+              this.freelancer_skills = response.freelancer_skills.join(', ');
+            } else if (this.isOutsourcer === 1){
+              this.outsourcer_company = response.outsourcer.company;
+              this.job_posts = response.job_posts;
+              
+              Object.keys(this.job_posts).forEach(id => {
+                this.job_posts[id].location = fixLocation(this.job_posts[id].location);
+                this.job_posts[id].time_diff_tolerance = this.job_posts[id].time_diff_tolerance.slice(0, -3)
+              })
+            }
           });
         }
       },

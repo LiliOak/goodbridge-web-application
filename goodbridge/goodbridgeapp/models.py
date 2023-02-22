@@ -137,8 +137,7 @@ class JobPost(models.Model):
     job_types = models.ManyToManyField(UserJob)
     social_values = models.ManyToManyField(SocialValue)
     time_diff_tolerance = models.TimeField(auto_now=False, null=True, auto_now_add=False, help_text="The allowable matching time difference")
-    must_have_skills = models.ManyToManyField(Skill, related_name="must_have_skills")
-    nice_have_skills = models.ManyToManyField(Skill, related_name="nice_have_skills")
+
 
 
 class WorkMatch(models.Model):
@@ -168,6 +167,9 @@ class OutsourcerSkillSet(models.Model):
     job_post = models.ForeignKey(JobPost, on_delete=models.CASCADE)
     skill = models.ForeignKey(Skill, on_delete=models.CASCADE)
     required = models.BooleanField(verbose_name='Required', default=False)
+
+    def __str__(self):
+        return str(self.skill)
 
 
 # Many-to-many relationships
