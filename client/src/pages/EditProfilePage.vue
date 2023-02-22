@@ -5,7 +5,7 @@
             <h1>Edit Profile</h1>
 
             <div>
-              <img id="here_goes_the_image" alt="Profile Picture" >
+              <img id="here_goes_the_image" alt="Profile Picture" @mouseover="showChangePfpOverlay" @mouseleave="hideChangePfpOverlay" @click="showFileInput">
               <input style="display: none" type="file" ref="fileInput" @change="uploadImage" accept=".png,.jpg,.gif,.jpeg">
               <label class="profile-pic-upload" @mouseover="showChangePfpOverlay" @mouseleave="hideChangePfpOverlay" @click="showFileInput">Click to change</label>
             </div>
