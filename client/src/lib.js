@@ -39,6 +39,12 @@ export async function GetUser(email) {
     return response.data
 }
 
+export async function GetUserPicture(email) {
+    const response = await axios.get("/api/retrieve_user_picture/", {params: {'email': email}});
+    return response.request.responseURL
+
+}
+
 // ------------- GOODWORKS -------------
 
 export async function GetWorkMatches(email, role) {
