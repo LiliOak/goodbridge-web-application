@@ -38,7 +38,7 @@ export default {
   },
   methods: {
     getAccess() {
-      if (!localStorage.getItem("access")) return;
+      if (!sessionStorage.getItem("access")) return;
 
       const accessData = {
         refresh: this.$store.state.refresh
@@ -46,7 +46,7 @@ export default {
       axios.post("/api/login/refresh/", accessData)
           .then(response => {
             const access = response.data.access
-            localStorage.setItem("access", access)
+            sessionStorage.setItem("access", access)
             this.$store.commit('setAccess', access)
           })
           .catch(error => {
@@ -99,7 +99,6 @@ router-link {
   margin: 1vw;
   border-radius: 10px;
   border: none;
-  padding: 10px;
   background: #F9680A;
   font-size: 1.5vw;
   cursor: pointer;

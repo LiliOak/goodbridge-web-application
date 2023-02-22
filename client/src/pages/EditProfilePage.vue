@@ -73,7 +73,6 @@ import Multiselect from 'vue-multiselect';
               values: [],
               user: '',
               values_available: [],
-              shouldShowConfirmationDialog: false,
               image: '',
           }
       },
@@ -93,33 +92,32 @@ import Multiselect from 'vue-multiselect';
                   console.log(error);
               }
           },
-        async submitForm() {
-          let email = null
-          if (localStorage.getItem("email")){
-            email = localStorage.getItem("email")
-          }
+          async submitForm() {
+            let email = null
+            if (sessionStorage.getItem("email")){
+              email = sessionStorage.getItem("email")
+            }
 
-          const formData = {
-            firstname: this.firstname,
-            surname: this.surname,
-            location: this.selectedLocation,
-            timezone: this.timezone,
-            email: email,
-            values: this.values,
-            image: this.image
-          }
-           axios.post("/api/update_user/", formData)
-            .then(() => {
-              console.log(formData.image)
-              this.$router.push('/my_profile')
-            })
-            .catch(error => {
-              console.log(error)
-            })
-        },
-        async loadUser(){
-          this.user_email = localStorage.getItem("email");
-          GetUser(this.user_email).then(response => {
+            const formData = {
+              firstname: this.firstname,
+              surname: this.surname,
+              location: this.selectedLocation,
+              timezone: this.timezone,
+              email: email,
+              values: this.values,
+              image: this.image
+            }
+             axios.post("/api/update_user/", formData)
+              .then(() => {
+                this.$router.push('/my_profile')
+              })
+              .catch(error => {
+                console.log(error)
+              })
+          },
+          async loadUser(){
+            this.user_email = sessionStorage.getItem("email");
+            GetUser(this.user_email).then(response => {
               this.user = response;
               this.firstname = this.user.firstname;
               this.surname = this.user.surname;

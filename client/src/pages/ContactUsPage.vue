@@ -12,12 +12,16 @@
 
 
 <style scoped>
-  p{
-    max-width: 50%;
-    margin: auto;
-    text-align: center;
-  }
+p{
+  max-width: 50%;
+  margin: auto;
+  text-align: center;
+  font-size: 2.5vh;
+}
 
+h1{
+  font-weight: bolder;
+}
 </style>
 
 <script>

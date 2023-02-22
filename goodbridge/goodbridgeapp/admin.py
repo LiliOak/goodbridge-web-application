@@ -1,8 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 
-from .models import CustomUser, User, Location, SocialValue, Freelancer, Outsourcer, UserJob, JobPost, Skill, WorkMatch, \
-    SkillSet, FriendMatch
+from .models import CustomUser, User, Location, SocialValue, Freelancer, Outsourcer, UserJob, JobPost, Skill, WorkMatch, FriendMatch
 from .forms import CustomUserCreationForm, CustomUserChangeForm
 
 
@@ -40,16 +39,12 @@ class LocationAdmin(admin.ModelAdmin):
     list_display = ('location',)
 
 
-class SocialValueAdmin(admin.ModelAdmin):
-    list_display = ('social_value_name',)
-
-
 class FreelancerAdmin(admin.ModelAdmin):
     list_display = ('user',)
 
 
 class OutsourcerAdmin(admin.ModelAdmin):
-    list_display = ('user',)
+    list_display = ('user', 'company')
 
 
 class UserJobAdmin(admin.ModelAdmin):
@@ -57,7 +52,7 @@ class UserJobAdmin(admin.ModelAdmin):
 
 
 class JobPostAdmin(admin.ModelAdmin):
-    list_display = ('outsourcer', 'title', 'work_type', 'location',
+    list_display = ('outsourcer', 'title', 'location',
                     'hourly_rate', 'description', 'created_at')
 
 
@@ -67,10 +62,6 @@ class SkillAdmin(admin.ModelAdmin):
 
 class WorkMatchAdmin(admin.ModelAdmin):
     list_display = ('freelancer', 'outsourcer', 'job_post')
-
-
-class SkillSetAdmin(admin.ModelAdmin):
-    list_display = ('user_id', 'user_status', 'user_job', 'skill', 'required')
 
 
 class FriendMatchAdmin(admin.ModelAdmin):
@@ -87,7 +78,6 @@ admin.site.register(UserJob, UserJobAdmin)
 admin.site.register(JobPost, JobPostAdmin)
 admin.site.register(Skill, SkillAdmin)
 admin.site.register(WorkMatch, WorkMatchAdmin)
-admin.site.register(SkillSet, SkillSetAdmin)
 admin.site.register(FriendMatch, FriendMatchAdmin)
 
 

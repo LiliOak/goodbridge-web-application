@@ -15,10 +15,13 @@ import GoodWorksMatchingPage from '@/pages/GoodWorksMatchingPage';
 import GoodFriendsMatchingPage from '@/pages/GoodFriendsMatchingPage';
 import EditProfilePage from '@/pages/EditProfilePage';
 import OutsourcerFormPage from '@/pages/OutsourcerFormPage';
+import NewsletterPage from '@/pages/NewsletterPage';
 import {CheckUserInformation} from "@/lib";
 
+import UsersPage from '@/pages/UsersPage';
+
 function checkAuthentication(to, from, next) {
-  const isAuthenticated = localStorage.getItem("isAuthenticated")
+  const isAuthenticated = sessionStorage.getItem("isAuthenticated")
   if (isAuthenticated) {
     next()
   }
@@ -26,9 +29,9 @@ function checkAuthentication(to, from, next) {
 }
 
 async function beforeEnterHome(to, from, next) {
-  const isAuthenticated = localStorage.getItem("isAuthenticated")
+  const isAuthenticated = sessionStorage.getItem("isAuthenticated")
   if (isAuthenticated) {
-    let email = localStorage.getItem("email")
+    let email = sessionStorage.getItem("email")
     if (await CheckUserInformation(email)) {
           next('/landing_page')
     }
@@ -44,11 +47,8 @@ async function beforeEnterHome(to, from, next) {
 }
 
 async function beforeEnterMenuPage(to, from, next) {
-  let email = localStorage.getItem("email")
-  if (!email) {
-    next()
-  }
-  if (await CheckUserInformation(email)) {
+  let email = sessionStorage.getItem("email")
+  if (!email || await CheckUserInformation(email)) {
     next()
   }
   else {
@@ -60,6 +60,11 @@ async function beforeEnterMenuPage(to, from, next) {
 export default createRouter({
   history: createWebHistory(),
   routes: [
+      {
+      path: '/test',
+      name: 'UsersPage',
+      component: UsersPage,
+    },
     {
       path: '/',
       name: 'MainPage',
@@ -108,6 +113,12 @@ export default createRouter({
       path: '/contact_us',
       name: 'ContactUsPage',
       component: ContactUsPage,
+      beforeEnter: beforeEnterMenuPage,
+    },
+    {
+      path: '/Newsletter',
+      name: 'NewsletterPage',
+      component: NewsletterPage,
       beforeEnter: beforeEnterMenuPage,
     },
     {

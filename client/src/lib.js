@@ -2,7 +2,7 @@ import axios from "axios";
 import store from '@/store/index.js';
 import router from '@/router/index.js'
 
-export async function Login(props, routeTo, isFilledUserInfo, setAuthentication = false) {
+export async function Login(props, routeTo, isFilledUserInfo) {
     let errors = null;
     await axios.post("api/login/", props)
         .then(response => {
@@ -13,13 +13,13 @@ export async function Login(props, routeTo, isFilledUserInfo, setAuthentication 
               store.commit('setRefresh', refresh)
 
               axios.defaults.headers.common['Authorization'] = "JWT " + access
-              if (access && setAuthentication) {
-                  localStorage.setItem("isAuthenticated", JSON.parse('true'));
+              if (access && isFilledUserInfo) {
+                  sessionStorage.setItem("isAuthenticated", JSON.parse('true'));
               }
 
-              localStorage.setItem("access", access)
-              localStorage.setItem("refresh", refresh)
-              localStorage.setItem("email", props.email)
+              sessionStorage.setItem("access", access)
+              sessionStorage.setItem("refresh", refresh)
+              sessionStorage.setItem("email", props.email)
 
               if (!isFilledUserInfo) {
                   router.push('/info')
@@ -45,21 +45,30 @@ export async function GetUserPicture(email) {
 
 }
 
+// ------------- GOODWORKS -------------
 
-export async function GetWorkMatches(email) {
-    const response = await axios.post("/api/goodworks/retrieve_works/", {'email': email})
+export async function GetWorkMatches(email, role) {
+    const response = await axios.post(`/api/goodworks/retrieve_works/?role=${role}`, {'email': email})
     return response.data
 }
 
 export async function AcceptWorkMatch(user_id, job_id) {
-    const response = await axios.post("/api/goodworks/change_workmatch_status/", {'user_id': user_id,'job_id': job_id, 'status':1})
+    const response = await axios.post("/api/goodworks/change_workmatch_status/", {'user_id': user_id,'job_id': job_id, 'status':'yes'})
     return response.data
 }
 
 export async function RejectWorkMatch(user_id, job_id) {
-    const response = await axios.post("/api/goodworks/change_workmatch_status/", {'user_id': user_id,'job_id': job_id,  'status':0})
+    const response = await axios.post("/api/goodworks/change_workmatch_status/", {'user_id': user_id,'job_id': job_id,  'status':'no'})
     return response.data
 }
+
+export async function MaybeWorkMatch(user_id, job_id) {
+    const response = await axios.post("/api/goodworks/change_workmatch_status/", {'user_id': user_id,'job_id': job_id,  'status':'maybe'})
+    return response.data
+}
+
+// ------------- GOODFRIENDS -------------
+
 export async function GetFriendMatches(email) {
     const response = await axios.post("/api/goodfriends/retrieve_friends/", {'email': email})
     return response.data
@@ -82,7 +91,7 @@ export async function Logout() {
 export async function ClearData() {
     const states = ["access", "refresh", "email", "isAuthenticated"];
     states.forEach((state) => {
-        localStorage.removeItem(state)
+        sessionStorage.removeItem(state)
     })
     store.commit('resetState')
 }

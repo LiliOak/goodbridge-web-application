@@ -1,6 +1,5 @@
 <template>
     <div class="container">
-
       <div class="box">
         <h1>My Profile</h1>
 
@@ -34,9 +33,10 @@
             </td>
           </tr>
         </table><br>
-        <a href="edit_profile">edit profile</a>
       </div>
-
+      <div>
+        <button type="button" class="button_for_buttoning" @click="editProfile">Edit Profile</button>
+      </div>
       <div class="push-down"></div>
     </div>
   </template>
@@ -50,17 +50,18 @@
     font-weight: bold;
     padding-right: 1em;
   }
-
   .box{
     display: table;
     align-items:center;
     text-align: center;
     font-size: 20px;
-    padding: 30px 30px;
     border-radius: 20px;
-    margin-top: 10px;
-    margin-bottom: 10px;
-    width: 100%;
+    margin-top: 3%;
+    margin-left: auto;
+    margin-right: auto;
+    width: 60%;
+    border: 2px solid gray;
+    background-color: #F5EAE7;
   }
 
   /* For when we have profile pictures, this will make it look nice */
@@ -74,6 +75,11 @@
   table{
     margin: auto;
     text-align: center;
+    padding: 10px;
+  }
+
+  div button{
+    margin: 5%;
   }
 
 </style>
@@ -88,6 +94,7 @@
       },
       methods: {
         async displayUser(){
+          this.user_email = sessionStorage.getItem("email");
           GetUser(this.user_email).then(response => {
               this.user = response;
               this.user.location = fixLocation(this.user.location);
@@ -100,11 +107,13 @@
             document.getElementById("here_goes_the_fucking_image").src = response;
             }
           )
+        },
+        async editProfile(){
+          this.$router.push('/edit_profile')
         }
       },
-
       created(){
-        this.user_email = localStorage.getItem("email");
+        this.user_email = sessionStorage.getItem("email");
         this.displayUser();
         this.displayImage();
       }
