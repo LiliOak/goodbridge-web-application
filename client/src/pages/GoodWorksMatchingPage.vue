@@ -15,7 +15,7 @@
         </div>
         <div v-else-if="job_context_dict" >
           <!--#TODO add job picture -->
-          <h3 > {{ job_context_dict.jobs.join(', ') }} </h3>
+          <h3 > {{ job_context_dict.job }} </h3>
           <p> Description: {{job_context_dict.description}} </p>
           <p> Hourly rate: {{job_context_dict.hourly_rate}} </p>
           <p> Location: {{job_context_dict.location}} </p>

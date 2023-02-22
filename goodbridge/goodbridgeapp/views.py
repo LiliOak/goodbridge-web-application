@@ -71,12 +71,12 @@ def matchWithFreelancers(request, user, SKILL_MARGIN, PAY_RATE_MARGIN):
     job_location = request.data.get('location').upper().replace(' ', '_')
     job_location = get_object_or_404(Location, location=job_location)
     job_pay_range = request.data.get('pay_range')
-    jobs = request.data.get('jobs')
+    job = request.data.get('job')
 
     job_skills_must_haves = request.data.get('must_have_skills')
-    must_haves = [get_object_or_404(Skill, skill_name=mhs, user_job__user_job_name__in=jobs).id for mhs in job_skills_must_haves]
+    must_haves = [get_object_or_404(Skill, skill_name=mhs, user_job__user_job_name=job).id for mhs in job_skills_must_haves]
     job_skills_could_haves = request.data.get('nice_have_skills')
-    could_haves = [get_object_or_404(Skill, skill_name=cds, user_job__user_job_name__in=jobs).id for cds in job_skills_could_haves]
+    could_haves = [get_object_or_404(Skill, skill_name=cds, user_job__user_job_name=job).id for cds in job_skills_could_haves]
 
     outsourcer_company = request.data.get('company')
     outsourcer = Outsourcer.objects.get_or_create(user=user)[0]
@@ -116,9 +116,8 @@ def matchWithFreelancers(request, user, SKILL_MARGIN, PAY_RATE_MARGIN):
                                                 time_diff_tolerance=time_diff_tolerance)[0]
         job_post = createJobPostValues(values, job_post)
 
-    for job in jobs:
-        job_object = get_object_or_404(UserJob, user_job_name=job)
-        job_post.job_types.add(job_object.id)
+    job_object = get_object_or_404(UserJob, user_job_name=job)
+    job_post.job_types.add(job_object.id)
 
     setOutsourcerSkillSet(job_post, must_have_skills=must_haves, could_have_skills=could_haves)
     matching_freelancers = getMatchingFreelancerIDs(job_post, PAY_RATE_MARGIN)
@@ -482,15 +481,14 @@ class Goodworks(APIView):
                 raise ObjectDoesNotExist()
 
             workpost = workmatch.job_post
-            values = [value.social_value_name for value in workpost.outsourcer.social_values.all()]
-            jobs = [job.user_job_name for job in workpost.job_types.all()]
+            values = [value.social_value_name for value in workpost.social_values.all()]
+            job = workpost.job_types.first()
         except ObjectDoesNotExist as e:
             return Response(f"{e}")
 
         job_context_dict = {
             'title': workpost.title,
-            'jobs': jobs,
-            'jobs': jobs,
+            'job': job.user_job_name,
             'description': workpost.description,
             'hourly_rate': workpost.hourly_rate,
             'location': workpost.location.location,
