@@ -5,6 +5,8 @@ import pytz
 from django.contrib.auth.models import (
     BaseUserManager, AbstractBaseUser, PermissionsMixin
 )
+import os
+from django.conf import settings
 
 
 class CustomUserManager(BaseUserManager):
@@ -101,6 +103,8 @@ class User(models.Model):
 
     def __str__(self):
         return f"{self.firstname} {self.surname}"
+
+    picture = models.ImageField(default=os.path.join(settings.MEDIA_ROOT, 'profile_pics', 'default.jpg'))
 
 
 class Freelancer(models.Model):

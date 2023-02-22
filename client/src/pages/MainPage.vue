@@ -48,9 +48,9 @@ export default {
   data(){
         return{
             images: [
-            require('@/assets/Pictures/clear1.jpg'),
-            require('@/assets/Pictures/2.jpg'),
-            require('@/assets/Pictures/clear2.jpg')
+            require('@/assets/template_pictures/clear1.jpg'),
+            require('@/assets/template_pictures/2.jpg'),
+            require('@/assets/template_pictures/clear2.jpg')
           ],
           texts: [
             'We are connecting mission-driven professionals for the modern world of work',

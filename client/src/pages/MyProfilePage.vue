@@ -1,7 +1,10 @@
 <template>
     <div class="container">
-      <h1>My Profile</h1>
       <div class="box">
+        <h1>My Profile</h1>
+
+        <img class="profile_picture" id="here_goes_the_image">
+
         <table>
           <tr>
             <td class="label">Firstname</td>
@@ -82,11 +85,11 @@
 </style>
 
 <script>
-  import {GetUser, fixLocation} from '@/lib'
+  import {GetUser, fixLocation, GetUserPicture} from '@/lib'
   export default {
     data() {
           return {
-              user: ''
+              user: '',
           }
       },
       methods: {
@@ -94,18 +97,25 @@
           this.user_email = sessionStorage.getItem("email");
           GetUser(this.user_email).then(response => {
               this.user = response;
-
               this.user.location = fixLocation(this.user.location);
               let regex_pattern = /\[|\]|'/g;
               this.user.values = this.user.values.replaceAll(regex_pattern, '');
           })
+        },
+        async displayImage() {
+          GetUserPicture(this.user_email).then(response => {
+            document.getElementById("here_goes_the_image").src = response;
+            }
+          )
         },
         async editProfile(){
           this.$router.push('/edit_profile')
         }
       },
       created(){
+        this.user_email = sessionStorage.getItem("email");
         this.displayUser();
+        this.displayImage();
       }
   }
 </script>
