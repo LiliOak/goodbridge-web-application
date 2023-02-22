@@ -7,67 +7,68 @@
                   <ul class="nav-menu">
                       <li class="nav-item custom-header-li">
                           <a href="">
-                            <router-link to="/">
+                            <router-link to="/" active-class="active" exact-active-class="active">
                               <font-awesome-icon class='icon' icon="fa-solid fa-house" />
-                              Home
+                              <span class="menu-text">Home</span>
                             </router-link>
                           </a>
                       </li>
                       <li class="nav-item custom-header-li">
                           <a href="">
-                            <router-link to="/about-Us">
+                            <router-link to="/about-Us" active-class="active" exact-active-class="active">
                               <font-awesome-icon class='icon' icon="fa-solid fa-circle-info" />
-                                About-Us
+                              <span class="menu-text">About-Us</span>
                             </router-link>
                           </a>
                       </li>
                       <li class="nav-item custom-header-li">
                           <a href="">
-                            <router-link to="/howItWorks">
+                            <router-link to="/howItWorks" active-class="active" exact-active-class="active">
                               <font-awesome-icon class='icon' icon="fa-solid fa-question" />
-                              How-It-Works
+                              <span class="menu-text">How-It-Works</span>
                             </router-link>
                           </a>
                       </li>
 
                       <li class="nav-item custom-header-li">
                           <a href="">
-                            <router-link to="/contact_us">
-                              <font-awesome-icon class='icon' icon="fa-solid fa-envelope" />Contact-Us
+                            <router-link to="/contact_us" active-class="active" exact-active-class="active">
+                              <font-awesome-icon class='icon' icon="fa-solid fa-envelope" />
+                              <span class="menu-text">Contact-Us</span>
                             </router-link>
                           </a>
                       </li>
                       <li class="nav-item custom-header-li" v-if="isAuthenticated">
                         <a href="">
-                          <router-link to="/matching_goodworks">
+                          <router-link to="/matching_goodworks" active-class="active" exact-active-class="active">
                             <font-awesome-icon class='icon' icon="fa-solid fa-briefcase" />
-                            Find GoodWorks
+                            <span class="menu-text">Find GoodWorks</span>
                           </router-link>
 
                         </a>
                       </li>
                     <li class="nav-item custom-header-li" v-if="isAuthenticated">
                       <a href="">
-                        <router-link to="/matching_goodfriends">
+                        <router-link to="/matching_goodfriends" active-class="active" exact-active-class="active">
                           <font-awesome-icon class='icon' icon="fa-solid fa-handshake" />
-                          Find GoodFriends
+                          <span class="menu-text">Find GoodFriends</span>
                         </router-link>
 
                       </a>
                     </li>
                       <li class="nav-item custom-header-li" v-if="isAuthenticated">
                         <a href="">
-                          <router-link to="/" @click="Logout">
+                          <router-link to="/" @click="Logout" active-class="active" exact-active-class="active">
                             <font-awesome-icon class='icon' icon="fa-solid fa-sign-out" />
-                            Log out
+                            <span class="menu-text">Log Out</span>
                           </router-link>
                         </a>
                       </li>
                       <li class="nav-item custom-header-li" v-if="isAuthenticated">
                         <a href="">
-                          <router-link to="/my_profile">
-                            <font-awesome-icon icon="fa-solid fa-user" />
-                            Profile
+                          <router-link to="/my_profile" active-class="active" exact-active-class="active">
+                            <font-awesome-icon class='icon' icon="fa-solid fa-user" />
+                            <span class="menu-text">Profile</span>
                           </router-link>
                             
                         </a>
@@ -98,6 +99,24 @@ export default {
 
       hamburger.classList.toggle('active');
       navMenu.classList.toggle('active');
+
+      const menuLinks = document.querySelectorAll('.nav-menu a');
+      menuLinks.forEach(link => {
+      link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      navMenu.classList.remove('active'); 
+
+
+    });
+  });
+
+  window.addEventListener('click', (event) => {
+    if (!navMenu.contains(event.target) && !hamburger.contains(event.target)) {
+      hamburger.classList.remove('active');
+      navMenu.classList.remove('active');
+    }
+  });
+
     },
     Logout() {
       Logout()
@@ -115,7 +134,19 @@ padding: 0;
 margin: 0;
 box-sizing: border-box;
 }
+.nav-item a.active{
+  color: #F9680A;
+  
+}
+/*
+.menu-text {
+  display: none;
+}
+.icon:hover + .menu-text {
+  display: inline-block;
+}
 
+*/
 header {
  position:sticky;
  top: 0px;
@@ -125,6 +156,7 @@ header {
 
 .icon {
   margin-right: 3px;
+
 }
 
 .custom-header-li {
@@ -150,10 +182,10 @@ padding-right: 1rem;
 }
 
 .nav-menu {
-display: flex;
+display: none;
 justify-content: space-between;
 align-items: center;
-gap: 60px;
+gap: 150px;
 }
 
 .nav-branding {
@@ -173,7 +205,7 @@ color: #080808;
 
 
 .hamburger {
-display: none;
+display: block;
 cursor: pointer;
 }
 
@@ -187,7 +219,22 @@ transition: all 0.3s ease-in-out;
 background-color: #F5EAE7;
 }
 
-@media(max-width:1300px) {
+
+@media(max-width:900px) {
+
+
+.nav-menu {
+  position: fixed;
+  width: 40%;
+  
+}
+
+
+
+}
+
+
+
 .hamburger {
   display: block;
 }
@@ -208,7 +255,7 @@ background-color: #F5EAE7;
   position: fixed;
   display: none;
   top: 70px;
-  width: 50%;
+  width: 25%;
   flex-direction: column;
   background-color: #2EAD84;
   text-align: left;
@@ -223,7 +270,10 @@ background-color: #F5EAE7;
 .nav-menu.active {
   display: block;
 }
-}
+
+
+
+
 
 
 </style>
