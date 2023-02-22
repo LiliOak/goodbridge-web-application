@@ -5,6 +5,8 @@ import pytz
 from django.contrib.auth.models import (
     BaseUserManager, AbstractBaseUser, PermissionsMixin
 )
+import os
+from django.conf import settings
 
 
 class CustomUserManager(BaseUserManager):
@@ -98,6 +100,7 @@ class User(models.Model):
     time_diff_tolerance = models.TimeField(auto_now=False, null=True, auto_now_add=False, help_text="The allowable matching time difference")
     values = models.ManyToManyField(SocialValue)
     bio = models.TextField(blank=True, default=None, null=True)
+    picture = models.ImageField(default=os.path.join(settings.MEDIA_ROOT, 'profile_pics', 'default.jpg'))
 
     def __str__(self):
         return f"{self.firstname} {self.surname}"

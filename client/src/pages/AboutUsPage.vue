@@ -38,9 +38,9 @@
     data(){
         return{
             images: [
-            require('@/assets/Pictures/4.jpg'),
-            require('@/assets/Pictures/2.jpg'),
-            require('@/assets/Pictures/6.jpg')
+            require('@/assets/template_pictures/4.jpg'),
+            require('@/assets/template_pictures/2.jpg'),
+            require('@/assets/template_pictures/6.jpg')
           ],
           currentIndex:0
 
