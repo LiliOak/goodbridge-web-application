@@ -20,7 +20,6 @@ urlpatterns = [
     path('update_user/', UpdateUserView.as_view(), name="update_user"),
 
     path('retrieve_user_picture/', RetrieveUserPicture.as_view(), name='retrieve_user_picture'),
-    #path('update-profile-picture/', upload_image, name='update_profile_pic'),
 
     path('goodworks/retrieve_works/', Goodworks.as_view(), name='retrieve_work_matches'),
     path('goodworks/change_workmatch_status/', DecideWorkMatch.as_view(), name='change_workmatch_status'),

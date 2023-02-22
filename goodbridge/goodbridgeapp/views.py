@@ -11,7 +11,9 @@ import json
 import pytz
 from django.db.models import Q
 from PIL import Image
-
+import base64
+from django.core.files.base import ContentFile
+from django.views.decorators.csrf import csrf_exempt
 
 
 class RegisterView(APIView):
@@ -69,8 +71,8 @@ class RetrieveUserView(APIView):
 
 
 class UpdateUserView(APIView):
+    @csrf_exempt
     def post(self, request):
-
         request.data['location'] = request.data.get("location").replace(" ", "_").upper()
         user_email = request.data.get("email")
         custom_user = CustomUser.objects.get(email=user_email)
@@ -79,6 +81,14 @@ class UpdateUserView(APIView):
         serializer = UserUpdateSerializer(user, data=request.data, partial=True, context={'request': request})
         serializer.is_valid(raise_exception=True)
         serializer.save()
+
+        image_data = request.data.get('image')
+        if image_data is not None:
+            image_data = base64.b64decode(image_data.split(",")[1])
+            if "default" not in user.picture.path:
+                os.remove(user.picture.path)
+            image_name = os.path.join("profile_pics", str(user.pk) + ".jpg")
+            user.picture.save(image_name, ContentFile(image_data))
 
         return Response(data=serializer.data, status=status.HTTP_200_OK)
 
