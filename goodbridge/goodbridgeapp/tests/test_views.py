@@ -45,19 +45,36 @@ class RegisterUserInfoViewTests(APITestCase):
 
         populate()
         # create custom user
-        form_data_valid = {'email': 'email@example.com',
+        custom_user_form_data = {'email': 'email@example.com',
                 'password': 'scotland123!',
                 'password2': 'scotland123!'}
-        self.client.post('/api/register/', form_data_valid)
+        self.client.post('/api/register/', custom_user_form_data, format='json')
 
-        self.form_data  = {'firstname': 'John',
-                     'surname': 'Doe',
-                     'location': 'EUROPE',
-                     'timezone': 'Europe/Amsterdam',
-                     'email': 'email@example.com',
-                     'values': ["Sexual Health", "Mental Health", "Disability Right"]}
+        self.form_data_valid = {'firstname': 'John',
+                                'surname': 'Doe',
+                                'location': 'EUROPE',
+                                'timezone': 'Europe/Amsterdam',
+                                'email': 'email@example.com',
+                                'values': ["Sexual Health", "Mental Health", "Disability Right"]}
+        
+        self.form_data_empty = {'firstname': ''}
+
+        self.form_data_invalid_email = {'firstname': 'John',
+                                'surname': 'Doe',
+                                'location': 'EUROPE',
+                                'timezone': 'Europe/Amsterdam',
+                                'email': 'email@example',
+                                'values': ["Sexual Health", "Mental Health", "Disability Right"]}
 
     def test_user_info_valid(self):
-
-        response = self.client.post('/api/userinfo/', self.form_data)
+        response = self.client.post('/api/userinfo/', self.form_data_valid, format='json')
         self.assertEqual(200, response.status_code)
+
+    def test_user_info_empty(self):
+        response = self.client.post('/api/userinfo/', self.form_data_empty, format='json')
+        self.assertEqual(400, response.status_code)
+
+    def test_user_info_invalid_email(self):
+        response = self.client.post('/api/userinfo/', self.form_data_invalid_email, format='json')
+        self.assertEqual(400, response.status_code)
+
