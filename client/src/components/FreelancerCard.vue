@@ -24,7 +24,7 @@
         </a>
         <p>Timezone: {{freelancer_context_dict.timezone}}</p>
         <p>Location: {{freelancer_context_dict.location}}</p>
-        <p>Type of work: {{freelancer_context_dict.jobs.join(', ')}}</p>
+        <p>Type of work: {{freelancer_context_dict.job}}</p>
         <p> Freelancer values: {{freelancer_context_dict.values.join(', ')}}</p>
         <button type="button" title="Accept" id="accept_button" @click="acceptMatch" class="button_for_buttoning"><font-awesome-icon icon="fa-solid fa-check" /></button>
         <button type="button" title="Maybe" id="maybe_button" @click="maybeMatch" class="button_for_buttoning"><font-awesome-icon icon="fa-solid fa-question" /></button>

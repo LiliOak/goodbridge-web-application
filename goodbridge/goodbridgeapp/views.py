@@ -443,7 +443,7 @@ class Goodworks(APIView):
         if role == "freelancer":
             job_context_dict = {
                 'title': workpost.title,
-                'jobs': job,
+                'jobs': job.user_job_name,
                 'description': workpost.description,
                 'hourly_rate': workpost.hourly_rate,
                 'location': workpost.location.location,
@@ -460,7 +460,7 @@ class Goodworks(APIView):
                 'freelancer': workmatch.freelancer.user.firstname + ' ' + workmatch.freelancer.user.surname,
                 'timezone': str(user.timezone),
                 'location': user.location.location,
-                'jobs': job,
+                'jobs': job.user_job_name,
                 'values': freelancer_values,
                 'user_id': user.pk,
                 'job_id': workpost.pk,
