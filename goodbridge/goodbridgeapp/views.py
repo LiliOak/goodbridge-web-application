@@ -79,8 +79,9 @@ def matchWithFreelancers(request, user, SKILL_MARGIN, PAY_RATE_MARGIN):
     could_haves = [get_object_or_404(Skill, skill_name=cds, user_job__user_job_name__in=jobs).id for cds in job_skills_could_haves]
 
     outsourcer_company = request.data.get('company')
-    outsourcer = Outsourcer.objects.get_or_create(user=user, company=outsourcer_company)[0]
-
+    outsourcer = Outsourcer.objects.get_or_create(user=user)[0]
+    outsourcer.company = outsourcer_company
+    outsourcer.save()
     values_strings = request.data.get('values')
     values = [get_object_or_404(SocialValue, social_value_name=vs).id for vs in values_strings]
 
