@@ -19,7 +19,7 @@
             <option>Asia</option>
             <option>North America</option>
             <option>South America</option>
-            <option>Australia</option>
+            <option>Antarctica</option>
             <option>Africa</option>
             <option>Oceania</option>
           </select><br>
@@ -82,8 +82,8 @@ import Multiselect from 'vue-multiselect';
           },
           async submitForm() {
             let email = null
-            if (localStorage.getItem("email")){
-              email = localStorage.getItem("email")
+            if (sessionStorage.getItem("email")){
+              email = sessionStorage.getItem("email")
             }
             const formData = {
               firstname: this.firstname,
@@ -95,7 +95,7 @@ import Multiselect from 'vue-multiselect';
             }
             axios.post("/api/userinfo/", formData)
               .then(() => {
-                localStorage.setItem("isAuthenticated", JSON.parse('true'))
+                sessionStorage.setItem("isAuthenticated", JSON.parse('true'))
                 this.$router.push('/landing_page')
               })
               .catch(error => {

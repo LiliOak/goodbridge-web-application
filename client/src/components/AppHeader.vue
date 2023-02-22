@@ -89,7 +89,7 @@ import {Logout} from "@/lib";
 export default {
   data() {
     return {
-      isAuthenticated: localStorage.getItem("isAuthenticated"),
+      isAuthenticated: sessionStorage.getItem("isAuthenticated"),
     }
   },
   methods: {

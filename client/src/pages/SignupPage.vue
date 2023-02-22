@@ -51,7 +51,7 @@ import GoBackButton from '@/components/GoBackButton';
     watch: {
       email: {
         handler() {
-          localStorage.setItem('email',this.email)
+          sessionStorage.setItem('email',this.email)
         },
         deep: true
       }
@@ -59,8 +59,8 @@ import GoBackButton from '@/components/GoBackButton';
     methods: {
       async submitForm() {
         axios.defaults.headers.common['Authorization'] = ''
-        localStorage.removeItem("access")
-        localStorage.removeItem("refresh")
+        sessionStorage.removeItem("access")
+        sessionStorage.removeItem("refresh")
         const formData = {
           email: this.email,
           password: this.password,
@@ -87,7 +87,7 @@ import GoBackButton from '@/components/GoBackButton';
       },
       async logIn() {
         axios.defaults.headers.common['Authorization'] = ''
-        localStorage.removeItem("access")
+        sessionStorage.removeItem("access")
 
         const formData = {
             email: this.email,

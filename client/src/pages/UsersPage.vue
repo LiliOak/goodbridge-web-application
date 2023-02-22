@@ -1,40 +1,49 @@
 <template>
-      <div class="row top-row">
-        <GoBackButton />
-      </div>
-    <body>
-    </body>
-    <CreateUsers />
-    <GetUsers />
+  <body>
+    <form @submit.prevent="submitData">
+          <input type="submit" value="submit">
+    </form>
+  </body>
 </template>
 
-<script setup>
-import GetUsers from '@/components/GetUsers';
-import CreateUsers from "@/components/CreateUsers";
-import GoBackButton from '@/components/GoBackButton';
-</script>
+<script>
+  import axios from "axios";
+  export default {
+    data() {
+          return {
+              email: '', //location, values
+          }
+      },
+    methods: {
+      async submitData() {
+        this.email = localStorage.getItem("email");
 
-<style scoped>
-  body {
-    margin: 0px;
-    padding: 0px;
+        const formData = {
+          email: this.email,
+          // hourly_rate: 1.00,
+          // skills: [30, 1, 2],
+          // job: 'Photography',
+          tdf: '02:00:00',
+          title: 'On the hunt for a UI designer',
+          description: 'It is the perfect opportunity to work for us',
+          location: 'Europe',
+          jobs: ['Animation', 'Photography'],
+          must_have_skills: [30],
+          could_have_skills: [1, 2, 3, 4],
+          company: 'Morgan Stanley',
+          values: [13],
+          hourly_rate: 1,
+        }
+
+        await axios.post('api/algorithm/?type=outsourcer', formData)
+            .then(response => {
+              console.log(response);
+            })
+            .catch(errors => {
+              console.log(errors);
+            })
+      }
+    }
+
   }
-  .hello{
-    display: flex;
-    height: 1200px;
-  }
-  h1, h2 {
-    font-weight: normal;
-  }
-  ul {
-    list-style-type: none;
-    padding: 0;
-  }
-  li {
-    display: inline-block;
-    margin: 0 10px;
-  }
-  a {
-    color: #42b983;
-  }
-  </style>
+</script>
