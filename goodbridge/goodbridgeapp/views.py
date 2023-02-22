@@ -152,6 +152,7 @@ class Goodworks(APIView):
 
         return Response(job_context_dict)
 
+
 class DecideWorkMatch(APIView):
 
     def post(self, request):

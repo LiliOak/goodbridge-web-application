@@ -1,7 +1,11 @@
 <template>
     <div class="container">
+
       <div class="box">
         <h1>My Profile</h1>
+
+        <img class="profile_picture" id="here_goes_the_fucking_image">
+
         <table>
           <tr>
             <td class="label">Firstname</td>
@@ -75,27 +79,34 @@
 </style>
 
 <script>
-  import {GetUser, fixLocation} from '@/lib'
+  import {GetUser, fixLocation, GetUserPicture} from '@/lib'
   export default {
     data() {
           return {
-              user: ''
+              user: '',
           }
       },
       methods: {
         async displayUser(){
-          this.user_email = localStorage.getItem("email");
           GetUser(this.user_email).then(response => {
               this.user = response;
-
               this.user.location = fixLocation(this.user.location);
               let regex_pattern = /\[|\]|'/g;
               this.user.values = this.user.values.replaceAll(regex_pattern, '');
           })
         },
+        async displayImage() {
+          GetUserPicture(this.user_email).then(response => {
+            document.getElementById("here_goes_the_fucking_image").src = response;
+            }
+          )
+        }
       },
+
       created(){
+        this.user_email = localStorage.getItem("email");
         this.displayUser();
+        this.displayImage();
       }
   }
 </script>

@@ -6,7 +6,7 @@
 
             <div>
               <img id="here_goes_the_fucking_image" alt="Profile Picture" @mouseover="showChangePfpOverlay" @mouseleave="hideChangePfpOverlay" @click="showFileInput">
-              <input style="display: none" type="file" ref="fileInput" @change="uploadImage">
+              <input style="display: none" type="file" ref="fileInput" @change="uploadImage" accept=".png,.jpg,.gif,.jpeg">
               <label class="profile-pic-upload">Click to change</label>
             </div>
             <p></p>

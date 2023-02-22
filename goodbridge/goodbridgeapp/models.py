@@ -6,6 +6,9 @@ from django.contrib.auth.models import (
     BaseUserManager, AbstractBaseUser, PermissionsMixin
 )
 from django.contrib.auth.hashers import make_password
+from uuid import uuid4
+import os
+from django.conf import settings
 
 
 class CustomUserManager(BaseUserManager):
@@ -96,11 +99,14 @@ class User(models.Model):
     surname = models.CharField(max_length=128)
     location = models.ForeignKey(Location, on_delete=models.CASCADE)
     timezone = TimeZoneField(default='UTC', choices=[(tz, tz) for tz in pytz.all_timezones])
-    time_diff_tolerance = models.TimeField(auto_now=False, null=True, auto_now_add=False, help_text="The allowable matching time difference")
+    time_diff_tolerance = models.TimeField(auto_now=False, null=True, auto_now_add=False,
+                                           help_text="The allowable matching time difference")
     values = models.ManyToManyField(SocialValue)
 
     def __str__(self):
         return f"{self.firstname} {self.surname}"
+
+    picture = models.ImageField(default=os.path.join(settings.MEDIA_ROOT, 'profile_pics', 'default.jpg'))
 
 
 class Freelancer(models.Model):
