@@ -41,7 +41,7 @@ export async function GetUser(email) {
 
 export async function GetUserPicture(email) {
     const response = await axios.get("/api/retrieve_user_picture/", {params: {'email': email}});
-    return response.request.responseURL //do not question the ways of the lord
+    return response.request.responseURL
 
 }
 

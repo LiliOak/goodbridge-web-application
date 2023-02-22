@@ -5,9 +5,9 @@
             <h1>Edit Profile</h1>
 
             <div>
-              <img id="here_goes_the_fucking_image" alt="Profile Picture" @mouseover="showChangePfpOverlay" @mouseleave="hideChangePfpOverlay" @click="showFileInput">
+              <img id="here_goes_the_image" alt="Profile Picture" >
               <input style="display: none" type="file" ref="fileInput" @change="uploadImage" accept=".png,.jpg,.gif,.jpeg">
-              <label class="profile-pic-upload">Click to change</label>
+              <label class="profile-pic-upload" @mouseover="showChangePfpOverlay" @mouseleave="hideChangePfpOverlay" @click="showFileInput">Click to change</label>
             </div>
             <p></p>
 
@@ -132,16 +132,16 @@ import Multiselect from 'vue-multiselect';
         },
         async displayImage() {
             GetUserPicture(this.user_email).then(response => {
-                  document.getElementById("here_goes_the_fucking_image").src = response;
+                  document.getElementById("here_goes_the_image").src = response;
                 }
             )
           },
         showChangePfpOverlay() {
-          document.getElementById("here_goes_the_fucking_image").style = "filter: brightness(50%)";
+          document.getElementById("here_goes_the_image").style = "filter: brightness(50%)";
           document.getElementsByClassName("profile-pic-upload")[0].style = "visibility: visible";
         },
         hideChangePfpOverlay() {
-          document.getElementById("here_goes_the_fucking_image").style = "filter: brightness(100%)";
+          document.getElementById("here_goes_the_image").style = "filter: brightness(100%)";
           document.getElementsByClassName("profile-pic-upload")[0].style = "visibility: hidden";
         },
         showFileInput() {
@@ -155,7 +155,7 @@ import Multiselect from 'vue-multiselect';
           reader.readAsDataURL(file);
           reader.onload = () => {
             this.image = reader.result;
-            document.getElementById("here_goes_the_fucking_image").src = this.image;
+            document.getElementById("here_goes_the_image").src = this.image;
           }
         }
       },
@@ -170,9 +170,9 @@ import Multiselect from 'vue-multiselect';
 <style src="vue-multiselect/dist/vue-multiselect.css"></style>
 <style scoped>
 
-.profile-pic-upload { /*only works as a class for some reason ???*/
+.profile-pic-upload {
   position: absolute;
-  top: 53%; /*the magical centre*/
+  top: 53%; /*the perceived centre*/
   left: 50%;
   transform: translate(-50%, -50%);
   color: white;

@@ -3,7 +3,7 @@
       <div class="box">
         <h1>My Profile</h1>
 
-        <img class="profile_picture" id="here_goes_the_fucking_image">
+        <img class="profile_picture" id="here_goes_the_image">
 
         <table>
           <tr>
@@ -104,7 +104,7 @@
         },
         async displayImage() {
           GetUserPicture(this.user_email).then(response => {
-            document.getElementById("here_goes_the_fucking_image").src = response;
+            document.getElementById("here_goes_the_image").src = response;
             }
           )
         },
