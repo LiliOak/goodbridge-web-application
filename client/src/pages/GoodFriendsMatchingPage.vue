@@ -31,7 +31,7 @@
 </style>
 
 <script>
-import {GetFriendMatches, AcceptFriendMatch, RejectFriendMatch} from "@/lib";
+import {GetFriendMatches, AcceptFriendMatch, RejectFriendMatch, fixLocation} from "@/lib";
 export default {
   data() {
     return {
