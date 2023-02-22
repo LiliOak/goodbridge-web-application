@@ -99,6 +99,15 @@ export default {
 
       hamburger.classList.toggle('active');
       navMenu.classList.toggle('active');
+
+      const menuLinks = document.querySelectorAll('.nav-menu a');
+      menuLinks.forEach(link => {
+      link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      navMenu.classList.remove('active');
+    });
+  });
+
     },
     Logout() {
       Logout()
