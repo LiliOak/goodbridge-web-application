@@ -676,11 +676,7 @@ class GetFreelancerAndOutsourcerIfExists(APIView):
                                    'work_types': [str(job) for job in freelancer_dict['work_types']],
                                    'skills': [str(skill) for skill in skills]}
             
-            response['freelancer'] = freelancer_response
-            response['time_diff_tolerance'] = freelancer.time_diff_tolerance
-            response['freelancer_hourly_rate'] = freelancer_dict['hourly_rate']
-            response['freelancer_work_types'] = [str(job) for job in freelancer_dict['work_types']]
-            response['freelancer_skills'] = [str(skill) for skill in skills]
+            response = {'freelancer': freelancer_response}
         except Freelancer.DoesNotExist:
             response['isFreelancer'] = 0
             
@@ -689,8 +685,6 @@ class GetFreelancerAndOutsourcerIfExists(APIView):
             response['isOutsourcer'] = 1
             response['outsourcer'] = model_to_dict(outsourcer)
             job_posts = JobPost.objects.filter(outsourcer=outsourcer)
-            # good: id, title, hourly_rate, description
-            # needs amended: location, time_diff_tolerance, job_types, social_values
                 
             job_post_dict = {job.id: model_to_dict(job, fields=('id', 'title', 'hourly_rate', 'description')) for job in job_posts}
             for id, job_dict in job_post_dict.items():
