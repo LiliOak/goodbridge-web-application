@@ -670,11 +670,16 @@ class GetFreelancerAndOutsourcerIfExists(APIView):
             freelancer = Freelancer.objects.get(user=user)
             response['isFreelancer'] = 1
             freelancer_dict = model_to_dict(freelancer)
+            skills = FreelancerSkillSet.objects.filter(freelancer=freelancer)
+            freelancer_response = {'time_diff_tolerance': freelancer.time_diff_tolerance,
+                                   'hourly_rate': freelancer_dict['hourly_rate'],
+                                   'work_types': [str(job) for job in freelancer_dict['work_types']],
+                                   'skills': [str(skill) for skill in skills]}
+            
+            response['freelancer'] = freelancer_response
             response['time_diff_tolerance'] = freelancer.time_diff_tolerance
             response['freelancer_hourly_rate'] = freelancer_dict['hourly_rate']
             response['freelancer_work_types'] = [str(job) for job in freelancer_dict['work_types']]
-
-            skills = FreelancerSkillSet.objects.filter(freelancer=freelancer)
             response['freelancer_skills'] = [str(skill) for skill in skills]
         except Freelancer.DoesNotExist:
             response['isFreelancer'] = 0

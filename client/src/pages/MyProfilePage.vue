@@ -43,19 +43,19 @@
         <table>
           <tr>
             <td class="label">Time Diff Tolerance</td>
-            <td> {{ this.time_diff_tolerance }}</td>
+            <td> {{ this.freelancer.time_diff_tolerance }}</td>
           </tr>
           <tr>
             <td class="label">Hourly Rate</td>
-            <td> {{ this.freelancer_hourly_rate }}</td>
+            <td> {{ this.freelancer.hourly_rate }}</td>
           </tr>
           <tr>
             <td class="label">Work Types</td>
-            <td> {{ this.freelancer_work_types }}</td>
+            <td> {{ this.freelancer.work_types }}</td>
           </tr>
           <tr>
             <td class="label">Skills</td>
-            <td> {{ this.freelancer_skills }}</td>
+            <td> {{ this.freelancer.skills }}</td>
           </tr>
         </table>
         <div>
@@ -208,6 +208,7 @@
               freelancer_skills: [],
               outsourcer_company: '',
               job_posts: {},
+              freelancer: '',
 
           }
       },
@@ -240,10 +241,7 @@
             this.isOutsourcer = response.isOutsourcer;
 
             if (this.isFreelancer === 1) {
-              this.time_diff_tolerance = response.time_diff_tolerance.slice(0, -3);
-              this.freelancer_hourly_rate = response.freelancer_hourly_rate;
-              this.freelancer_work_types = response.freelancer_work_types.join(', ');
-              this.freelancer_skills = response.freelancer_skills.join(', ');
+              this.freelancer = response.freelancer;
             } else if (this.isOutsourcer === 1){
               this.outsourcer_company = response.outsourcer.company;
               this.job_posts = response.job_posts;
