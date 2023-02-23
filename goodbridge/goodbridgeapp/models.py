@@ -100,16 +100,21 @@ class User(models.Model):
     time_diff_tolerance = models.TimeField(auto_now=False, null=True, auto_now_add=False, help_text="The allowable matching time difference")
     values = models.ManyToManyField(SocialValue)
     bio = models.TextField(blank=True, default=None, null=True)
+    picture = models.ImageField(default=os.path.join(settings.MEDIA_ROOT, 'profile_pics', 'default.jpg'))
 
     def __str__(self):
         return f"{self.firstname} {self.surname}"
 
-    picture = models.ImageField(default=os.path.join(settings.MEDIA_ROOT, 'profile_pics', 'default.jpg'))
+class UserJob(models.Model):
+    user_job_name = models.CharField(max_length=128, unique=True)
 
-
+    def __str__(self):
+        return self.user_job_name
+    
 class Freelancer(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, unique=True)
     hourly_rate = models.CharField(max_length=8, default=None, null=True)
+    work_types = models.ManyToManyField(UserJob)
     time_diff_tolerance = models.TimeField(auto_now=False, null=True, auto_now_add=False, help_text="The allowable matching time difference")
     # cv = models.FileField(upload_to='')
 
@@ -118,14 +123,13 @@ class Outsourcer(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, unique=True)
     company = models.CharField(max_length=256, default=None)
 
-
-class UserJob(models.Model):
-    user_job_name = models.CharField(max_length=128, unique=True)
+class Skill(models.Model):
+    skill_name = models.CharField(max_length=128)
+    user_job = models.ForeignKey(UserJob, on_delete=models.CASCADE)
 
     def __str__(self):
-        return self.user_job_name
-
-
+        return self.skill_name
+    
 class JobPost(models.Model):
     outsourcer = models.ForeignKey(Outsourcer, on_delete=models.CASCADE)
     title = models.CharField(max_length=256, default="DEFAULT")
@@ -137,13 +141,6 @@ class JobPost(models.Model):
     social_values = models.ManyToManyField(SocialValue)
     time_diff_tolerance = models.TimeField(auto_now=False, null=True, auto_now_add=False, help_text="The allowable matching time difference")
 
-
-class Skill(models.Model):
-    skill_name = models.CharField(max_length=128)
-    user_job = models.ForeignKey(UserJob, on_delete=models.CASCADE)
-
-    def __str__(self):
-        return self.skill_name
 
 
 class WorkMatch(models.Model):
@@ -164,12 +161,18 @@ class FreelancerSkillSet(models.Model):
     freelancer = models.ForeignKey(Freelancer, on_delete=models.CASCADE)
     skill = models.ForeignKey(Skill, on_delete=models.CASCADE)
 
+    def __str__(self):
+        return str(self.skill)
+
 
 class OutsourcerSkillSet(models.Model):
     outsourcer = models.ForeignKey(Outsourcer, on_delete=models.CASCADE)
     job_post = models.ForeignKey(JobPost, on_delete=models.CASCADE)
     skill = models.ForeignKey(Skill, on_delete=models.CASCADE)
     required = models.BooleanField(verbose_name='Required', default=False)
+
+    def __str__(self):
+        return str(self.skill)
 
 
 # Many-to-many relationships

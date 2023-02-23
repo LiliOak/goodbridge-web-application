@@ -30,7 +30,7 @@
   
   <script>
   import Multiselect from 'vue-multiselect';
-  import {GetUser, fixLocation} from '@/lib';
+  import {GetUser, GetFreelancerAndOutsourcerIfExists} from '@/lib';
   import axios from 'axios'
 
   export default {
@@ -87,9 +87,8 @@
             this.user_email = sessionStorage.getItem("email");
             GetUser(this.user_email).then(response => {
                 let user = response;
-                this.selectedLocation = fixLocation(user.location);
-                let regex_pattern = /\[|\]|'/g;
-                this.selectedValues = user.values.replaceAll(regex_pattern, '').split(", ");
+                this.selectedLocation = user.location;
+                this.selectedValues = user.values.split(", ");
             })
         },
         async getUserJobs(){
@@ -97,11 +96,20 @@
             this.workTypes = response.data;
           });
         },
+        async getFreelancerAndOutsourcer(){
+          await GetFreelancerAndOutsourcerIfExists(this.user_email).then(response => {
+            this.isFreelancer = response.isFreelancer;
+            if (this.isFreelancer === 1) {
+              this.selectedWork = response.freelancer_work_types;
+            }
+          });
+        }
     },
     created(){
       this.getUserJobs();
       this.getInfoData();
       this.loadUser();
+      this.getFreelancerAndOutsourcer();
     }
   }
   </script>
