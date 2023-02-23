@@ -31,6 +31,7 @@
     <script>
     import Multiselect from 'vue-multiselect';
     import axios from 'axios';
+    import {GetUser, GetFreelancerAndOutsourcerIfExists} from '@/lib';
   
     export default {
       components: { Multiselect },
@@ -47,9 +48,6 @@
         }
       },
       methods: {
-        showSkills(){
-          console.log(this.skills);
-        },
         async submitForm() {
             let email = null
             if (sessionStorage.getItem("email")){
@@ -66,11 +64,36 @@
 
              axios.post("/api/match/?type=freelancer", formData)
               .then(() => {
-                this.$router.push('/matching_goodworks')
+                if(window.history.state.back === '/my_profile'){
+                  this.$router.push('/my_profile')
+                }else{
+                  this.$router.push('/matching_goodworks')
+                }
               })
               .catch(error => {
                 console.log(error)
               })
+          },
+          async getInfoData() {
+              try {
+                const response = await axios.get('/api/infodata/');
+                let responseValues = JSON.parse(response.data.values);
+
+                Object.keys(responseValues).forEach(key => {
+                  this.importantValues.push(responseValues[key]['fields']['social_value_name'])
+                })
+
+              } catch (error) {
+                  console.log(error);
+              }
+          },
+          async loadUser(){
+            this.user_email = sessionStorage.getItem("email");
+            GetUser(this.user_email).then(response => {
+                let user = response;
+                this.selectedLocation = user.location;
+                this.selectedValues = user.values;
+            })
         },
         async onSelect(selectedFreelanceTypes) {
           await axios.post("api/get_skills/", {'selectedFreelanceTypes': selectedFreelanceTypes,}).then(response => {
@@ -95,10 +118,28 @@
           await axios.get("api/get_user_jobs/").then(response => {
             this.availableFreelanceTypes = response.data;
           });
-        }
+        },
+        async getFreelancerAndOutsourcer(){
+          await GetFreelancerAndOutsourcerIfExists(this.user_email).then(response => {
+            this.isFreelancer = response.isFreelancer;
+            if (this.isFreelancer === 1) {
+              this.selectedPayRange = response.freelancer_hourly_rate;
+              this.selectedFreelanceTypes = response.freelancer_work_types;
+              this.selectedTimeDifference = response.time_diff_tolerance.slice(0, -3);
+
+              this.selectedFreelanceTypes.forEach(freelanceType =>{
+                this.onSelect(freelanceType);
+              });
+              this.skills = response.freelancer_skills;
+            }
+          });
+        },
       },
       created(){
         this.getUserJobs();
+        this.getInfoData();
+        this.loadUser();
+        this.getFreelancerAndOutsourcer();
       }
     }
     </script>

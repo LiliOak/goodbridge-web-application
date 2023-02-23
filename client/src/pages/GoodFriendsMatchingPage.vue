@@ -40,7 +40,7 @@ export default {
   },
   methods: {
     async getData() {
-      this.user_email = localStorage.getItem("email");
+      this.user_email = sessionStorage.getItem("email");
       GetFriendMatches(this.user_email).then(response => {
         this.friend_context_dict = response;
         if (this.friend_context_dict.location){
