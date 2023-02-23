@@ -36,6 +36,10 @@ export async function Login(props, routeTo, isFilledUserInfo) {
 
 export async function GetUser(email) {
     const response = await axios.post("/api/retrieve_user/", {'email': email})
+    let user = response.data
+    user.location = fixLocation(user.location);
+    let regex_pattern = /\[|\]|'/g;
+    user.values = user.values.replaceAll(regex_pattern, '');
     return response.data
 }
 

@@ -31,7 +31,7 @@
     <script>
     import Multiselect from 'vue-multiselect';
     import axios from 'axios';
-    import {GetUser, fixLocation, GetFreelancerAndOutsourcerIfExists} from '@/lib';
+    import {GetUser, GetFreelancerAndOutsourcerIfExists} from '@/lib';
   
     export default {
       components: { Multiselect },
@@ -87,9 +87,8 @@
             this.user_email = sessionStorage.getItem("email");
             GetUser(this.user_email).then(response => {
                 let user = response;
-                this.selectedLocation = fixLocation(user.location);
-                let regex_pattern = /\[|\]|'/g;
-                this.selectedValues = user.values.replaceAll(regex_pattern, '').split(", ");
+                this.selectedLocation = user.location;
+                this.selectedValues = user.values;
             })
         },
         async onSelect(selectedFreelanceTypes) {
@@ -122,6 +121,7 @@
             if (this.isFreelancer === 1) {
               this.selectedPayRange = response.freelancer_hourly_rate;
               this.selectedFreelanceTypes = response.freelancer_work_types;
+              this.selectedTimeDifference = response.time_diff_tolerance.slice(0, -3);
 
               this.selectedFreelanceTypes.forEach(freelanceType =>{
                 this.onSelect(freelanceType);

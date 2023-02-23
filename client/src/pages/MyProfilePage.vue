@@ -216,9 +216,6 @@
           this.user_email = sessionStorage.getItem("email");
           GetUser(this.user_email).then(response => {
               this.user = response;
-              this.user.location = fixLocation(this.user.location);
-              let regex_pattern = /\[|\]|'/g;
-              this.user.values = this.user.values.replaceAll(regex_pattern, '');
           })
         },
         async displayImage() {
