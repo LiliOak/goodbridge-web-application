@@ -12,6 +12,11 @@ from django.shortcuts import get_object_or_404
 import json
 import pytz
 from django.db.models import Q
+from PIL import Image
+import base64
+from django.core.files.base import ContentFile
+from django.views.decorators.csrf import csrf_exempt
+from django.db.models import Q
 
 
 class RegisterView(APIView):
@@ -80,20 +85,48 @@ def matchWithFreelancers(request, user, SKILL_MARGIN, PAY_RATE_MARGIN):
 
     outsourcer_company = request.data.get('company')
     outsourcer = Outsourcer.objects.get_or_create(user=user, company=outsourcer_company)[0]
-
+    outsourcer.company = outsourcer_company
+    outsourcer.save()
     values_strings = request.data.get('values')
     values = [get_object_or_404(SocialValue, social_value_name=vs).id for vs in values_strings]
 
     time_diff_tolerance = timeDifferenceTolerance(request.data.get('time_difference'))
 
-    job_post = JobPost.objects.get_or_create(outsourcer=outsourcer, title=job_title, location=job_location,
-                                             hourly_rate=job_pay_range, description=job_description,
-                                             time_diff_tolerance=time_diff_tolerance)[0]
-    job_post = createJobPostValues(values, job_post)
+    id = request.data.get('id')
+    if id != '':
+        job_post = JobPost.objects.get(id=id)
+        job_post.title = job_title
+        job_post.location = job_location
+        job_post.hourly_rate = job_pay_range
+        job_post.description = job_description
+        job_post.time_diff_tolerance = time_diff_tolerance
+        job_post.job_types.set([])
+        user_job = UserJob.objects.get(user_job_name=job)
+        job_post.job_types.add(user_job)
+        job_post.social_values.set([])
+
+        for value in values:
+            job_post.social_values.add(value)
+
+        job_post.save()
+
+        job_post.outsourcer.company = outsourcer_company
+        job_post.outsourcer.save()
+
+    else:
+
+        job_post = JobPost.objects.get_or_create(outsourcer=outsourcer, title=job_title, location=job_location,
+                                                hourly_rate=job_pay_range, description=job_description,
+                                                time_diff_tolerance=time_diff_tolerance)[0]
+        job_post = createJobPostValues(values, job_post)
 
     job_object = get_object_or_404(UserJob, user_job_name=job)
     job_post.job_types.add(job_object.id)
 
+    # delete all job post skills
+    job_post_skills = OutsourcerSkillSet.objects.filter(job_post=job_post)
+    for skill in job_post_skills:
+        skill.delete()
     setOutsourcerSkillSet(job_post, must_have_skills=must_haves, could_have_skills=could_haves)
     matching_freelancers = getMatchingFreelancerIDs(job_post, PAY_RATE_MARGIN)
 
@@ -126,11 +159,21 @@ def matchWithOutsourcers(request, user, SKILL_MARGIN, PAY_RATE_MARGIN):
 
     jobs = request.data.get('freelanceTypes')
     hourly_rate = request.data.get('pay_range')  # refactor this
-
+    
     freelancer = Freelancer.objects.get_or_create(user=user)[0]
     freelancer.hourly_rate = hourly_rate
+    freelancer.work_types.set([])
     freelancer.time_diff_tolerance = timeDifferenceTolerance(request.data.get('time_difference'))
+
+    for job in jobs:
+        job_id = UserJob.objects.get(user_job_name=job)
+        freelancer.work_types.add(job_id)
     freelancer.save()
+
+    # delete all freelancer skills
+    freelancer_skills = FreelancerSkillSet.objects.filter(freelancer=freelancer)
+    for skill in freelancer_skills:
+        skill.delete()
 
     setFreelancerSkillSet(freelancer, skills)
 
@@ -396,7 +439,7 @@ class RetrieveUserView(APIView):
     def post(self, request):
         user_email = request.data.get('email')
         user = getUserData(user_email)
-        dict_user = model_to_dict(user, fields=('id', 'firstname', 'surname', 'timezone', 'location', 'values'))
+        dict_user = model_to_dict(user, fields=('id', 'firstname', 'surname', 'timezone', 'location', 'values', 'time_diff_tolerance'))
 
         dict_user['timezone'] = str(dict_user.get('timezone'))
         dict_user['location'] = Location.objects.get(id=dict_user.get('location')).location
@@ -405,25 +448,71 @@ class RetrieveUserView(APIView):
         values = [str(value) for value in dict_user.get('values')]
         dict_user['values'] = str(values)
 
+        dict_user['picture_url'] = "../" + user.picture.url[user.picture.url.find("asset")::]
+
         return Response(dict_user)
 
 
 class UpdateUserView(APIView):
+    @csrf_exempt
     def post(self, request):
         request.data['location'] = request.data.get("location").replace(" ", "_").upper()
         user_email = request.data.get("email")
+        user = getUserData(user_email)
         user = getUserData(user_email)
 
         serializer = UserUpdateSerializer(user, data=request.data, partial=True, context={'request': request})
         serializer.is_valid(raise_exception=True)
         serializer.save()
 
+        image_data = request.data.get('image')
+        if image_data is not None:
+            image_data = base64.b64decode(image_data.split(",")[1])
+            if "default" not in user.picture.path:
+                os.remove(user.picture.path)
+            image_name = os.path.join("profile_pics", str(user.pk) + ".jpg")
+            user.picture.save(image_name, ContentFile(image_data))
+
         return Response(data=serializer.data, status=status.HTTP_200_OK)
+
+
+from django.conf import settings
+from django.http import JsonResponse
+
+
+class RetrieveUserPicture(APIView):
+    def get(self, request):
+        try:
+            user_email = request.query_params['email']
+            custom_user = CustomUser.objects.get(email=user_email)
+            user = User.objects.get(user=custom_user)
+
+            with open(user.picture.path, 'rb') as f:
+                image_data = f.read()
+
+            image = Image.open(user.picture.path)
+            content_type = image.get_format_mimetype() #FOR SOME FUCKING REASON THIS IS VITAL SO DO NOT!! GET!!! RID!!!!!
+
+            return HttpResponse(image_data, content_type=content_type)
+
+
+        except ObjectDoesNotExist as e:
+            return Response(f"{e}")
+
 
 
 class Goodworks(APIView):
     def post(self, request):
         try:
+            user = getUserData(request.data.get('email'))
+            role = request.GET.get('role', None)
+            if role == "freelancer":
+                workmatch = getFreelancerJobPost(user)
+            else:
+                workmatch = getOutsourcerJobPost(user)
+
+            if not workmatch:
+                raise ObjectDoesNotExist()
             user = getUserData(request.data.get('email'))
             role = request.GET.get('role', None)
             if role == "freelancer":
@@ -477,6 +566,18 @@ def getFreelancerJobPost(user):
     except ObjectDoesNotExist:
         workmatch = WorkMatch.objects.filter(freelancer=freelancer, freelancer_confirmed=None).first()
 
+    return workmatch
+
+def getOutsourcerJobPost(user):
+    outsourcer = Outsourcer.objects.get(user=user)
+    workmatch = WorkMatch.objects.filter(outsourcer=outsourcer, outsourcer_confirmed=None).first()
+    return workmatch
+
+
+
+def getFreelancerJobPost(user):
+    freelancer = Freelancer.objects.get(user=user)
+    workmatch = WorkMatch.objects.filter(freelancer=freelancer, freelancer_confirmed=None).first()
     return workmatch
 
 def getOutsourcerJobPost(user):
@@ -580,3 +681,63 @@ class GetUserJobs(APIView):
         user_jobs_strings = [str(job) for job in user_jobs]
 
         return Response(user_jobs_strings, status=status.HTTP_200_OK)
+
+
+class GetFreelancerAndOutsourcerIfExists(APIView):
+    def post(self, request):
+        custom_user = CustomUser.objects.get(email=request.data.get('email'))
+        user = User.objects.get(user=custom_user)
+
+        response = {}
+        try:
+            freelancer = Freelancer.objects.get(user=user)
+            response['isFreelancer'] = 1
+            freelancer_dict = model_to_dict(freelancer)
+            skills = FreelancerSkillSet.objects.filter(freelancer=freelancer)
+            freelancer_response = {'time_diff_tolerance': freelancer.time_diff_tolerance,
+                                   'hourly_rate': freelancer_dict['hourly_rate'],
+                                   'work_types': [str(job) for job in freelancer_dict['work_types']],
+                                   'skills': [str(skill) for skill in skills]}
+            
+            response = {'freelancer': freelancer_response}
+        except Freelancer.DoesNotExist:
+            response['isFreelancer'] = 0
+            
+        try:
+            outsourcer = Outsourcer.objects.get(user=user)
+            response['isOutsourcer'] = 1
+            response['outsourcer'] = model_to_dict(outsourcer)
+            job_posts = JobPost.objects.filter(outsourcer=outsourcer)
+                
+            job_post_dict = {job.id: model_to_dict(job, fields=('id', 'title', 'hourly_rate', 'description')) for job in job_posts}
+            for id, job_dict in job_post_dict.items():
+                job = JobPost.objects.filter(id=id)[0]
+                job_dict['location'] = str(job.location)
+                job_dict['time_diff_tolerance'] = str(job.time_diff_tolerance)
+                job_dict['job_types'] = [str(job_type) for job_type in job.job_types.all()]
+                job_dict['social_values'] = [str(soc_value) for soc_value in job.social_values.all()]
+                job_dict['must_haves'] = [str(skill) for skill in OutsourcerSkillSet.objects.filter(outsourcer=outsourcer, job_post=job, required=True)]
+                job_dict['could_haves'] = [str(skill) for skill in OutsourcerSkillSet.objects.filter(outsourcer=outsourcer, job_post=job, required=False)]
+
+            response['job_posts'] = job_post_dict
+
+        except Outsourcer.DoesNotExist:
+            response['isOutsourcer'] = 0
+
+        return Response(response, status=status.HTTP_200_OK)
+    
+
+class GetJobPost(APIView):
+    def post(self, request):
+        job_post = JobPost.objects.filter(id=request.data.get('job_post_id'))[0]
+        outsourcer = job_post.outsourcer
+        response = {}
+        response['job_post'] = model_to_dict(job_post, fields=('title', 'hourly_rate', 'description'))
+        response['job_post']['location'] = str(job_post.location)
+        response['job_post']['time_diff_tolerance'] = str(job_post.time_diff_tolerance)
+        response['job_post']['job_types'] = [str(job_type) for job_type in job_post.job_types.all()][0]
+        response['job_post']['social_values'] = [str(soc_value) for soc_value in job_post.social_values.all()]
+        response['job_post']['must_haves'] = [str(skill) for skill in OutsourcerSkillSet.objects.filter(job_post=job_post, required=True)]
+        response['job_post']['could_haves'] = [str(skill) for skill in OutsourcerSkillSet.objects.filter(job_post=job_post, required=False)]
+        response['job_post']['outsourcers_company'] = outsourcer.company
+        return Response(response, status=status.HTTP_200_OK)

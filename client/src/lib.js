@@ -36,7 +36,17 @@ export async function Login(props, routeTo, isFilledUserInfo) {
 
 export async function GetUser(email) {
     const response = await axios.post("/api/retrieve_user/", {'email': email})
+    let user = response.data
+    user.location = fixLocation(user.location);
+    let regex_pattern = /\[|\]|'/g;
+    user.values = user.values.replaceAll(regex_pattern, '');
     return response.data
+}
+
+export async function GetUserPicture(email) {
+    const response = await axios.get("/api/retrieve_user_picture/", {params: {'email': email}});
+    return response.request.responseURL
+
 }
 
 // ------------- GOODWORKS -------------
@@ -102,6 +112,14 @@ export async function CheckUserInformation(email) {
             // do nothing as routeToUserInfo is already true
         })
     return result
+}
+
+export async function GetFreelancerAndOutsourcerIfExists(email) {
+    let response = await axios.post("/api/get_freelancer_and_outsourcer_if_exists", {'email': email})
+    response.data.freelancer.time_diff_tolerance = response.data.freelancer.time_diff_tolerance.slice(0, -3);
+    response.data.freelancer.work_types = response.data.freelancer.work_types.join(', ');
+    response.data.freelancer.skills = response.data.freelancer.skills.join(', ');
+    return response.data;
 }
 
 export function fixLocation(location){
