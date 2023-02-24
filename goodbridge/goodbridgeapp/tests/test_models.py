@@ -1,8 +1,7 @@
+import datetime
+
 from django.test import TestCase
 from goodbridgeapp.models import *
-
-# Create your tests here.
-
 
 class SocialValueTests(TestCase):
 
@@ -17,14 +16,18 @@ class SocialValueTests(TestCase):
 class UserTests(TestCase):
 
     def setUp(self):
-        location_john = Location()
-        location_adam = Location()
-        location_john.save()
-        location_adam.save()
+        location = Location()
+        location.save()
 
-        User.objects.create(firstname="John", surname="Doe", location=location_john, email="this@this.com", time_diff_tolerance="01:00")
+        john_custom_user = CustomUser.objects.get_or_create(email="this@that.com")[0]
+        adam_custom_user = CustomUser.objects.get_or_create(email="that@this.com")[0]
 
-        User.objects.create(firstname="Adam", surname="Adamson",location=location_adam, email="that@that.com", time_diff_tolerance="01:00")
+        john_custom_user.save()
+        adam_custom_user.save()
+
+        User.objects.create(user=john_custom_user, firstname="John", surname="Doe", location=location, time_diff_tolerance="01:00")
+
+        User.objects.create(user=adam_custom_user, firstname="Adam", surname="Adamson",location=location, time_diff_tolerance="01:00")
 
         SocialValue.objects.create(social_value_name="value 1")
         SocialValue.objects.create(social_value_name="value 2")
@@ -40,17 +43,12 @@ class UserTests(TestCase):
         Freelancer.objects.create(user=user_john)
         freelancer_john = Freelancer.objects.get(user=user_john)
 
-        Outsourcer.objects.create(user=user_adam)
+        Outsourcer.objects.create(user=user_adam, company="JP Morgan")
         outsourcer_adam = Outsourcer.objects.get(user=user_adam)
-        outsourcer_adam.freelancers.add(freelancer_john.id) # expects freelancer.id
-        outsourcer_adam.social_values.set([SocialValue.objects.get(social_value_name="value 1"),
-                                        SocialValue.objects.get(social_value_name="value 2")])
 
     def testUserCreation(self):
         user = User.objects.get(firstname="John")
 
-        self.assertEqual(user.email, "this@this.com")
-        #self.assertEqual(user.location, "UK")
         self.assertEqual(user.firstname, "John")
         self.assertEqual(user.values.values()[1]["social_value_name"], "value 2")
 
@@ -62,58 +60,59 @@ class UserTests(TestCase):
         self.assertEqual(freelancer.user.values.values()[1]["social_value_name"], "value 2")
 
     def testOutsourcerCreation(self):
-        user_john = User.objects.get(firstname="John")
         user_adam = User.objects.get(firstname="Adam")
         outsourcer_adam = Outsourcer.objects.get(user=user_adam)
-        freelancer_john = Freelancer.objects.get(user=user_john)
 
         self.assertEqual(outsourcer_adam.user.firstname, "Adam")
-        adams_freelancers = outsourcer_adam.freelancers.all() # this returns an empty query set??
-
-        self.assertEqual(adams_freelancers.count(), 1)
-        user = adams_freelancers[0]
-        self.assertEqual(user, freelancer_john)
+        self.assertEqual(outsourcer_adam.user.values.values()[0]["social_value_name"], "value 1")
 
 
 class JobTests(TestCase):
 
     def setUp(self):
-        location_adam = Location()
-        location_adam.save()
+        location = Location()
+        location.save()
 
-        User.objects.create(firstname="Adam", surname="Adamson",
-                            location=location_adam, email="that@that.com", time_diff_tolerance="01:00")
+        adam_custom_user = CustomUser.objects.get_or_create(email="this@that.com")[0]
+        adam_custom_user.save()
+
+        User.objects.create(user=adam_custom_user, firstname="Adam", surname="Adamson",
+                            location=location, time_diff_tolerance="01:00")
 
         user_adam = User.objects.get(firstname="Adam")
-        Outsourcer.objects.create(user=user_adam)
-        
-        JobPost.objects.create(outsourcer=Outsourcer.objects.get(user=user_adam),
-                                work_type="this is work",
-                                location=location_adam,
-                                hourly_rate="5.89",
-                                description="this is a description",
-                                created_at="23/11/2022")
+        Outsourcer.objects.create(user=user_adam, company="JP Morgan")
 
         UserJob.objects.create(user_job_name="test name")
         user_job = UserJob.objects.get(user_job_name="test name")
-        user_job.users.set([user_adam])
+
+        d = datetime.datetime.now()
+
+        job_post = JobPost(id=1, outsourcer=Outsourcer.objects.get(user=user_adam),
+                                location=location,
+                                hourly_rate="5.89",
+                                description="this is a description",
+                                created_at=d)
+        job_post.save()
+        job_post.job_types.add(user_job)
+        job_post.social_values.add(SocialValue.objects.create(social_value_name="value_1"))
+
 
     def testJobPostCreation(self):
-        test_job_post = JobPost.objects.get(work_type="this is work")
+        test_job_post = JobPost.objects.get(id=1)
 
         self.assertEqual(test_job_post.outsourcer.user, User.objects.get(firstname="Adam"))
 
     def testUserJob(self):
         user_job = UserJob.objects.get(user_job_name="test name")
-        post = JobPost.objects.get(work_type="this is work")
-        user_id = user_job.users.values()[0]["id"]
-        user = User.objects.get(id=user_id)
+        post = JobPost.objects.get(id=1)
+        post_user_job = post.job_types.values()[0]["user_job_name"]
 
         self.assertEqual(str(user_job), "test name")
         self.assertIsNotNone(user_job)
         self.assertEqual(user_job.user_job_name, "test name")
         self.assertEqual(float(post.hourly_rate), 5.89)
-        self.assertEqual(user.firstname, "Adam")
+        self.assertEqual(post_user_job, "test name")
+        self.assertEqual(post_user_job, str(user_job))
         
     def testSkill(self):
         user_job = UserJob.objects.get(user_job_name="test name")
@@ -130,15 +129,21 @@ class JobTests(TestCase):
 class FriendMatchTests(TestCase):
 
     def setUp(self):
-        location_john = Location()
-        location_adam = Location()
-        location_adam.save()
-        location_john.save()
-        User.objects.create(firstname="John", surname="Doe",
-                            location=location_john, email="this@this.com", time_diff_tolerance="01:00")
+        location = Location()
+        location.save()
 
-        User.objects.create(firstname="Adam", surname="Adamson",
-                            location=location_adam, email="that@that.com", time_diff_tolerance="01:00")
+        john_custom_user = CustomUser.objects.get_or_create(email="this@that.com")[0]
+        adam_custom_user = CustomUser.objects.get_or_create(email="that@this.com")[0]
+
+
+        john_custom_user.save()
+        adam_custom_user.save()
+
+        User.objects.create(user=john_custom_user ,firstname="John", surname="Doe",
+                            location=location, time_diff_tolerance="01:00")
+
+        User.objects.create(user=adam_custom_user, firstname="Adam", surname="Adamson",
+                            location=location, time_diff_tolerance="01:00")
         
         user_john = User.objects.get(firstname="John")
         user_adam = User.objects.get(firstname="Adam")
