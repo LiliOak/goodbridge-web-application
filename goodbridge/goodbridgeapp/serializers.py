@@ -4,7 +4,7 @@ import pytz
 from rest_framework import serializers
 from django.core import exceptions
 import django.contrib.auth.password_validation as validators
-from .models import User, Location, CustomUser, SocialValue
+from .models import User, Location, CustomUser, SocialValue, Freelancer
 from django.utils import timezone
 
 

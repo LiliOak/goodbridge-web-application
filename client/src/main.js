@@ -20,7 +20,9 @@ import {
     faArrowLeft,
     faSignOut,
     faUser,
-    faXmark, faCheck, faBriefcase
+    faXmark,
+    faCheck,
+    faBriefcase
 } from '@fortawesome/free-solid-svg-icons'
 
 /* add icons to the library */

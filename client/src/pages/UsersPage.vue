@@ -16,7 +16,7 @@
       },
     methods: {
       async submitData() {
-        this.email = localStorage.getItem("email");
+        this.email = sessionStorage.getItem("email");
 
         const formData = {
           email: this.email,
