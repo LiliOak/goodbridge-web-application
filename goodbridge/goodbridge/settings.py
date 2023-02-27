@@ -13,10 +13,8 @@ https://docs.djangoproject.com/en/4.1/ref/settings/
 from pathlib import Path
 from datetime import timedelta
 import os
-import environ
 import sys
-
-from django.core.exceptions import ImproperlyConfigured
+import environ
 
 env = environ.Env()
 environ.Env.read_env()
@@ -29,6 +27,9 @@ MEDIA_URL = '/media/'
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.1/howto/deployment/checklist/
+
+DEBUG = False
+ALLOWED_HOSTS = ['iliyankalphov.pythonanywhere.com']
 
 # Application definition
 INSTALLED_APPS = [
@@ -97,15 +98,13 @@ WSGI_APPLICATION = 'goodbridge.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.1/ref/settings/#databases
 
-CONFIG_URL = BASE_DIR.parent
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'HOST': '127.0.0.1',
-        'PORT': '3306',
-        'NAME': env('DATABASE_NAME'),
-        'USER': env('DATABASE_USER'),
-        'PASSWORD': env('DATABASE_PASS'),
+        'HOST': 'goodbridge.mysql.pythonanywhere-services.com',
+        'NAME': 'goodbridge$default',
+        'USER': 'goodbridge',
+        'PASSWORD': 'gb_mysql2023!',
         'OPTIONS': {
             'init_command': "SET sql_mode='STRICT_TRANS_TABLES'"
         }
@@ -162,7 +161,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 sys.path.append(os.path.join(BASE_DIR / 'deployment'))
 try:
-    if os.getenv('DJANGO_DEVELOPMENT') is not None:
+    if env('DJANGO_DEVELOPMENT') is not None:
         from .deployment.settings_dev import *
-except ImproperlyConfigured:
+except Exception as e:
     pass
