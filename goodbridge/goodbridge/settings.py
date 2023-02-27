@@ -13,6 +13,13 @@ https://docs.djangoproject.com/en/4.1/ref/settings/
 from pathlib import Path
 from datetime import timedelta
 import os
+import environ
+import sys
+
+from django.core.exceptions import ImproperlyConfigured
+
+env = environ.Env()
+environ.Env.read_env()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -23,16 +30,7 @@ MEDIA_URL = '/media/'
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.1/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-ux$5!n6h-$+ofy!erk2n#3bt=qd)r-bhd*bm@wqnvh7lr08cnj'
-
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
-
-ALLOWED_HOSTS = ['localhost', 'mysql', '127.0.0.1']
-
 # Application definition
-
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -105,8 +103,10 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'HOST': '127.0.0.1',
         'PORT': '3306',
+        'NAME': env('DATABASE_NAME'),
+        'USER': env('DATABASE_USER'),
+        'PASSWORD': env('DATABASE_PASS'),
         'OPTIONS': {
-            'read_default_file': str(CONFIG_URL / 'my.cnf'),
             'init_command': "SET sql_mode='STRICT_TRANS_TABLES'"
         }
     }
@@ -159,3 +159,10 @@ STATICFILES_DIRS = ['static']
 # https://docs.djangoproject.com/en/4.1/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+sys.path.append(os.path.join(BASE_DIR / 'deployment'))
+try:
+    if os.getenv('DJANGO_DEVELOPMENT') is not None:
+        from .deployment.settings_dev import *
+except ImproperlyConfigured:
+    pass
