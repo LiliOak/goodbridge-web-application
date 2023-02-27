@@ -497,7 +497,7 @@ class RetrieveUserPicture(APIView):
                 image_data = f.read()
 
             image = Image.open(user.picture.path)
-            content_type = image.get_format_mimetype() #FOR SOME FUCKING REASON THIS IS VITAL SO DO NOT!! GET!!! RID!!!!!
+            content_type = image.get_format_mimetype()
 
             return HttpResponse(image_data, content_type=content_type)
 
