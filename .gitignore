@@ -5,7 +5,6 @@
 __pycache__
 db.sqlite3
 media
-my.cnf
 
 # Backup files # 
 *.bak 
@@ -74,7 +73,7 @@ coverage.xml
 .python-version 
 
 # Environments 
-.env 
+goodbridge/goodbridge/.env
 .venv 
 env/ 
 venv/ 
