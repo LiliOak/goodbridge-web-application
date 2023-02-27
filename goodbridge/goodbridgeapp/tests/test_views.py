@@ -44,7 +44,6 @@ class RegisterUserInfoViewTests(APITestCase):
     def setUp(self):
 
         populate()
-        # create custom user
         custom_user_form_data = {'email': 'email@example.com',
                 'password': 'scotland123!',
                 'password2': 'scotland123!'}
@@ -78,3 +77,12 @@ class RegisterUserInfoViewTests(APITestCase):
         response = self.client.post('/api/userinfo/', self.form_data_invalid_email, format='json')
         self.assertEqual(400, response.status_code)
 
+# class InfoDataViewTests(APITestCase):
+
+#     def setUp(self):
+#         populate()
+
+#     def test_returns_correctly(self):
+#         response = self.client.get('/api/infodata/')
+#         print(response)
+#         print("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^")

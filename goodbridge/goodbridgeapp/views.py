@@ -31,10 +31,15 @@ class InfoData(APIView):
 
 class RegisterUserInfoView(APIView):
     def post(self, request):
-        serializer = UserCreateSerializer(data=request.data, context={'request': request})
-        serializer.is_valid(raise_exception=True)
-        serializer.save()
-        return JsonResponse(serializer.data)
+        try:
+            serializer = UserCreateSerializer(data=request.data, context={'request': request})
+            serializer.is_valid(raise_exception=True)
+            serializer.save()
+            return JsonResponse(serializer.data)
+        
+        except CustomUser.DoesNotExist:
+            return Response(status=status.HTTP_400_BAD_REQUEST)
+
 
 
 class Matching(APIView):
