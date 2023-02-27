@@ -116,6 +116,9 @@ export async function CheckUserInformation(email) {
 
 export async function GetFreelancerAndOutsourcerIfExists(email) {
     let response = await axios.post("/api/get_freelancer_and_outsourcer_if_exists", {'email': email})
+    if (response.data.isFreelancer === 0){
+        return response.data;
+    }
     response.data.freelancer.time_diff_tolerance = response.data.freelancer.time_diff_tolerance.slice(0, -3);
     response.data.freelancer.work_types = response.data.freelancer.work_types.join(', ');
     response.data.freelancer.skills = response.data.freelancer.skills.join(', ');
