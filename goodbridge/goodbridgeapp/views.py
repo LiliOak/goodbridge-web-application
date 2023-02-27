@@ -467,7 +467,7 @@ class UpdateUserView(APIView):
         serializer.save()
 
         image_data = request.data.get('image')
-        if image_data is not None:
+        if image_data is not None and image_data != '':
             image_data = base64.b64decode(image_data.split(",")[1])
             if "default" not in user.picture.path:
                 os.remove(user.picture.path)
