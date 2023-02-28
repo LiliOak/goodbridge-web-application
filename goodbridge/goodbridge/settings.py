@@ -32,7 +32,7 @@ SECRET_KEY = os.environ.get('SECRET_KEY')
 # See https://docs.djangoproject.com/en/4.1/howto/deployment/checklist/
 
 DEBUG = False
-ALLOWED_HOSTS = ['iliyankalphov.pythonanywhere.com']
+ALLOWED_HOSTS = ['goodbridge.pythonanywhere.com']
 
 # Application definition
 INSTALLED_APPS = [
