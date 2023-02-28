@@ -5,9 +5,8 @@ module.exports = defineConfig({
 
 const path = require('path');
 module.exports = {
-    publicPath: process.env.NODE_ENV === 'production' ? 'goodbridge/static/vue/src/vue/dist/' :
-        'http://localhost:8080', // Should be STATIC_URL + path/to/build
-    outputDir: path.resolve(__dirname, '../goodbridge/static/vue/src/vue/dist/'), // Output to a directory in STATICFILES_DIRS
+    publicPath: 'static/vue/', // Should be STATIC_URL + path/to/build
+    outputDir: path.resolve(__dirname, '../goodbridge/static/vue/'), // Output to a directory in STATICFILES_DIRS
     filenameHashing: false, // Django will hash file names, not webpack
     runtimeCompiler: true, // See: https://vuejs.org/v2/guide/installation.html#Runtime-Compiler-vs-Runtime-only
     devServer: {

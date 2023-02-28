@@ -25,7 +25,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 MEDIA_ROOT = os.path.join(BASE_DIR.parent, 'client', 'src', 'assets')
 MEDIA_URL = '/media/'
 
-INDEX_DIR = os.path.join(BASE_DIR, 'static', 'vue', 'src', 'vue', 'dist')
+INDEX_DIR = os.path.join(BASE_DIR, 'static', 'django', 'vue')
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.1/howto/deployment/checklist/
