@@ -14,10 +14,9 @@ from pathlib import Path
 from datetime import timedelta
 import os
 import sys
-import environ
 
-env = environ.Env()
-environ.Env.read_env()
+import dotenv
+dotenv.load_dotenv()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -26,6 +25,8 @@ MEDIA_ROOT = os.path.join(BASE_DIR.parent, 'client', 'src', 'assets')
 MEDIA_URL = '/media/'
 
 INDEX_DIR = os.path.join(BASE_DIR, 'static', 'django', 'vue')
+
+SECRET_KEY = os.environ.get('SECRET_KEY')
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.1/howto/deployment/checklist/
@@ -106,7 +107,7 @@ DATABASES = {
         'HOST': 'goodbridge.mysql.pythonanywhere-services.com',
         'NAME': 'goodbridge$default',
         'USER': 'goodbridge',
-        'PASSWORD': 'gb_mysql2023!',
+        'PASSWORD': os.environ.get('DB_PASSWORD_PROD'),
         'OPTIONS': {
             'init_command': "SET sql_mode='STRICT_TRANS_TABLES'"
         }
@@ -163,7 +164,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 sys.path.append(os.path.join(BASE_DIR / 'deployment'))
 try:
-    if env('DJANGO_DEVELOPMENT') is not None:
+    if os.environ.get('DJANGO_DEVELOPMENT') is not None:
         from .deployment.settings_dev import *
 except Exception as e:
     pass
