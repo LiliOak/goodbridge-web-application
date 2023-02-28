@@ -25,6 +25,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 MEDIA_ROOT = os.path.join(BASE_DIR.parent, 'client', 'src', 'assets')
 MEDIA_URL = '/media/'
 
+INDEX_DIR = os.path.join(BASE_DIR, 'static', 'vue', 'src', 'vue', 'dist')
+
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.1/howto/deployment/checklist/
 
@@ -79,7 +81,7 @@ ROOT_URLCONF = 'goodbridge.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [INDEX_DIR],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [

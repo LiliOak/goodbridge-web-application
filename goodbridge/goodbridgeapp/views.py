@@ -8,7 +8,7 @@ from django.core.exceptions import ObjectDoesNotExist
 from .serializers import UserGetSerializer, UserCreateSerializer, UserAuthSerializer, UserUpdateSerializer
 from .models import *
 from django.core import serializers
-from django.shortcuts import get_object_or_404
+from django.shortcuts import get_object_or_404, render
 import json
 import pytz
 from django.db.models import Q
@@ -17,6 +17,10 @@ import base64
 from django.core.files.base import ContentFile
 from django.views.decorators.csrf import csrf_exempt
 from django.db.models import Q
+
+
+def index(request):
+    return render(request, template_name='index.html')
 
 
 class RegisterView(APIView):
@@ -430,10 +434,6 @@ class CheckUserInfoFilled(APIView):
         custom_user = CustomUser.objects.get(email=user_email)
         isUserInfoFilled = custom_user.is_userinfo_filled
         return Response({'isUserInfoFilled': isUserInfoFilled})
-
-
-def index(request):
-    return HttpResponse("Hey there stranger!")
 
 
 class RetrieveUserView(APIView):
