@@ -28,5 +28,5 @@ import {
 /* add icons to the library */
 library.add(faHouse, faHandshake, faCircleInfo, faQuestion, faEnvelope, faArrowLeft, faSignOut, faUser, faCheck, faXmark, faBriefcase)
 
-axios.defaults.baseURL = "http://127.0.0.1:8000"
+axios.defaults.baseURL = process.env.VUE_APP_BASE_URL
 createApp(App).use(store).use(router, axios).component('font-awesome-icon', FontAwesomeIcon).mount('#app')
