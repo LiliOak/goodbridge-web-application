@@ -19,7 +19,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.db.models import Q
 
 
-def index(request):
+def index(request, **kwargs):
     return render(request, template_name='index.html')
 
 
