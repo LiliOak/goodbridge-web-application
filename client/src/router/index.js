@@ -30,7 +30,7 @@ function checkAuthentication(to, from, next) {
 
 async function beforeEnterHome(to, from, next) {
   const isAuthenticated = sessionStorage.getItem("isAuthenticated")
-  if (isAuthenticated) {
+  if (isAuthenticated === 'true') {
     let email = sessionStorage.getItem("email")
     if (await CheckUserInformation(email)) {
           next('/landing_page')
