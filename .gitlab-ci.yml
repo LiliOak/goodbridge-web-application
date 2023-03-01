@@ -36,7 +36,6 @@ default:
     - apt-get install -y -qq --no-install-recommends default-mysql-client
     - apt -y install python3.9 python3-pip
     - apt -y upgrade
-    - export SECRET_KEY=$SECRET_KEY
     - pip3 install -r ./goodbridge/requirements.txt
 
 django-tests:
