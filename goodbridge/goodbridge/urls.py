@@ -21,7 +21,6 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    # path('', views.index),
     re_path(r'^(?P<path>.*)$', views.index),
     path('api/', include('goodbridgeapp.urls'))
 ]
