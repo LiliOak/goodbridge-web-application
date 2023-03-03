@@ -5,7 +5,7 @@
             <h1>Edit Profile</h1>
 
             <div>
-              <img src="" id="here_goes_the_image" alt="Profile Picture" @mouseover="showChangePfpOverlay" @mouseleave="hideChangePfpOverlay" @click="showFileInput">
+              <img id="here_goes_the_image" alt="Profile Picture" @mouseover="showChangePfpOverlay" @mouseleave="hideChangePfpOverlay" @click="showFileInput">
               <input style="display: none" type="file" ref="fileInput" @change="uploadImage" accept=".png,.jpg,.gif,.jpeg">
               <label class="profile-pic-upload" @mouseover="showChangePfpOverlay" @mouseleave="hideChangePfpOverlay" @click="showFileInput">Click to change</label>
             </div>
@@ -53,12 +53,14 @@
     </div>
 </template>
 
+<script setup>
+import Multiselect from 'vue-multiselect';
+</script>
+
 <script>
   import axios from 'axios'
   import {GetUser, fixLocation, GetUserPicture} from '@/lib'
-  import Multiselect from "vue-multiselect";
   export default {
-      components: { Multiselect },
       data() {
           return {
               timezones: [''],
@@ -129,7 +131,7 @@
           })
         },
         async displayImage() {
-            await GetUserPicture(this.user_email).then(response => {
+            GetUserPicture(this.user_email).then(response => {
                   document.getElementById("here_goes_the_image").src = response;
                 }
             )
