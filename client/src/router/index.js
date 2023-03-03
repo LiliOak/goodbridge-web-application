@@ -18,8 +18,6 @@ import OutsourcerFormPage from '@/pages/OutsourcerFormPage';
 import NewsletterPage from '@/pages/NewsletterPage';
 import {CheckUserInformation} from "@/lib";
 
-import UsersPage from '@/pages/UsersPage';
-
 function checkAuthentication(to, from, next) {
   const isAuthenticated = sessionStorage.getItem("isAuthenticated")
   if (isAuthenticated) {
@@ -33,7 +31,7 @@ async function beforeEnterHome(to, from, next) {
   if (isAuthenticated === 'true') {
     let email = sessionStorage.getItem("email")
     if (await CheckUserInformation(email)) {
-          next('/landing_page')
+          next('/landing')
     }
     else {
       alert("You need to fill in your information first!")
@@ -60,11 +58,6 @@ async function beforeEnterMenuPage(to, from, next) {
 export default createRouter({
   history: createWebHistory(),
   routes: [
-      {
-      path: '/test',
-      name: 'UsersPage',
-      component: UsersPage,
-    },
     {
       path: '/',
       name: 'MainPage',
@@ -92,68 +85,68 @@ export default createRouter({
       component: UserInfoPage,
     },
     {
-      path: '/landing_page',
+      path: '/landing',
       name: 'LandingPage',
       component: LandingPage,
       beforeEnter: checkAuthentication,
     },
     {
-      path: '/goodfriends_form',
+      path: '/goodfriends-form',
       name: 'GoodFriendsFormPage',
       component: GoodFriendsFormPage,
       beforeEnter: checkAuthentication,
     },
     {
-      path: '/freelancer_form',
+      path: '/freelancer-form',
       name: 'FreelancerFormPage',
       component: FreelancerFormPage,
       beforeEnter: checkAuthentication,
     },
     {
-      path: '/contact_us',
+      path: '/contact-us',
       name: 'ContactUsPage',
       component: ContactUsPage,
       beforeEnter: beforeEnterMenuPage,
     },
     {
-      path: '/Newsletter',
+      path: '/newsletter',
       name: 'NewsletterPage',
       component: NewsletterPage,
       beforeEnter: beforeEnterMenuPage,
     },
     {
-      path: '/About-Us',
+      path: '/about-us',
       name: 'AboutUsPage',
       component: AboutUsPage,
       beforeEnter: beforeEnterMenuPage,
     },
     {
-      path: '/my_profile',
+      path: '/my-profile',
       name: 'MyProfilePage',
       component: MyProfilePage,
       beforeEnter: checkAuthentication,
     },
     {
-      path: '/edit_profile',
+      path: '/edit-profile',
       name: 'EditProfilePage',
       component: EditProfilePage,
       beforeEnter: checkAuthentication,
 
     },
     {
-      path: '/matching_goodworks',
+      path: '/matching-goodworks',
       name: 'MatchingGoodWorks',
       component: GoodWorksMatchingPage,
       beforeEnter: checkAuthentication,
     },
     {
-      path: '/matching_goodfriends',
+      path: '/matching-goodfriends',
       name: 'MatchingGoodFriends',
       component: GoodFriendsMatchingPage,
       beforeEnter: checkAuthentication,
     },
     {
-      path: '/outsourcer_form',
+      path: '/outsourcer-form',
       name: 'OutsourcerFormPage',
       component: OutsourcerFormPage,
       beforeEnter: checkAuthentication,

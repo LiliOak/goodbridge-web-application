@@ -130,10 +130,10 @@
 
             axios.post("/api/match/?type=outsourcer", formData)
             .then(() => {
-              if(window.history.state.back === '/my_profile'){
-                  this.$router.push('/my_profile')
+              if(window.history.state.back === '/my-profile'){
+                  this.$router.push('/my-profile')
                 }else{
-                  this.$router.push('/matching_goodworks')
+                  this.$router.push('/matching-goodworks')
                 }
             })
             .catch(error => {
