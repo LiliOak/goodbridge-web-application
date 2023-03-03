@@ -13,7 +13,7 @@
         </router-link>
         <router-link to='/signup'>
           <button class="button" id="signup-button">
-            Sign-Up
+            Sign Up
           </button>
         </router-link>
       </div>
@@ -143,6 +143,8 @@ export default {
 #signup-button{
   right: 22%;
 }
+
+
 .bolded {
   padding-top: 3rem;
   margin-top: 0;

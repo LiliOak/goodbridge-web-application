@@ -226,14 +226,14 @@
           )
         },
         async editProfile(){
-          this.$router.push('/edit_profile');
+          this.$router.push('/edit-profile');
         },
         async redirectFreelancerForm(){
-          this.$router.push('/freelancer_form');
+          this.$router.push('/freelancer-form');
         },
         async redirectOutoutsourcerForm(job_id){
-          sessionStorage.setItem("job_id", job_id);
-          this.$router.push('/outsourcer_form');
+          sessionStorage.setItem("job-id", job_id);
+          this.$router.push('/outsourcer-form');
         },
         async getFreelancerAndOutsourcer(){
           await GetFreelancerAndOutsourcerIfExists(this.user_email).then(response => {
