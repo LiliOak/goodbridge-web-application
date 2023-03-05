@@ -21,27 +21,19 @@
               <input type="text" id="surname" name="surname" v-model="surname">
               <br>
 
-              <label for="location">Choose your location:</label>
-              <select v-model="selectedLocation">
-                <option disabled value="" id="location">Please select one</option>
-                <option v-for="loc in this.locations" v-bind:key="loc">
-                  {{ loc }}
-                </option>
-              </select>
-              <br>
+              <div class="option" id="location">
+                <label for="location">Choose your location:</label>
+                <multiselect class='multi' v-model="selectedLocation" :options="this.locations" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Specify a location"></multiselect>
+              </div>
 
-              <label for="timezone">Choose your timezone:</label>
-              <select v-model="timezone">
-                <option disabled value="" id="timezone">Please select one</option>
-                <option v-for="tz in timezones" v-bind:key="tz">
-                  {{ tz }}
-                </option>
-              </select>
+              <div class="option" id="timezone">
+                <label for="timezone">Choose your timezone:</label>
+                <multiselect class='multi' v-model="timezone" :options="this.timezones" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Specify a location"></multiselect>
+              </div>
 
-              <div class="values">
+              <div class="option">
                 <label>Choose your values:</label>
-                <p></p>
-                <multiselect v-model="this.values" min="2" max="6" :options=this.values_available :multiple="true" :close-on-select="false" placeholder="Choose your values">
+                <multiselect class='multi' v-model="this.values" min="2" max="6" :options=this.values_available :multiple="true" :close-on-select="false" placeholder="Choose your values">
                 </multiselect>
               </div>
 
@@ -53,14 +45,12 @@
     </div>
 </template>
 
-<script setup>
-import Multiselect from 'vue-multiselect';
-</script>
-
 <script>
   import axios from 'axios'
   import {GetUser, fixLocation, GetUserPicture} from '@/lib'
+  import Multiselect from 'vue-multiselect';
   export default {
+    components: {Multiselect},
       data() {
           return {
               timezones: [''],
@@ -125,7 +115,7 @@ import Multiselect from 'vue-multiselect';
               this.selectedLocation = this.user.location;
               this.timezone = this.user.timezone;
               this.values = this.user.values;
-
+              console.log(this.values)
               let regex_pattern = /\[|\]|'/g;
               this.values = this.values.replaceAll(regex_pattern, '').split(", ");
           })
@@ -218,4 +208,13 @@ input[type="submit"] {
   color: white;
 }
 
+.multi {
+  width: 50%;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 10px;
+}
+.option {
+  margin-top: 10px;
+}
 </style>
