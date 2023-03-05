@@ -99,7 +99,7 @@
             }
              axios.post("/api/update_user/", formData)
               .then(() => {
-                this.$router.push('/my_profile')
+                this.$router.push('/my-profile')
               })
               .catch(error => {
                 console.log(error)

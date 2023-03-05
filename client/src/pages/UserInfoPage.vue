@@ -96,7 +96,7 @@ import Multiselect from 'vue-multiselect';
             axios.post("/api/userinfo/", formData)
               .then(() => {
                 sessionStorage.setItem("isAuthenticated", JSON.parse('true'))
-                this.$router.push('/landing_page')
+                this.$router.push('/landing')
               })
               .catch(error => {
                 console.log(error)

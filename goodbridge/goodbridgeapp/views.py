@@ -40,10 +40,15 @@ class InfoData(APIView):
 
 class RegisterUserInfoView(APIView):
     def post(self, request):
-        serializer = UserCreateSerializer(data=request.data, context={'request': request})
-        serializer.is_valid(raise_exception=True)
-        serializer.save()
-        return JsonResponse(serializer.data)
+        try:
+            serializer = UserCreateSerializer(data=request.data, context={'request': request})
+            serializer.is_valid(raise_exception=True)
+            serializer.save()
+            return JsonResponse(serializer.data)
+        
+        except CustomUser.DoesNotExist:
+            return Response(status=status.HTTP_400_BAD_REQUEST)
+
 
 
 class Matching(APIView):
@@ -76,7 +81,6 @@ def createJobPostValues(values, job_post):
 def matchWithFreelancers(request, user, SKILL_MARGIN, PAY_RATE_MARGIN):
     job_title = request.data.get('title')
     job_description = request.data.get('description')
-
     job_location = request.data.get('location').upper().replace(' ', '_')
     job_location = get_object_or_404(Location, location=job_location)
     job_pay_range = request.data.get('pay_range')
@@ -514,15 +518,6 @@ class Goodworks(APIView):
 
             if not workmatch:
                 raise ObjectDoesNotExist()
-            user = getUserData(request.data.get('email'))
-            role = request.GET.get('role', None)
-            if role == "freelancer":
-                workmatch = getFreelancerJobPost(user)
-            else:
-                workmatch = getOutsourcerJobPost(user)
-
-            if not workmatch:
-                raise ObjectDoesNotExist()
 
             workpost = workmatch.job_post
             values = [value.social_value_name for value in workpost.social_values.all()]
@@ -546,18 +541,6 @@ class Goodworks(APIView):
         }
 
         return Response(job_context_dict)
-
-
-def getFreelancerJobPost(user):
-    freelancer = Freelancer.objects.get(user=user)
-    workmatch = WorkMatch.objects.filter(freelancer=freelancer, freelancer_confirmed=None).first()
-    return workmatch
-
-def getOutsourcerJobPost(user):
-    outsourcer = Outsourcer.objects.get(user=user)
-    workmatch = WorkMatch.objects.filter(outsourcer=outsourcer, outsourcer_confirmed=None).first()
-    return workmatch
-
 
 
 def getFreelancerJobPost(user):
@@ -676,7 +659,8 @@ class GetFreelancerAndOutsourcerIfExists(APIView):
                                    'work_types': [str(job) for job in freelancer_dict['work_types']],
                                    'skills': [str(skill) for skill in skills]}
             
-            response = {'freelancer': freelancer_response}
+            response = {'freelancer': freelancer_response,
+                        'isFreelancer': 1}
         except Freelancer.DoesNotExist:
             response['isFreelancer'] = 0
             

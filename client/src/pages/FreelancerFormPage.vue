@@ -65,9 +65,9 @@
              axios.post("/api/match/?type=freelancer", formData)
               .then(() => {
                 if(window.history.state.back === '/my_profile'){
-                  this.$router.push('/my_profile')
+                  this.$router.push('/my-profile')
                 }else{
-                  this.$router.push('/matching_goodworks')
+                  this.$router.push('/matching-goodworks')
                 }
               })
               .catch(error => {

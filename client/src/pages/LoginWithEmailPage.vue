@@ -60,7 +60,7 @@ export default {
         }
 
       var isFilledUserInfo = await CheckUserInformation(this.email)
-      this.errors = [await Login(formData, '/landing_page', isFilledUserInfo)]
+      this.errors = [await Login(formData, '/landing', isFilledUserInfo)]
     }
   }
 }

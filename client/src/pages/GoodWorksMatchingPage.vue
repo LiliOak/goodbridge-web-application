@@ -4,7 +4,7 @@
       <h1> GOODWORKS</h1>
         <div v-if="job_context_dict=='Freelancer matching query does not exist.'" >
           <p> You're not a freelancer!</p>
-          <router-link to='/freelancer_form'>
+          <router-link to='/freelancer-form'>
             <button class="button_for_buttoning">
               Become one!
             </button>
