@@ -18,10 +18,11 @@ from django.urls import path, include
 from goodbridgeapp import views
 from django.conf import settings
 from django.conf.urls.static import static
+from django.urls import re_path
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', views.index),
+    re_path(r'^.*$', views.index),
     path('api/', include('goodbridgeapp.urls'))
 ]
 
