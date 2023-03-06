@@ -179,7 +179,7 @@
           });
         },
         async getJobPost(){
-          let job_post_id = sessionStorage.getItem("job_id");
+          let job_post_id = sessionStorage.getItem("job-id");
           if (job_post_id){
             sessionStorage.removeItem("job_id");
             await axios.post("api/get_job_post", {'job_post_id': job_post_id}).then(response => {

@@ -123,14 +123,13 @@
           await GetFreelancerAndOutsourcerIfExists(this.user_email).then(response => {
             this.isFreelancer = response.isFreelancer;
             if (this.isFreelancer === 1) {
-              this.selectedPayRange = response.freelancer_hourly_rate;
-              this.selectedFreelanceTypes = response.freelancer_work_types;
-              this.selectedTimeDifference = response.time_diff_tolerance.slice(0, -3);
-
+              this.selectedPayRange = response.freelancer.hourly_rate;
+              this.selectedFreelanceTypes = response.freelancer.work_types;
+              this.selectedTimeDifference = response.freelancer.time_diff_tolerance;
               this.selectedFreelanceTypes.forEach(freelanceType =>{
                 this.onSelect(freelanceType);
               });
-              this.skills = response.freelancer_skills;
+              this.skills = response.freelancer.skills;
             }
           });
         },
