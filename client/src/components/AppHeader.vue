@@ -15,43 +15,35 @@
                       </li>
                       <li class="nav-item custom-header-li">
                           <a href="">
-                            <router-link to="/about-Us" active-class="active" exact-active-class="active">
+                            <router-link to="/about-us" active-class="active" exact-active-class="active">
                               <font-awesome-icon class='icon' icon="fa-solid fa-circle-info" />
-                              <span class="menu-text">About-Us</span>
-                            </router-link>
-                          </a>
-                      </li>
-                      <li class="nav-item custom-header-li">
-                          <a href="">
-                            <router-link to="/howItWorks" active-class="active" exact-active-class="active">
-                              <font-awesome-icon class='icon' icon="fa-solid fa-question" />
-                              <span class="menu-text">How-It-Works</span>
+                              <span class="menu-text">About Us</span>
                             </router-link>
                           </a>
                       </li>
 
                       <li class="nav-item custom-header-li">
                           <a href="">
-                            <router-link to="/contact_us" active-class="active" exact-active-class="active">
+                            <router-link to="/contact-us" active-class="active" exact-active-class="active">
                               <font-awesome-icon class='icon' icon="fa-solid fa-envelope" />
-                              <span class="menu-text">Contact-Us</span>
+                              <span class="menu-text">Contact Us</span>
                             </router-link>
                           </a>
                       </li>
                       <li class="nav-item custom-header-li" v-if="isAuthenticated">
                         <a href="">
-                          <router-link to="/matching_goodworks" active-class="active" exact-active-class="active">
+                          <router-link to="/matching-goodworks" active-class="active" exact-active-class="active">
                             <font-awesome-icon class='icon' icon="fa-solid fa-briefcase" />
-                            <span class="menu-text">Find GoodWorks</span>
+                            <span class="menu-text">GoodWorks</span>
                           </router-link>
 
                         </a>
                       </li>
                     <li class="nav-item custom-header-li" v-if="isAuthenticated">
                       <a href="">
-                        <router-link to="/matching_goodfriends" active-class="active" exact-active-class="active">
+                        <router-link to="/matching-goodfriends" active-class="active" exact-active-class="active">
                           <font-awesome-icon class='icon' icon="fa-solid fa-handshake" />
-                          <span class="menu-text">Find GoodFriends</span>
+                          <span class="menu-text">GoodFriends</span>
                         </router-link>
 
                       </a>
@@ -66,7 +58,7 @@
                       </li>
                       <li class="nav-item custom-header-li" v-if="isAuthenticated">
                         <a href="">
-                          <router-link to="/my_profile" active-class="active" exact-active-class="active">
+                          <router-link to="/my-profile" active-class="active" exact-active-class="active">
                             <font-awesome-icon class='icon' icon="fa-solid fa-user" />
                             <span class="menu-text">Profile</span>
                           </router-link>
