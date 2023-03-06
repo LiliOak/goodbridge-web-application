@@ -242,7 +242,10 @@
 
             if (this.isFreelancer === 1) {
               this.freelancer = response.freelancer;
-            } else if (this.isOutsourcer === 1){
+              this.freelancer.work_types = this.freelancer.work_types.join(", ");
+              this.freelancer.skills = this.freelancer.skills.join(", ");
+            }
+            if (this.isOutsourcer === 1){
               this.outsourcer_company = response.outsourcer.company;
               this.job_posts = response.job_posts;
               

@@ -337,8 +337,8 @@ class GetFreelancerAndOutsourcerIfExistsTests(APITestCase):
         
         self.assertEquals(response['isFreelancer'], 1)
         self.assertEquals(str(response['freelancer']['hourly_rate']), self.freelancer_form['pay_range'])
-        self.assertEquals(response['freelancer']['work_types'], self.freelancer_form['freelanceTypes'])
-        self.assertEquals(response['freelancer']['skills'], self.freelancer_form['skills'])
+        self.assertEquals(response['freelancer']['work_types'].split('~'), self.freelancer_form['freelanceTypes'])
+        self.assertEquals(response['freelancer']['skills'].split('~'), self.freelancer_form['skills'])
         self.assertEquals(response['isOutsourcer'], 0)
 
     def test_returns_outsourcer(self):

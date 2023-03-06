@@ -120,8 +120,8 @@ export async function GetFreelancerAndOutsourcerIfExists(email) {
         return response.data;
     }
     response.data.freelancer.time_diff_tolerance = response.data.freelancer.time_diff_tolerance.slice(0, -3);
-    response.data.freelancer.work_types = response.data.freelancer.work_types.join(', ');
-    response.data.freelancer.skills = response.data.freelancer.skills.join(', ');
+    response.data.freelancer.work_types = response.data.freelancer.work_types.split('~');
+    response.data.freelancer.skills = response.data.freelancer.skills.split('~');
     return response.data;
 }
 
