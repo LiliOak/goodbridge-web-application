@@ -56,18 +56,18 @@ export async function GetWorkMatches(email, role) {
     return response.data
 }
 
-export async function AcceptWorkMatch(user_id, job_id) {
-    const response = await axios.post("/api/goodworks/change_workmatch_status/", {'user_id': user_id,'job_id': job_id, 'status':'yes'})
+export async function AcceptWorkMatch(user_id, job_id, action_taker) {
+    const response = await axios.post("/api/goodworks/change_workmatch_status/", {'user_id': user_id,'job_id': job_id, 'status':'yes', 'action_taker': action_taker})
     return response.data
 }
 
-export async function RejectWorkMatch(user_id, job_id) {
-    const response = await axios.post("/api/goodworks/change_workmatch_status/", {'user_id': user_id,'job_id': job_id,  'status':'no'})
+export async function RejectWorkMatch(user_id, job_id, action_taker) {
+    const response = await axios.post("/api/goodworks/change_workmatch_status/", {'user_id': user_id,'job_id': job_id,  'status':'no', 'action_taker': action_taker})
     return response.data
 }
 
-export async function MaybeWorkMatch(user_id, job_id) {
-    const response = await axios.post("/api/goodworks/change_workmatch_status/", {'user_id': user_id,'job_id': job_id,  'status':'maybe'})
+export async function MaybeWorkMatch(user_id, job_id, action_taker) {
+    const response = await axios.post("/api/goodworks/change_workmatch_status/", {'user_id': user_id,'job_id': job_id,  'status':'maybe', 'action_taker': action_taker})
     return response.data
 }
 
