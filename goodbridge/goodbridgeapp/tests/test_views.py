@@ -251,7 +251,7 @@ class DecideWorkMatchViewTests(APITestCase):
 
     def test_freelancer_accept_work_match(self):
             user_id = self.job_context_dict['user_id']
-            response =  self.client.post("/api/goodworks/change_workmatch_status/", {'user_id': user_id,'job_id': self.job_context_dict['job_id'], 'status':'yes'}, format='json')
+            response = self.client.post("/api/goodworks/change_workmatch_status/", {'user_id': user_id, 'job_id': self.job_context_dict['job_id'], 'status': 'yes', 'action_taker': 'freelancer'}, format='json')
 
             job_post_id = self.job_context_dict['job_id']
             user = User.objects.filter(id=user_id)[0]
@@ -264,7 +264,7 @@ class DecideWorkMatchViewTests(APITestCase):
 
     def test_freelancer_decline_work_match(self):
             user_id = self.job_context_dict['user_id']
-            response =  self.client.post("/api/goodworks/change_workmatch_status/", {'user_id': user_id,'job_id': self.job_context_dict['job_id'], 'status':'no'}, format='json')
+            response =  self.client.post("/api/goodworks/change_workmatch_status/", {'user_id': user_id,'job_id': self.job_context_dict['job_id'], 'status': 'no', 'action_taker': 'freelancer'}, format='json')
 
             job_post_id = self.job_context_dict['job_id']
             user = User.objects.filter(id=user_id)[0]
@@ -277,7 +277,7 @@ class DecideWorkMatchViewTests(APITestCase):
 
     def test_freelancer_maybe_work_match(self):
             user_id = self.job_context_dict['user_id']
-            response =  self.client.post("/api/goodworks/change_workmatch_status/", {'user_id': user_id,'job_id': self.job_context_dict['job_id'], 'status':'maybe'}, format='json')
+            response =  self.client.post("/api/goodworks/change_workmatch_status/", {'user_id': user_id,'job_id': self.job_context_dict['job_id'], 'status': 'maybe', 'action_taker': 'freelancer'}, format='json')
 
             job_post_id = self.job_context_dict['job_id']
             user = User.objects.filter(id=user_id)[0]
@@ -337,8 +337,8 @@ class GetFreelancerAndOutsourcerIfExistsTests(APITestCase):
         
         self.assertEquals(response['isFreelancer'], 1)
         self.assertEquals(str(response['freelancer']['hourly_rate']), self.freelancer_form['pay_range'])
-        self.assertEquals(response['freelancer']['work_types'], self.freelancer_form['freelanceTypes'])
-        self.assertEquals(response['freelancer']['skills'], self.freelancer_form['skills'])
+        self.assertEquals(response['freelancer']['work_types'].split('~'), self.freelancer_form['freelanceTypes'])
+        self.assertEquals(response['freelancer']['skills'].split('~'), self.freelancer_form['skills'])
         self.assertEquals(response['isOutsourcer'], 0)
 
     def test_returns_outsourcer(self):
