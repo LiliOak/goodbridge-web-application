@@ -77,21 +77,6 @@ class LocationSerializer(serializers.ModelSerializer):
         fields = ('location',)
 
 
-class UserGetSerializer(serializers.HyperlinkedModelSerializer):
-    timezone = serializers.ChoiceField(choices=pytz.all_timezones)
-    location = serializers.IntegerField()
-
-    class Meta:
-        model = User
-        fields = ('id', 'firstname', 'surname', 'time_diff_tolerance', 'timezone', 'location')
-
-    def get(self, validated_data):
-        id = validated_data.pop('id')
-        location_id = validated_data.pop('location')
-        location = Location.objects.get(id=location_id)
-        user = User.objects.get(id=id)
-        user.location = location
-
 class UserUpdateSerializer(serializers.HyperlinkedModelSerializer):
     firstname = serializers.CharField()
     surname = serializers.CharField()

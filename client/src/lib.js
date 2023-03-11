@@ -79,12 +79,17 @@ export async function GetFriendMatches(email) {
 }
 
 export async function AcceptFriendMatch(friend_id, user_id) {
-    const response = await axios.post("/api/goodfriends/change_friend_status/", {'user_id': user_id, 'friend_id': friend_id, 'user_status':1})
+    const response = await axios.post("/api/goodfriends/change_friend_status/", {'user_id': user_id, 'friend_id': friend_id, 'user_status':'yes'})
     return response.data
 }
 
 export async function RejectFriendMatch(friend_id, user_id) {
-    const response = await axios.post("/api/goodfriends/change_friend_status/", {'user_id': user_id, 'friend_id': friend_id, 'user_status':0})
+    const response = await axios.post("/api/goodfriends/change_friend_status/", {'user_id': user_id, 'friend_id': friend_id, 'user_status':'no'})
+    return response.data
+}
+
+export async function MaybeFriendMatch(friend_id, user_id) {
+    const response = await axios.post("/api/goodfriends/change_friend_status/", {'user_id': user_id, 'friend_id': friend_id, 'user_status':'maybe'})
     return response.data
 }
 
