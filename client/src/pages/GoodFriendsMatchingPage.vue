@@ -49,10 +49,10 @@ export default {
       })
     },
     async acceptMatch() {
-      AcceptFriendMatch(this.friend_context_dict.user_id, this.friend_context_dict.friend_id).then(window.location.reload())
+      AcceptFriendMatch(this.friend_context_dict.user_id, this.friend_context_dict.friend_id).then(this.$router.go(0))
     },
     async rejectMatch() {
-      RejectFriendMatch(this.friend_context_dict.user_id, this.friend_context_dict.friend_id).then(window.location.reload())
+      RejectFriendMatch(this.friend_context_dict.user_id, this.friend_context_dict.friend_id).then(this.$router.go(0))
     },
   },
   created(){

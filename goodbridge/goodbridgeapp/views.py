@@ -353,12 +353,14 @@ def matchRateOfPay(outsourcer_pay_rate, freelancer_pay_rate, PAY_RATE_MARGIN):
     freelancer_pay_range = freelancer_pay_rate.replace("£", "")
 
     if outsourcer_pay_rate.__contains__('+'):
-        outsourcer_pay_range = float(outsourcer_pay_range.replace('+', ''))
-        outsourcer_pay_range *= (1.0 - PAY_RATE_MARGIN)
-    elif freelancer_pay_rate.__contains__('+'):
-        freelancer_pay_range = float(freelancer_pay_range.replace('+', ''))
+        outsourcer_pay_range = [float(outsourcer_pay_range.replace('+', ''))]
+        outsourcer_pay_range[0] *= (1.0 - PAY_RATE_MARGIN)
     else:
         outsourcer_pay_range = [float(number) for number in outsourcer_pay_range.split('-')]
+
+    if freelancer_pay_rate.__contains__('+'):
+        freelancer_pay_range = [float(freelancer_pay_range.replace('+', ''))]
+    else:
         freelancer_pay_range = [float(number) for number in freelancer_pay_range.split('-')]
 
     if len(outsourcer_pay_range) == len(freelancer_pay_range) == 1:
