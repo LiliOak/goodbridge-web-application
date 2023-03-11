@@ -63,13 +63,13 @@ export default {
     },
     methods: {
       async acceptMatch() {
-        await AcceptWorkMatch(this.job_context_dict.user_id, this.job_context_dict.job_id, 'freelancer').then(window.location.reload())
+        await AcceptWorkMatch(this.job_context_dict.user_id, this.job_context_dict.job_id, 'freelancer').then(this.$router.go(0))
       },
       async rejectMatch() {
-        await RejectWorkMatch(this.job_context_dict.user_id, this.job_context_dict.job_id, 'freelancer').then(window.location.reload())
+        await RejectWorkMatch(this.job_context_dict.user_id, this.job_context_dict.job_id, 'freelancer').then(this.$router.go(0))
       },
       async maybeMatch() {
-        await MaybeWorkMatch(this.job_context_dict.user_id, this.job_context_dict.job_id, 'freelancer').then(window.location.reload())
+        await MaybeWorkMatch(this.job_context_dict.user_id, this.job_context_dict.job_id, 'freelancer').then(this.$router.go(0))
       }
     }
   }
