@@ -17,7 +17,8 @@ urlpatterns = [
 
     path('retrieve_user/', RetrieveUserView.as_view(), name='retrieve_user'),
     path('update_user/', UpdateUserView.as_view(), name='update_user'),
-    path('match/', Matching.as_view(), name='algorithm'),
+    path('goodworks-match/', GoodWorksMatching.as_view(), name='goodworks_alg'),
+    path('goodfriends-match/', GoodFriendsMatching.as_view(), name='goodfriends_alg'),
 
     path('retrieve_user_picture/', RetrieveUserPicture.as_view(), name='retrieve_user_picture'),
 

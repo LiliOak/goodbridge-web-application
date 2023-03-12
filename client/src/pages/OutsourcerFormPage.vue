@@ -128,7 +128,7 @@
               id: this.job_post_id
             };
 
-            axios.post("/api/match/?type=outsourcer", formData)
+            axios.post("/api/goodworks-match/?type=outsourcer", formData)
             .then(() => {
               if(window.history.state.back === '/my-profile'){
                   this.$router.push('/my-profile')

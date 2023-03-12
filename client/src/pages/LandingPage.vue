@@ -1,27 +1,27 @@
 <template>
     <div class="hello">
-      <h1>Hey {{ received_user.firstname }}!</h1>
+      <h1 id="title">Hey {{ received_user.firstname }}!</h1>
       <h1>Where would you like to start your Journey?</h1>
       <br>
     </div>
 
     <div class="buttons">
         <router-link to='/goodfriends-form'>
-          <button class="button-slide1">
-            GoodFriends Matches
+          <button>
+            Find Friends
           </button>
         </router-link>
    
     
         <router-link to='/outsourcer-form'>
-          <button class="button-slide2">
-            Outsourcer Matches
+          <button>
+            Find Freelancers
           </button>
         </router-link>
 
         <router-link to='/freelancer-form'>
-          <button class="button-slide2">
-            Freelancers Matches
+          <button>
+            Find Work
           </button>
         </router-link>
       </div>
@@ -40,16 +40,8 @@
   h1, h2 {
     font-weight: normal;
   }
-  ul {
-    list-style-type: none;
-    padding: 0;
-  }
-  li {
-    display: inline-block;
-    margin: 0 10px;
-  }
-  a {
-    color: #42b983;
+  #title {
+    font-size: 2.5em;
   }
   .buttons{
   position: absolute;
@@ -61,7 +53,7 @@
   left: 200px;
   right: 200px;
   display: flex;
-  justify-content:space-around;
+  justify-content:space-evenly;
   padding: 0 1em;
 }
 button{
@@ -73,7 +65,7 @@ button{
   border: none;
   outline: none;
   cursor: pointer;
-
+  width: 35%;
 }
 
 @media screen and (max-width: 1200px) {

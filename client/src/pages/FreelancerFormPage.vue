@@ -62,7 +62,7 @@
               skills: this.skills
             };
 
-             axios.post("/api/match/?type=freelancer", formData)
+             axios.post("/api/goodworks-match/?type=freelancer", formData)
               .then(() => {
                 if(window.history.state.back === '/my_profile'){
                   this.$router.push('/my-profile')

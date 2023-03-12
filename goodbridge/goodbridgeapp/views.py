@@ -5,13 +5,12 @@ from rest_framework import status
 from django.http import HttpResponse, JsonResponse
 from django.forms.models import model_to_dict
 from django.core.exceptions import ObjectDoesNotExist
-from .serializers import UserGetSerializer, UserCreateSerializer, UserAuthSerializer, UserUpdateSerializer
+from .serializers import UserCreateSerializer, UserAuthSerializer, UserUpdateSerializer
 from .models import *
 from django.core import serializers
 from django.shortcuts import get_object_or_404, render
 import json
 import pytz
-from django.db.models import Q
 from PIL import Image
 import base64
 from django.core.files.base import ContentFile
@@ -50,8 +49,56 @@ class RegisterUserInfoView(APIView):
             return Response(status=status.HTTP_400_BAD_REQUEST)
 
 
+class GoodFriendsMatching(APIView):
+    def post(self, request):
+        user_email = request.data.get('email')
+        user = getUserData(user_email)
 
-class Matching(APIView):
+        location_string = request.data.get('location').upper().replace(' ', '_')
+        location = get_object_or_404(Location, location=location_string)
+        work_type_string = request.data.get('work_type')
+        values_strings = request.data.get('values')
+
+        user_job = get_object_or_404(UserJob, user_job_name=work_type_string)
+        user.work_of_interest = user_job
+        user.location = location
+        for value in values_strings:
+            value_object = get_object_or_404(SocialValue, social_value_name=value)
+            if not user.values.filter(social_value_name=value).exists():
+                user.values.add(value_object)
+        user.save()
+
+        matchedByLocation = getMatchingUsersByLocation(location)
+        matchedByWorkType = getMatchingUsersByWork(work_type_string, matchedByLocation)
+        matchedByValues = getMatchingByValues(values_strings, matchedByWorkType)
+
+        for matched in matchedByValues:
+            if user != matched:
+                try:
+                    FriendMatch.objects.get(Q(user1=matched) | Q(user1=user), Q(user2=matched) | Q(user2=user))
+                except FriendMatch.DoesNotExist:
+                    FriendMatch.objects.create(user1=user, user2=matched)
+
+        result = False
+        if len(matchedByValues) > 0:
+            result = True
+        return Response({'match': result}, status=status.HTTP_200_OK)
+
+
+def getMatchingUsersByLocation(location):
+    matchingUsers = User.objects.filter(location=location)
+    return matchingUsers
+
+def getMatchingUsersByWork(work_type, users):
+    matchingUsers = users.filter(work_of_interest__user_job_name=work_type)
+    return matchingUsers
+
+def getMatchingByValues(values, users):
+    matchingUsers = users.filter(values__social_value_name__in=values)
+    return matchingUsers
+
+
+class GoodWorksMatching(APIView):
     def post(self, request):
         user_email = request.data.get('email')
         user = getUserData(user_email)
@@ -357,12 +404,14 @@ def matchRateOfPay(outsourcer_pay_rate, freelancer_pay_rate, PAY_RATE_MARGIN):
     freelancer_pay_range = freelancer_pay_rate.replace("£", "")
 
     if outsourcer_pay_rate.__contains__('+'):
-        outsourcer_pay_range = float(outsourcer_pay_range.replace('+', ''))
-        outsourcer_pay_range *= (1.0 - PAY_RATE_MARGIN)
-    elif freelancer_pay_rate.__contains__('+'):
-        freelancer_pay_range = float(freelancer_pay_range.replace('+', ''))
+        outsourcer_pay_range = [float(outsourcer_pay_range.replace('+', ''))]
+        outsourcer_pay_range[0] *= (1.0 - PAY_RATE_MARGIN)
     else:
         outsourcer_pay_range = [float(number) for number in outsourcer_pay_range.split('-')]
+
+    if freelancer_pay_rate.__contains__('+'):
+        freelancer_pay_range = [float(freelancer_pay_range.replace('+', ''))]
+    else:
         freelancer_pay_range = [float(number) for number in freelancer_pay_range.split('-')]
 
     if len(outsourcer_pay_range) == len(freelancer_pay_range) == 1:
@@ -480,10 +529,6 @@ class UpdateUserView(APIView):
         return Response(data=serializer.data, status=status.HTTP_200_OK)
 
 
-from django.conf import settings
-from django.http import JsonResponse
-
-
 class RetrieveUserPicture(APIView):
     def get(self, request):
         try:
@@ -499,10 +544,8 @@ class RetrieveUserPicture(APIView):
 
             return HttpResponse(image_data, content_type=content_type)
 
-
         except ObjectDoesNotExist as e:
             return Response(f"{e}")
-
 
 
 class Goodworks(APIView):
@@ -603,10 +646,10 @@ class GoodFriends(APIView):
             custom_user = CustomUser.objects.get(email=request.data.get('email'))
             user = User.objects.get(user=custom_user)
             friend_match = FriendMatch.objects.filter((Q(user1=user) & Q(status_user1=None)) | (Q(user2=user) & Q(status_user2=None))).first()
-            if friend_match == None:
+            if friend_match is None:
                 return Response("No matches.")
 
-            if friend_match.user2==user:
+            if friend_match.user2 == user:
                 friend = friend_match.user1
             else:
                 friend = friend_match.user2
@@ -622,17 +665,17 @@ class GoodFriends(APIView):
         friend_context_dict = {
             'name': friend.firstname + ' ' + friend.surname,
             'values': values,
+            'work_type': friend.work_of_interest.user_job_name,
             'location': friend.location.location,
             'timezone': str(friend.timezone),
-            'timezone_difference': str(friend.time_diff_tolerance)[:5:],
             'friend_id': friend.pk,
             'user_id': user.pk
         }
 
         return Response(friend_context_dict)
 
-class DecideFriendMatch(APIView):
 
+class DecideFriendMatch(APIView):
     def post(self, request):
         try:
             user = User.objects.get(pk=request.data.get('user_id'))
