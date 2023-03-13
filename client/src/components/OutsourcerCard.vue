@@ -14,24 +14,22 @@
           <p> No outsourcers matching your current values at the moment. Come back another time!</p>
       </div>
       <div v-else-if="job_context_dict" >
-      <!--#TODO add job picture -->
-      <h3 > {{ job_context_dict.jobs }} </h3>
+      <h3 > {{ job_context_dict.title }} </h3>
+      <p>Work Type: {{ job_context_dict.job }}</p>
       <p> Description: {{job_context_dict.description}} </p>
       <p> Hourly rate: {{job_context_dict.hourly_rate}} </p>
       <p> Location: {{job_context_dict.location}} </p>
-      Outsourcer:
-      <a href="">
-        <!--this hyperlink uses outsourcer id but im not enitrely sure if that's
-         what we want. either way, the 'looking at other people's pages'
-          view doesn't exist yet #TODO-->
-        <router-link :to="`/profile/${outsourcer_link}`">{{job_context_dict.outsourcer}} </router-link>
-      </a>
+      <p> Outsourcer: {{job_context_dict.outsourcer}} </p>
+      <p> Contact email:<a href="" @click="sendMail(job_context_dict.outsourcer_email, job_context_dict.title)"> {{ job_context_dict.outsourcer_email }} </a></p>
       <p>Company: {{job_context_dict.company}}</p>
       <p> Outsourcer values: {{job_context_dict.outsourcer_values.join(', ')}}</p>
       <button type="button" title="Accept" id="accept_button" @click="acceptMatch" class="button_for_buttoning"><font-awesome-icon icon="fa-solid fa-check" /></button>
       <button type="button" title="Maybe" id="maybe_button" @click="maybeMatch" class="button_for_buttoning"><font-awesome-icon icon="fa-solid fa-question" /></button>
       <button type="button" title="Reject" id="reject_button" @click="rejectMatch" class="button_for_buttoning"><font-awesome-icon icon="fa-solid fa-xmark" /></button>
     </div>
+    <router-link v-if="job_context_dict !== 'Freelancer matching query does not exist.'" to="/freelancer_matches">
+      <button class="button_for_buttoning">View Freelancer Matches</button>
+    </router-link>
   </div>
   </body>
 </template>
@@ -54,7 +52,7 @@ color: #C5B7F4;
 }
 </style>
 <script>
-import {AcceptWorkMatch, MaybeWorkMatch, RejectWorkMatch} from "@/lib";
+import {AcceptWorkMatch, MaybeWorkMatch, RejectWorkMatch, SendMail} from "@/lib";
 
 export default {
     props: {
@@ -70,6 +68,9 @@ export default {
       },
       async maybeMatch() {
         await MaybeWorkMatch(this.job_context_dict.user_id, this.job_context_dict.job_id, 'freelancer').then(this.$router.go(0))
+      },
+      async sendMail(to, subject){
+        SendMail(to, subject);
       }
     }
   }

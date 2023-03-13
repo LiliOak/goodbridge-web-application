@@ -14,14 +14,9 @@
             <p> No freelancers matching your current values at the moment. Come back another time!</p>
         </div>
         <div v-else-if="freelancer_context_dict" >
-        <!--#TODO add job picture -->
-        Freelancer:
-        <a href="">
-          <!--this hyperlink uses outsourcer id but im not enitrely sure if that's
-           what we want. either way, the 'looking at other people's pages'
-            view doesn't exist yet #TODO-->
-          <router-link :to="`/profile/${freelancer_link}`">{{freelancer_context_dict.freelancer}} </router-link>
-        </a>
+
+        <p>Freelancer: {{ freelancer_context_dict.freelancer }}</p>
+        <p>Contact Email: <a href="" @click="sendMail(freelancer_context_dict.freelancer_email, freelancer_context_dict.job)">{{ freelancer_context_dict.freelancer_email }}</a></p>
         <p>Timezone: {{freelancer_context_dict.timezone}}</p>
         <p>Location: {{freelancer_context_dict.location}}</p>
         <p>Type of work: {{freelancer_context_dict.job}}</p>
@@ -30,6 +25,9 @@
         <button type="button" title="Maybe" id="maybe_button" @click="maybeMatch" class="button_for_buttoning"><font-awesome-icon icon="fa-solid fa-question" /></button>
         <button type="button" title="Reject" id="reject_button" @click="rejectMatch" class="button_for_buttoning"><font-awesome-icon icon="fa-solid fa-xmark" /></button>
     </div>
+    <router-link v-if="freelancer_context_dict !== 'Outsourcer matching query does not exist.'" to="/outsourcer_matches">
+      <button class="button_for_buttoning">View Outsourcer Matches</button>
+    </router-link>
   </div>
   </body>
 </template>
@@ -52,7 +50,7 @@ color: #C5B7F4;
 }
 </style>
 <script>
-import {AcceptWorkMatch, MaybeWorkMatch, RejectWorkMatch} from "@/lib";
+import {AcceptWorkMatch, MaybeWorkMatch, RejectWorkMatch, SendMail} from "@/lib";
 
 export default {
     props: {
@@ -68,6 +66,9 @@ export default {
       },
       async maybeMatch() {
         await MaybeWorkMatch(this.freelancer_context_dict.user_id, this.freelancer_context_dict.job_id, 'outsourcer').then(this.$router.go(0))
+      },
+      async sendMail(to, subject){
+        SendMail(to, subject);
       }
     }
   }

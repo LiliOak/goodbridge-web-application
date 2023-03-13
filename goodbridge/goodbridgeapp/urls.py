@@ -32,4 +32,7 @@ urlpatterns = [
     path('get_user_jobs/', GetUserJobs.as_view(), name='get_user_jobs'),
     path('get_freelancer_and_outsourcer_if_exists', GetFreelancerAndOutsourcerIfExists.as_view(), name='get_freelancer_and_outsourcer_if_exists'),
     path('get_job_post', GetJobPost.as_view(), name='get_job_post'),
+    path('get_accepted_matches', GetAcceptedMatches.as_view(), name='get_accepted_matches'),
+    path('unmatch', Unmatch.as_view(), name='unmatch'),
+
 ]
