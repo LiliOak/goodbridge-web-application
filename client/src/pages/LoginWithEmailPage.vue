@@ -115,6 +115,7 @@ label {
   .container {
     width: 70%;
     margin: 3rem auto;
+    margin-top: 8rem;
   }
 
   input[type="email"],
@@ -137,6 +138,9 @@ label {
     font-size: 1.5vw; 
 
     
+  }
+  .container{
+    margin-top: 8rem;
   }
 }
 

@@ -132,20 +132,7 @@ input{
   margin-bottom: 70px;
 }
 
-/*
- .container {
-  position: relative;
-  height: 60%;
-  width: 40%;
-  margin: 3rem auto 5rem;
-  padding: 3rem 0;
-  background-color: #F5EAE7;
-  font-size: 1rem;
-  border-radius: 20px;
-  text-align: center;
-} 
 
-*/
 
 label {
   font-weight: bold;
@@ -172,16 +159,18 @@ label {
   .container {
     width: 70%;
     margin: 3rem auto;
+    margin-top: 8rem;
   }
 
   input[type="email"],
-  input[type="password"],
-  input[type="submit"] {
+  input[type="password"]
+  {
     width: 80%;
     margin-bottom: 2rem;
+    
   }
   input[type="submit"]{
-    width: 40%;
+    width: 20%;
     height: 3.5vw;
   }
 }

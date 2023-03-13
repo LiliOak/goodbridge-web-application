@@ -73,7 +73,7 @@
 </script>
   
 <style scoped>
-  button {
+ /*  button {
     position: absolute;
     width: 50%;
     height: 8%;
@@ -88,7 +88,22 @@
   }
   button{
     font-size: 3vh;
-  }
+  } */
+
+  button {
+  position: absolute;
+  width: 50%;
+  height: 8%;
+  top: 47%;
+  left: 25%;
+  padding: 10px;
+  background-color: #F9680A;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 10px;
+  font-size: 3vh;
+}
   .about-us h1{
     margin-bottom: 2rem;
     font-weight: normal;
@@ -127,6 +142,9 @@
       
       font-size: large;
     }
+    button {
+    font-size: large;
+  }
 
   }
 
@@ -135,6 +153,15 @@
       
       font-size: small;
     }
+    button {
+    font-size: small;
+    width: 60%;
+    left: 20%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
 
   }
  

@@ -111,4 +111,13 @@ export default {
       font-size: 0.875rem;
     }
   }
+
+  @media (max-width: 480px) {
+  button {
+    width: 80%;
+    padding: 0.5rem;
+    font-size: 1rem;
+  }
+}
+
 </style>
