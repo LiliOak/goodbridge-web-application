@@ -1,8 +1,8 @@
 <template>
   <body>
-    <div class="row top-row">
+    <!-- <div class="row top-row">
       <GoBackButton />
-    </div>
+    </div> -->
     <div class="row">
       <div class="container">
         <div class="row text-row">
@@ -31,9 +31,9 @@
   </body>
 </template>
 
-<script setup>
+<!-- <script setup>
 import GoBackButton from '@/components/GoBackButton';
-</script>
+</script> -->
 <script>
 import axios from "axios";
 import {Login} from "@/lib";
@@ -90,26 +90,56 @@ max-width: 100%;
 max-height: 100%;
 
 }
-.button>p {
-  font-size: 20px;
-  position: relative;
-  bottom: 7px;
-  margin-left: 5px;
-  color: white;
+label {
+  font-weight: bold;
+  margin-right: 10px;
 }
 
-.top-row {
-  margin-bottom: 70px;
-}
+
 
 .container {
-  background: #F5EAE7;
-  height: 500px;
-  width: 500px;
-  margin: 0 auto;
-  border-radius: 10px;
-  padding-top: 15px;
+  position: relative;
+  height: 60%;
+  width: 43%;
+  margin: 3rem auto;
+  padding: 3rem 0;
+  background-color: #F5EAE7;
+  font-size: 1rem;
+  border-radius: 20px;
+  text-align: center;
+  margin-top: 8rem;
+  
 }
+
+@media screen and (max-width: 768px) {
+  .container {
+    width: 70%;
+    margin: 3rem auto;
+  }
+
+  input[type="email"],
+  input[type="password"] {
+    width: 80%;
+    margin-bottom: 2rem;
+  }
+  input[type="submit"] {
+    width: 80%; 
+    font-size: 2vw; 
+    height: 5.5vh;
+    padding-bottom: 1.5rem;
+    
+    
+  }
+
+}
+@media screen and (max-width: 480px) {
+  input[type="submit"] {
+    font-size: 1.5vw; 
+
+    
+  }
+}
+
 
 label {
   font-weight: bold;
@@ -120,7 +150,7 @@ input[type="email"],
 input[type="password"] {
   padding: 10px;
   margin-bottom: 20px;
-  width: 150px;
+  width: 40%;
   border-radius: 5px;
   border: 1px solid gray;
 }
@@ -130,13 +160,12 @@ input[type="submit"] {
   margin-top: 1rem;
   padding: 10px 20px;
   background: #F9680A;
-  font-size: 1.5vw;
+  font-size: 2vw; /* use vw units to make the font size responsive */
   cursor: pointer;
-  width: 15vw;
+  width: 50%; /* set the initial width of the button */
   height: 3.5vw;
   border-radius: 10px;
   border: none;
   color: white;
 }
-
 </style>

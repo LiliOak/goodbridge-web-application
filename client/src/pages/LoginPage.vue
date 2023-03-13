@@ -1,8 +1,8 @@
 <template>
   <body>
-    <div class="row top-row">
+    <!-- <div class="row top-row">
       <GoBackButton />
-    </div>
+    </div> -->
     <div class="row">
       <div class="container">
         <div class="row text-row">
@@ -40,9 +40,9 @@
   </body>
 </template>
 
-<script setup>
+<!-- <script setup>
 import GoBackButton from '@/components/GoBackButton';
-</script>
+</script> -->
 
 
 <style scoped>

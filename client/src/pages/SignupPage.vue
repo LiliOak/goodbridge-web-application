@@ -1,8 +1,8 @@
 <template>
   <body>
-    <div class="row top-row">
+    <!-- <div class="row top-row">
       <GoBackButton />
-    </div>
+    </div> -->
     <div class="row">
       <div class="container">
         <div class="row text-row">
@@ -31,9 +31,9 @@
   </body>
 </template>
 
-<script setup>
+<!-- <script setup>
 import GoBackButton from '@/components/GoBackButton';
-</script>
+</script> -->
 
 <script>
   import axios from "axios";
@@ -132,13 +132,58 @@ input{
   margin-bottom: 70px;
 }
 
+/*
+ .container {
+  position: relative;
+  height: 60%;
+  width: 40%;
+  margin: 3rem auto 5rem;
+  padding: 3rem 0;
+  background-color: #F5EAE7;
+  font-size: 1rem;
+  border-radius: 20px;
+  text-align: center;
+} 
+
+*/
+
+label {
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+
+
 .container {
-  background: #F5EAE7;
-  height: 500px;
-  width: 500px;
-  margin: 0 auto;
-  border-radius: 10px;
-  padding: 15px 20px;
+  position: relative;
+  height: 60%;
+  width: 43%;
+  margin: 3rem auto;
+  padding: 3rem 0;
+  background-color: #F5EAE7;
+  font-size: 1rem;
+  border-radius: 20px;
+  text-align: center;
+  margin-top: 8rem;
+  
+}
+
+@media screen and (max-width: 768px) {
+  .container {
+    width: 70%;
+    margin: 3rem auto;
+  }
+
+  input[type="email"],
+  input[type="password"],
+  input[type="submit"] {
+    width: 80%;
+    margin-bottom: 2rem;
+  }
+  input[type="submit"]{
+    width: 40%;
+    height: 3.5vw;
+  }
 }
 
 label {
@@ -150,7 +195,7 @@ input[type="email"],
 input[type="password"] {
   padding: 10px;
   margin-bottom: 20px;
-  width: 200px;
+  width: 40%;
   border-radius: 5px;
   border: 1px solid gray;
 }
@@ -162,10 +207,11 @@ input[type="submit"] {
   background: #F9680A;
   font-size: 1.5vw;
   cursor: pointer;
-  width: 15vw;
+  width: 50%;
   height: 3.5vw;
   border-radius: 10px;
   border: none;
   color: white;
 }
+
 </style>
