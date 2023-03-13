@@ -1,5 +1,4 @@
 <template>
-    <div class="container">
       <div class="box">
         <h1>My Profile</h1>
 
@@ -124,7 +123,6 @@
 
       </div>
       <div class="push-down"></div>
-    </div>
   </template>
 
 <style scoped>
@@ -138,20 +136,6 @@
   .label{
     font-weight: bold;
     padding-right: 1em;
-  }
-  .box{
-    display: table;
-    align-items:center;
-    text-align: center;
-    font-size: 20px;
-    border-radius: 20px;
-    margin-top: 3%;
-    margin-left: auto;
-    margin-right: auto;
-    width: 60%;
-    border: 2px solid gray;
-    background-color: #F5EAE7;
-    padding-bottom: 5%;
   }
 
   .jobs{
@@ -168,13 +152,6 @@
     background-color: #BAE4F3;
   }
 
-  /* For when we have profile pictures, this will make it look nice */
-  .box img{
-    border-radius: 50%;
-    border: 2px solid rgb(0, 0, 0);
-    height: 250px;
-    width: 250px;
-  }
 
   table{
     margin: auto;

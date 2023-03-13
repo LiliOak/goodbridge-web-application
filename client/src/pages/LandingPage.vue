@@ -26,6 +26,7 @@
         </router-link>
       </div>
 
+
 </template>
 
 
@@ -43,7 +44,7 @@
   #title {
     font-size: 2.5em;
   }
-  .buttons{
+.buttons{
   position: absolute;
 
   flex-direction: column;
@@ -74,6 +75,8 @@ button{
   top:30%;
   left: 10%;
   right: 10%;
+  width: 40%;
+  margin: auto;
 }
 button {
   border-radius: 5px;
@@ -122,12 +125,15 @@ button {
   </style>
 
 <script>
-  import {GetUser} from '@/lib'
+  import {GetUser, GetFreelancerAndOutsourcerIfExists} from '@/lib'
   export default {
     data() {
           return {
               user_email: '',
-              received_user: ''
+              received_user: '',
+              is_freelancer: false,
+              is_outsourcer: false,
+
           }
       },
     props: ['forceRerender'],
@@ -144,11 +150,22 @@ button {
             console.log(error);
           }
         }
-      }
+      },
+      async getFreelancerAndOutsourcer(){
+        if (this.user_email !== ''){
+          GetFreelancerAndOutsourcerIfExists(this.user_email).then(response => {
+            this.is_freelancer = response.isFreelancer
+            this.is_outsourcer = response.isOutsourcer            
+          });
+        }
+      },
     },
+    
     created(){
       this.forceRerender()
       this.getUser();
+      this.getFreelancerAndOutsourcer();
+
     },
   }
 </script>

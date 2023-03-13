@@ -189,7 +189,6 @@ h1{
   button {
     border-radius: 5px;
     font-size: 0.8em;
-    padding: 1.5em 3em;
     
   }
   .slideshow-text {
@@ -230,7 +229,6 @@ h1{
   button {
     border-radius: 5px;
     font-size: 0.8em;
-    padding: 1.5em 2em;
     
   }
   .slideshow-text {
@@ -270,7 +268,6 @@ h1{
   button {
     border-radius: 5px;
     font-size: 0.8em;
-    padding: 1em 2em;
     
   }
   .slideshow-text {
@@ -309,7 +306,6 @@ h1{
   
     border-radius: 5px;
     font-size: 0.8em;
-    padding: 0.5em 1em;
 
   }
   .slideshow-text {
