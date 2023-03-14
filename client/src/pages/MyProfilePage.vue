@@ -185,10 +185,18 @@
   div button{
     margin: 5%;
     padding: 10px;
+  
   }
 
   div button{
     margin: 5%;
+  }
+  @media (max-width: 480px) {
+    div button{
+      width: 50%;
+      font-size: 1.5rem;
+      height: 50%;
+    }
   }
 
 </style>

@@ -1,8 +1,6 @@
 <template>
   <body>
-    <!-- <div class="row top-row">
-      <GoBackButton />
-    </div> -->
+  
     <div class="row">
       <div class="container">
         <div class="row text-row">
@@ -31,9 +29,7 @@
   </body>
 </template>
 
-<!-- <script setup>
-import GoBackButton from '@/components/GoBackButton';
-</script> -->
+
 
 <script>
   import axios from "axios";
@@ -163,25 +159,26 @@ label {
   }
 
   input[type="email"],
-  input[type="password"]
+  input[type="password"],
+  input[type="submit"]
   {
     width: 80%;
     margin-bottom: 2rem;
     
   }
-  input[type="submit"]{
-    width: 20%;
-    height: 3.5vw;
-  }
+ 
+
 }
+
 
 label {
   font-weight: bold;
   margin-right: 10px;
 }
 
-input[type="email"],
-input[type="password"] {
+/* input[type="email"],
+input[type="password"],
+input[type="submit"] {
   padding: 10px;
   margin-bottom: 20px;
   width: 40%;
@@ -190,17 +187,9 @@ input[type="password"] {
 }
 
 input[type="submit"] {
-  margin-bottom: 2rem;
-  margin-top: 1rem;
-  padding: 10px 20px;
   background: #F9680A;
-  font-size: 1.5vw;
-  cursor: pointer;
-  width: 50%;
-  height: 3.5vw;
-  border-radius: 10px;
-  border: none;
+  font-size: 1.5rem;
   color: white;
-}
-
+} 
+ */
 </style>

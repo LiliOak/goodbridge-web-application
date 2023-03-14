@@ -27,12 +27,6 @@
           <p>GoodBridge offers two modes of matching - </p>
           <p>1. GoodWorks: Connecting socially-conscious brands with like-minded freelancers through an ethical matching platform. </p>
           <p>2. GoodFriends: Networking for purpose-driven people who are seeking companionship with like-minded colleagues, mentors and collaboration partners. </p>
-
-
-
-
-
-
           
           </div>
       </div>
@@ -208,12 +202,7 @@ h1{
     top: 55%;
     font-size: large;
   }
-
- 
-
 }
-
-
 @media screen and (max-width: 1200px) {
   .column {
     width: 100%;
@@ -290,12 +279,6 @@ h1{
     font-size: small;
   }
 }
- 
-
-
- 
-
-
 @media screen and (max-width: 500px){
   .bolded{
     font-size: 120%;
@@ -319,14 +302,15 @@ h1{
     height: 50%;
     font-size: 20px;
   }
-  #login-button{
-    top: 80%;
+
+ #login-button{
+    top: 83%;
     font-size: small;
   }
   #signup-button{
-    top: 80%;
+    top: 83%;
     font-size: small;
-  }
+  } 
 
 }
 </style>

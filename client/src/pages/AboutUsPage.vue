@@ -73,23 +73,7 @@
 </script>
   
 <style scoped>
- /*  button {
-    position: absolute;
-    width: 50%;
-    height: 8%;
-    top: 47%;
-    left: 25%;
-    padding: 10px;
-    background-color: #F9680A;
-    border: none;
-    color: #fff;
-    cursor: pointer;
-    border-radius: 10px;
-  }
-  button{
-    font-size: 3vh;
-  } */
-
+ 
   button {
   position: absolute;
   width: 50%;

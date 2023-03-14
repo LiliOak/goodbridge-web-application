@@ -117,7 +117,8 @@
   <style src="vue-multiselect/dist/vue-multiselect.css"></style>
   <style scoped>
   h1{
-    padding-top: 3rem;
+    padding-top: 1rem;
+ 
   }
   .multi {
     min-width: 280px;
@@ -136,7 +137,7 @@
     justify-content: center;
     align-items: center;
     width: 350px;
-    padding: 10px;
+    padding: 10px; 
     height: 500px;
     
   }
@@ -162,13 +163,14 @@
   @media (max-width: 480px) {
     form {
       width: 100%;
+      margin-top: auto;
     }
   }
   .container {
     background: #F5EAE7;
     position: absolute;
     display: flex;
-    top: 55%;
+    top: 42%;
     left: 50%;
     transform: translate(-50%, -35%);
     width: 100%;
