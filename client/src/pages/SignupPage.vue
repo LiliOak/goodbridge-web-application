@@ -166,30 +166,9 @@ label {
     margin-bottom: 2rem;
     
   }
- 
-
 }
-
-
 label {
   font-weight: bold;
   margin-right: 10px;
 }
-
-/* input[type="email"],
-input[type="password"],
-input[type="submit"] {
-  padding: 10px;
-  margin-bottom: 20px;
-  width: 40%;
-  border-radius: 5px;
-  border: 1px solid gray;
-}
-
-input[type="submit"] {
-  background: #F9680A;
-  font-size: 1.5rem;
-  color: white;
-} 
- */
 </style>

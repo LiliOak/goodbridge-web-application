@@ -130,15 +130,6 @@ box-sizing: border-box;
   color: #F9680A;
   
 }
-/*
-.menu-text {
-  display: none;
-}
-.icon:hover + .menu-text {
-  display: inline-block;
-}
-
-*/
 header {
  position:sticky;
  top: 0px;
@@ -173,13 +164,6 @@ padding-right: 1rem;
 
 }
 
-.nav-menu {
-display: none;
-justify-content: space-between;
-align-items: center;
-gap: 150px;
-}
-
 .nav-branding {
 text-align: center;
 }
@@ -194,8 +178,6 @@ font-size: 20px;
 transition: 0.5s;
 color: #080808;
 }
-
-
 .hamburger {
 display: block;
 cursor: pointer;
@@ -210,23 +192,24 @@ margin: 5px;
 transition: all 0.3s ease-in-out;
 background-color: #F5EAE7;
 }
-
-
 @media(max-width:900px) {
-
-
-.nav-menu {
-  position: fixed;
-  width: 40%;
-  
+  .nav-menu {
+    right: auto;  
+  }
 }
-
-
+@media screen and (max-width: 468px) {
+  .nav-menu li a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    text-align: center;
+  }
+  .nav-menu li span {
+    display: none;
+  }
 
 }
-
-
-
 .hamburger {
   display: block;
 }
@@ -242,12 +225,11 @@ background-color: #F5EAE7;
 .hamburger.active .bar:nth-child(3) {
   transform: translateY(-8px) rotate(-45deg);
 }
-
 .nav-menu {
   position: fixed;
   display: none;
   top: 70px;
-  width: 25%;
+  width: 20%;
   flex-direction: column;
   background-color: #2EAD84;
   text-align: left;
@@ -262,10 +244,4 @@ background-color: #F5EAE7;
 .nav-menu.active {
   display: block;
 }
-
-
-
-
-
-
 </style>
