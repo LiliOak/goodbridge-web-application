@@ -117,13 +117,7 @@ input{
   display: inline-block;
   text-align: left;
 }
-.button>p {
-  font-size: 20px;
-  position: relative;
-  bottom: 7px;
-  margin-left: 5px;
-  color: white;
-}
+
 
 .top-row {
   margin-bottom: 70px;

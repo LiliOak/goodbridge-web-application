@@ -1,15 +1,20 @@
 <template>
-  <body class="main">
-    <h1>Outsourcer confirmed matches</h1>
-    <div v-if="response_dict == 'no matches'">
-      <h4>You have no matches at the moment</h4>
-    </div>
-    <div v-else class="box" v-for="(value, job_post_title) in response_dict" :key="job_post_title" >
-      <h3> Candidates for {{ job_post_title }}: </h3>
-      <div class="candidates" v-for="candidate in value" :key="candidate">
 
+  <h1>Outsourcer confirmed matches</h1>
+
+  <div class="container_for_content" v-if="response_dict == 'no matches'">
+    <h4>You have no matches at the moment</h4>
+  </div>
+    <div v-else v-for="(value, job_post_title) in response_dict" :key="job_post_title" >
+
+      <div class="container_for_content">
+      <h3> Candidates for {{ job_post_title }}: </h3>
+      </div>
+
+        <div class="container_for_content" v-for="candidate in value" :key="candidate">
+        <br>
         <img class="profile_picture" id="candidate_picture" v-bind:src="candidate.freelancer_picture">
-        <br/><br/>
+        <br>
 
         <p>Name: {{ candidate.firstname }} {{ candidate.surname }}</p>
         <p>Location: {{ candidate.location }}</p>
@@ -22,7 +27,7 @@
         <br>
 
         <div>
-          <button type="button" class="button_for_buttoning" @click="unmatch(candidate.email, this.user_email, job_post_title)">Unmatch</button>
+          <button   @click="unmatch(candidate.email, this.user_email, job_post_title)">Unmatch</button>
         </div>
         
       </div>
@@ -30,44 +35,18 @@
       <br>
     </div>
 
-    <button type="button" class="button_for_buttoning" @click="this.$router.push('/matching-goodworks')">Go Back To Matching</button>
+    <button  @click="this.$router.push('/matching-goodworks')">Go Back To Matching</button>
     <div class="pushdown"></div>
-  </body>
 </template>
 
 <style scoped>
-  .candidates{
-    display: table;
-    align-items:center;
-    text-align: center;
-    font-size: 20px;
-    border-radius: 20px;
-    margin-top: 3%;
-    margin-left: auto;
-    margin-right: auto;
-    width: 80%;
-    border: 2px solid gray;
-    background-color: #BAE4F3;
-  }
-
-  .pushdown{
-    height:200px;
-  }
 
   .profile_picture{
     height: 100px;
     width: 100px;
+    align-self: center;
   }
 
-  /* Centering text horizontally */
-  td {
-    text-align: center;
-  }
-
-  /* Centering text vertically */
-  td {
-    vertical-align: middle;
-  }
 </style>
 
 <script>

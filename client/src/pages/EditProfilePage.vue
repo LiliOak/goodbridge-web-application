@@ -46,7 +46,7 @@
               </div>
 
               <br>
-              <input class="button_for_buttoning" type="submit" value="Edit Profile">
+              <input  type="submit" value="Edit Profile">
             </form>
           </div>
       </div>

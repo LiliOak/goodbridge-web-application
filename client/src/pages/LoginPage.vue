@@ -60,17 +60,6 @@ h3 {
 }
 
 
-.button {
-  display: flex;
-  margin: 0 auto;
-  width: 290px;
-  height: 50px;
-  background: #F9680A;
-  border-radius: 10px;
-  margin-top: 20px;
-  justify-content: center; 
-  
-} 
 
 .image {
   width: 25px;
@@ -108,10 +97,7 @@ img {
     font-size: 18px;
   }
 
-  .button {
-    width: 80%;
-    margin-top: 10px;
-  }
+
 
   .image {
     margin: 0 10px;

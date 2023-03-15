@@ -1,67 +1,64 @@
 <template>
-  <body>
-    <h1>Outsourcer Form</h1>
-      <div class="container">
-        <form @submit.prevent="submitForm">
-          <div class="option">
-            <label for="job_post_title">Title of the job posting</label>
-            <input type="text" name="job_post_title" v-model="this.jobPostTitle" id="job_post_title" placeholder="Title" required/>
-          </div>
+    <div class="container_for_content">
+      <h1>Outsourcer Form</h1>
+      <form @submit.prevent="submitForm">
+        <div class="option">
+          <label for="job_post_title">Title of the job posting</label>
+          <input type="text" name="job_post_title" v-model="this.jobPostTitle" id="job_post_title" placeholder="Title" required/>
+        </div>
 
-          <div class="option">
-            <label for="company">What company do you work for?</label>
-            <input type="text" name="company" v-model="this.company" id="company" placeholder="Company" required/>
-          </div>
+        <div class="option">
+          <label for="company">What company do you work for?</label>
+          <input type="text" name="company" v-model="this.company" id="company" placeholder="Company" required/>
+        </div>
 
-          <div class="option">
-            <label>Allowable time difference</label>
-            <multiselect class='multi' v-model="selectedTimeDifference" :options="this.availableTimeDifferences" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Specify a time difference"></multiselect>
-          </div>
+        <div class="option">
+          <label>Allowable time difference</label>
+          <multiselect class='multi' v-model="selectedTimeDifference" :options="this.availableTimeDifferences" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Specify a time difference"></multiselect>
+        </div>
 
-          <div class="option">
-            <label>Hourly rate/pay:</label>
-            <multiselect class='multi' v-model="selectedPayRange" :options="this.availablePayRanges" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Choose your pay range"></multiselect>
-          </div>
+        <div class="option">
+          <label>Hourly rate/pay:</label>
+          <multiselect class='multi' v-model="selectedPayRange" :options="this.availablePayRanges" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Choose your pay range"></multiselect>
+        </div>
 
-          <div class="option">
-            <label>What types of freelancers are you looking for?</label>
-            <multiselect class='multi' v-model="this.selectedFreelanceType" :options="this.availableFreelanceTypes" :close-on-select="true" placeholder="Choose your types" :allow-empty="false" @select="onSelect" @remove="onRemove">
-            </multiselect>
-          </div>
+        <div class="option">
+          <label>What types of freelancers are you looking for?</label>
+          <multiselect class='multi' v-model="this.selectedFreelanceType" :options="this.availableFreelanceTypes" :close-on-select="true" placeholder="Choose your types" :allow-empty="false" @select="onSelect" @remove="onRemove">
+          </multiselect>
+        </div>
 
-          <div class="option">
-            <label>What are some must-have skills?</label>
-            <multiselect class='multi' v-model="this.mustHaveSkills" :options="this.availableSkills" :multiple="true" :close-on-select="false" placeholder="Choose your skills">
-            </multiselect>
-          </div>
+        <div class="option">
+          <label>What are some must-have skills?</label>
+          <multiselect class='multi' v-model="this.mustHaveSkills" :options="this.availableSkills" :multiple="true" :close-on-select="false" placeholder="Choose your skills">
+          </multiselect>
+        </div>
 
-          <div class="option">
-            <label>What are some nice-to-have skills?</label>
-            <multiselect class='multi' v-model="this.niceHaveSkills" :options="this.availableSkills" :multiple="true" :close-on-select="false" placeholder="Choose your skills">
-            </multiselect>
-          </div>
+        <div class="option">
+          <label>What are some nice-to-have skills?</label>
+          <multiselect class='multi' v-model="this.niceHaveSkills" :options="this.availableSkills" :multiple="true" :close-on-select="false" placeholder="Choose your skills">
+          </multiselect>
+        </div>
 
-          <div class="option">
-            <label>Where is the role based?</label>
-            <multiselect class='multi' v-model="selectedLocation" :options="this.locations" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Specify a location"></multiselect>
-          </div>
+        <div class="option">
+          <label>Where is the role based?</label>
+          <multiselect class='multi' v-model="selectedLocation" :options="this.locations" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Specify a location"></multiselect>
+        </div>
 
-          <div class="option">
-            <label>Choose your most important values:</label>
-            <multiselect class='multi' :min=2 :max=6 v-model="this.selectedValues" :options="this.importantValues" :multiple="true" :close-on-select="false" placeholder="Choose your values"></multiselect>
-          </div>
+        <div class="option">
+          <label>Choose your most important values:</label>
+          <multiselect class='multi' :min=2 :max=6 v-model="this.selectedValues" :options="this.importantValues" :multiple="true" :close-on-select="false" placeholder="Choose your values"></multiselect>
+        </div>
 
-          <div class="option">
-            <label>Please give a description of the role</label>
-            <textarea v-model="this.description"></textarea>
-          </div>
+        <div class="option">
+          <label>Please give a description of the role</label>
+          <textarea v-model="this.description"></textarea>
+        </div>
 
-          <button>Submit</button>
-        </form>
-      </div>
-  </body>
-
-    </template>
+        <button>Submit</button>
+      </form>
+    </div>
+</template>
     
     <script>
     import Multiselect from 'vue-multiselect';
@@ -208,79 +205,8 @@
     </script>
   
     <style src="vue-multiselect/dist/vue-multiselect.css"></style>
-    <style scoped>
-    h1{
-      padding-top:1rem;
-    }
-    .multi {
-      min-width: 280px;
-      border-width: 1px;
-      border-color: -internal-light-dark(rgb(118, 118, 118), rgb(133, 133, 133));
-      border-image: initial;
-      margin-top: 0.6rem;
-      margin-bottom: 0.6rem;
-      border-radius: 10px;
-    }
-    
-    form {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      width: 80%;
-      padding: 30px;
-    }
-    input {
-      margin: 5px 0;
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #ccc;
-      box-sizing: border-box;
-      border-radius: 5px;
-    }
-    button {
-      margin-top: 2.5rem;
-      margin-bottom: 1.5rem;
-      width: 282px;
-      padding: 13px;
-      background-color: #F9680A;
-      border: none;
-      color: #fff;
-      font-size: 16px;
-      cursor: pointer;
-      border-radius: 10px;
-    }
-    @media (max-width: 500px) {
-      form {
-        width: 100%;
-      }
-    }
-    .container {
-      background: #F5EAE7;
-      position: relative;
-      display: flex;
-      top: 55%;
-      width: 100%;
-      max-width: 700px;
-      margin:0 auto;
-      border-radius: 10px;
-      justify-content: center;
-    }
-    .option{
-      text-align: center;
-      margin: 1rem;
-      width: 100%;
-    }
+  <style scoped>
 
-    .option textarea{
-      border-radius: 10px;
-      width: 100%;
-      height: 100%;
-      margin-bottom: 15px;
-      margin-top: 10px;
-      padding: 12px 10px;
-      box-sizing: border-box;
-    }
   </style>
   
   

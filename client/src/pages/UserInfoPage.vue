@@ -140,13 +140,6 @@ input{
   display: inline-block;
 }
 
-.button>p {
-  font-size: 20px;
-  position: relative;
-  bottom: 7px;
-  margin-left: 5px;
-  color: white;
-}
 
 
 label {

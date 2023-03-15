@@ -2,6 +2,7 @@
   <AppHeader :key="headerKey"></AppHeader>
   <router-view :forceRerender="forceRerender" />
   <AppFooter></AppFooter>
+  <br> <br> <br> <br> <br>
 </template>
 
 <script>
@@ -65,7 +66,7 @@ export default {
 body {
   margin: 0px;
   padding: 0px;
-  height: 100%;
+  min-height: 100%;
   background-color: #BAE4F3;
   font-family: 'Avenir', Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -89,21 +90,6 @@ router-link {
   width: 250px;
 }
 
-.box{
-  display: table;
-  align-items:center;
-  text-align: center;
-  font-size: 20px;
-  border-radius: 20px;
-  margin-top: 3%;
-  margin-left: auto;
-  margin-right: auto;
-  width: 60%;
-  border: 2px solid gray;
-  background-color: #F5EAE7;
-  padding-bottom: 5%;
-}
-
 .container_for_content {
   height: 100%;
   width: 70%;
@@ -115,18 +101,18 @@ router-link {
   background: #F5EAE7;
   border-radius: 10px;
 }
+.container_for_content td{
+  padding-bottom: 15px;
+}
+.container_for_content .label{
+  font-weight: bold;
+  padding-right: 1em;
+}
+.container_for_content img {align-self: center;}
 
-.button_for_buttoning {
-  text-align: center;
-  margin: 1vw;
-  border-radius: 10px;
-  border: none;
-  background: #F9680A;
-  font-size: 1.5vw;
-  cursor: pointer;
-  width: 20vw;
-  height: 4vw;
-  color: white;
+
+h1, h2 {
+  font-weight: normal;
 }
 
 input[type="email"],
@@ -143,8 +129,75 @@ input[type="submit"] {
   background: #F9680A;
   font-size: 1.5rem;
   color: white;
-} 
+}
 
+button {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  width: 260px;
+  padding: 13px;
+  background-color: #F9680A;
+  border: none;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+form .multi {
+  min-width: 60%;
+  border-width: 1px;
+  border-color: -internal-light-dark(rgb(118, 118, 118), rgb(133, 133, 133));
+  border-image: initial;
+  margin-top: 0.6rem;
+  margin-bottom: 0.6rem;
+  border-radius: 10px;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 80%;
+  align-self: center;
+}
+form input {
+  margin: 5px 0;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid lightgrey;
+  box-sizing: border-box;
+  border-radius: 5px;
+}
+form textarea{
+  border-radius: 5px;
+  border: 1px solid lightgrey;
+  width: 100%;
+  height: 100%;
+  margin-bottom: 15px;
+  margin-top: 10px;
+  padding: 12px 10px;
+  box-sizing: border-box;
+}
+
+td{
+  padding-bottom: 15px;
+}
+.label{
+  font-weight: bold;
+  padding-right: 1em;
+}
+
+@media (max-width: 500px) {
+  form {
+    width: 100%;
+  }
+}
+.option{
+  text-align: center;
+  margin: 1rem;
+  width: 100%;
+}
 
 </style>
 

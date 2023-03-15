@@ -1,11 +1,9 @@
 <template>
-    <div class="hello">
-      <h1 id="title">Hey {{ received_user.firstname }}!</h1>
-      <h1>Where would you like to start your Journey?</h1>
+    <div class="container_for_content">
+      <h1>Hey {{ received_user.firstname }}!</h1>
+      <h2>Where would you like to start your Journey?</h2>
       <br>
-    </div>
 
-    <div class="buttons">
         <router-link to='/goodfriends-form'>
           <button>
             Find Friends
@@ -30,99 +28,10 @@
 </template>
 
 
-  <style scoped>
-  body {
-    margin: 0px;
-    padding: 0px;
-  }
-  .hello{
-    height: 1200px;
-  }
-  h1, h2 {
-    font-weight: normal;
-  }
-  #title {
-    font-size: 2.5em;
-  }
-.buttons{
-  position: absolute;
-
-  flex-direction: column;
-
-  bottom: 0.5em;
-  top: 220px;
-  left: 200px;
-  right: 200px;
-  display: flex;
-  justify-content:space-evenly;
-  padding: 0 1em;
-}
-button{
-  padding: 1.5em 4em;
-  border-radius: 10px;
-  background-color: #F9680A;;
-  color: white;
-  font-size: 1.5em;
-  border: none;
-  outline: none;
-  cursor: pointer;
-  width: 35%;
-}
-
-@media screen and (max-width: 1200px) {
-
-.buttons{
-  top:30%;
-  left: 10%;
-  right: 10%;
-  width: 40%;
-  margin: auto;
-}
-button {
-  border-radius: 5px;
-  font-size: 0.8em;
-  padding: 1.5em 3.5em;
-
-}
+<style scoped>
 
 
-}
-
-@media screen and (max-width: 765px) {
-
-  .buttons{
-    top:30%;
-    left: 10%;
-    right: 10%;
-  }
-  button {
-    border-radius: 5px;
-    font-size: 0.8em;
-    padding: 1.5em 3em;
-    
-  }
-
- 
-}
-
-@media screen and (max-width: 500px) {
- 
-  .buttons{
-    top:40%;
-    left: 10%;
-    right: 10%;
-  }
-  button {
-    border-radius: 5px;
-    font-size: 0.8em;
-    padding: 1.5em 3em;
-    
-  }
-
- 
-}
-
-  </style>
+</style>
 
 
 <script>

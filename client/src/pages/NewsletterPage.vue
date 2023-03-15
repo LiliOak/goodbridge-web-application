@@ -74,19 +74,9 @@ export default {
 
   label,
   input,
-  button {
-    margin: 1rem 0rem;
-    padding: 0.5rem;
-    width: 50%;
-    text-align: center;
-  }
 
-  button {
-    background-color: #F9680A;
-    color: white;
-    border: none;
-    cursor: pointer;
-  }
+
+
 
 
 
@@ -113,11 +103,7 @@ export default {
   }
 
   @media (max-width: 480px) {
-  button {
-    width: 80%;
-    padding: 0.5rem;
-    font-size: 1rem;
-  }
+
 }
 
 </style>

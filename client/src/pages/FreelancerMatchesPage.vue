@@ -1,20 +1,19 @@
 <template>
-    <div class="container">
-        <h1>Freelancer confirmed matches</h1>
 
-        <div v-if="job_posts === 'no matches'">
-          <h4> There are no matches</h4>
-        </div>
+  <h1>Freelancer confirmed matches</h1>
 
-        <div v-else class="jobs"  v-for="job_post in this.job_posts" v-bind:key="job_post">
-          <div class="box">
+  <div class="container_for_content" v-if="job_posts === 'no matches'">
+    <h4> There are no matches</h4>
+  </div>
+  <div v-else class="jobs"  v-for="job_post in this.job_posts" v-bind:key="job_post">
+          <div class="container_for_content">
 
             <h3> {{job_post.title}}</h3>
 
             <img class="profile_picture" v-bind:src="job_post.outsourcer_picture">
             <br/><br/>
 
-            <table class="center">
+            <table>
 
                 <tr>
                   <td class="label">Company</td>
@@ -59,25 +58,15 @@
 
           </table>
           <div>
-            <button type="button" class="button_for_buttoning" @click="unmatch(this.user_email, job_post.outsourcer_email, job_post.title)">unmatch</button>
+            <button   @click="unmatch(this.user_email, job_post.outsourcer_email, job_post.title)">unmatch</button>
           </div>
 
         </div>
       </div>
-    </div>
-    <button type="button" class="button_for_buttoning" @click="this.$router.push('/matching-goodworks')">Go Back To Matching</button>
-    <div class="pushdown"></div>
+    <button   @click="this.$router.push('/matching-goodworks')">Go Back To Matching</button>
 </template>
 
 <style scoped>
-  .center {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .pushdown{
-    height:200px;
-  }
 
   /* Centering text horizontally */
   td {

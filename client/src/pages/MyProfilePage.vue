@@ -1,8 +1,9 @@
 <template>
-      <div class="box">
+      <div class="container_for_content">
         <h1>My Profile</h1>
 
         <img class="profile_picture" id="here_goes_the_image">
+        <br>
 
         <table>
           <tr>
@@ -33,11 +34,11 @@
           </tr>
         </table><br>
         <div>
-          <button type="button" class="button_for_buttoning" @click="editProfile">Edit</button>
+          <button   @click="editProfile">Edit</button>
         </div>
       </div>
 
-      <div v-if="this.isFreelancer===1" class="box">
+      <div v-if="this.isFreelancer===1" class="container_for_content">
         <h3>Freelancer Information</h3>
         <table>
           <tr>
@@ -58,11 +59,11 @@
           </tr>
         </table>
         <div>
-          <button type="button" class="button_for_buttoning" @click="redirectFreelancerForm">Edit</button>
+          <button   @click="redirectFreelancerForm">Edit</button>
         </div>
       </div>
 
-      <div v-if="this.isOutsourcer===1" class="box">
+      <div v-if="this.isOutsourcer===1" class="container_for_content">
         <h3>Outsourcer Information</h3>
         
         <table>
@@ -117,64 +118,37 @@
           </table>
 
           <div>
-            <button type="button" class="button_for_buttoning" @click="redirectOutoutsourcerForm(job_post.id)">Edit</button>
+            <button   @click="redirectOutoutsourcerForm(job_post.id)">Edit</button>
           </div>          
         </div>
 
       </div>
-      <div class="push-down"></div>
+
   </template>
 
 <style scoped>
 
+  img {align-self: center;}
+  table {align-self: center;}
+
+  ul{
+    padding: 0;
+  }
+
   td{
     padding-bottom: 15px;
   }
-  .push-down{
-    margin-bottom: 175px;
-  }
+
   .label{
     font-weight: bold;
     padding-right: 1em;
   }
 
   .jobs{
-    display: table;
-    align-items:center;
-    text-align: center;
-    font-size: 20px;
-    border-radius: 20px;
-    margin-top: 3%;
-    margin-left: auto;
-    margin-right: auto;
-    width: 80%;
+    border-radius: 10px;
     border: 2px solid gray;
-    background-color: #BAE4F3;
   }
 
-
-  table{
-    margin: auto;
-    text-align: center;
-    padding: 10px;
-  }
-
-  div button{
-    margin: 5%;
-    padding: 10px;
-  
-  }
-
-  div button{
-    margin: 5%;
-  }
-  @media (max-width: 480px) {
-    div button{
-      width: 50%;
-      font-size: 1.5rem;
-      height: 50%;
-    }
-  }
 
 </style>
 
