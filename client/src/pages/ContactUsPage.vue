@@ -25,10 +25,12 @@ h1{
 </style>
 
 <script>
+/*
   export default {
     props: ['forceRerender'],
     created(){
       this.forceRerender()
     },
   }
+  */
 </script>

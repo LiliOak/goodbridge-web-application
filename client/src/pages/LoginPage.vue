@@ -41,7 +41,9 @@
 </template>
 
 <script setup>
+/*
 import GoBackButton from '@/components/GoBackButton';
+*/
 </script>
 
 
