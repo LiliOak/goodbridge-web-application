@@ -172,7 +172,7 @@ import Multiselect from 'vue-multiselect';
 
 .profile-pic-upload {
   position: absolute;
-  top: 53%; /*the perceived centre*/
+  top: 53%; 
   left: 50%;
   transform: translate(-50%, -50%);
   color: white;

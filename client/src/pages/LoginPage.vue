@@ -12,25 +12,25 @@
             <div class='image'>
               <img src="../assets/icons/google.png" />
             </div>
-            <p class="login">Login using Google!</p>
+            <p class="login">Google!</p>
           </div>
           <div class="button">
             <div class='image'>
               <img src="../assets/icons/apple.png" />
             </div>
-            <p class="login">Login using Apple!</p>
+            <p class="login">Apple!</p>
           </div>
           <div class="button">
             <div class='image'>
               <img src="../assets/icons/facebook.png" />
             </div>
-            <p class="login">Login using Facebook!</p>
+            <p class="login">Facebook!</p>
           </div>
           <div class="button">
             <div class='image'>
               <img src="../assets/icons/email.png" />
             </div>
-            <p><router-link to="/login/email" class="login" style="bottom: 4px;">Login with Email!</router-link></p>
+            <p><router-link to="/login/email" class="login" style="bottom: 4px;">Email!</router-link></p>
           </div>
         </div>
       </div>
@@ -71,11 +71,12 @@ h3 {
   background: #F9680A;
   border-radius: 10px;
   margin-top: 20px;
-  justify-content: left;
+  justify-content: center; 
+  
 } 
 
 .image {
-  width: 30px;
+  width: 25px;
   height: 100%;
   display: flex;
   align-items: center;

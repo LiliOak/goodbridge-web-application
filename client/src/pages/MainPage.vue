@@ -175,11 +175,7 @@ h1{
   color: black;
 }
 @media screen and (max-width: 1400px){
-  .buttons{
-    top:65%;
-    left: 33%;
-    right: 33%;
-  }
+
   button {
     border-radius: 5px;
     font-size: 0.8em;
@@ -204,18 +200,7 @@ h1{
   }
 }
 @media screen and (max-width: 1200px) {
-  .column {
-    width: 100%;
-  }
-  .slideshow-container{
-    width: 100%;
-    margin: 0 auto;
-  }
-  .buttons{
-    top:65%;
-    left: 30%;
-    right: 30%;
-  }
+ 
   button {
     border-radius: 5px;
     font-size: 0.8em;
@@ -233,6 +218,7 @@ h1{
     top: 65%;
     font-size: large;
   }
+
   #signup-button{
     top: 65%;
     font-size: large;
@@ -244,18 +230,7 @@ h1{
   .bolded{
     font-size: 150%;
   }
-  .column {
-    width: 100%;
-  }
-  .slideshow-container{
-    width: 100%;
-    margin: 0 auto;
-  }
-  .buttons{
-    top:72%;
-    left: 28%;
-    right: 28%;
-  }
+ 
   button {
     border-radius: 5px;
     font-size: 0.8em;
@@ -283,13 +258,8 @@ h1{
   .bolded{
     font-size: 120%;
   }
-  .buttons{
-    top:85%;
-    left: 23%;
-    right: 23%;
-  }
+
   button {
-  
     border-radius: 5px;
     font-size: 0.8em;
     padding: 0.5em 1em;
