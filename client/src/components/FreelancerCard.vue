@@ -59,13 +59,13 @@ export default {
     },
     methods: {
       async acceptMatch() {
-        await AcceptWorkMatch(this.freelancer_context_dict.user_id, this.freelancer_context_dict.job_id, 'outsourcer').then(this.$router.go(0))
+        await AcceptWorkMatch(this.freelancer_context_dict.user_id, this.freelancer_context_dict.job_id, 'outsourcer').then(this.$router.push('/freelancer_matches'))
       },
       async rejectMatch() {
-        await RejectWorkMatch(this.freelancer_context_dict.user_id, this.freelancer_context_dict.job_id, 'outsourcer').then(this.$router.go(0))
+        await RejectWorkMatch(this.freelancer_context_dict.user_id, this.freelancer_context_dict.job_id, 'outsourcer').then(this.$router.push('/freelancer_matches'))
       },
       async maybeMatch() {
-        await MaybeWorkMatch(this.freelancer_context_dict.user_id, this.freelancer_context_dict.job_id, 'outsourcer').then(this.$router.go(0))
+        await MaybeWorkMatch(this.freelancer_context_dict.user_id, this.freelancer_context_dict.job_id, 'outsourcer').then(this.$router.push('/freelancer_matches'))
       },
       async sendMail(to, subject){
         SendMail(to, subject);

@@ -45,7 +45,7 @@
     </div>
 </template>
 
-<script setup>
+<script>
   import axios from 'axios'
   
   import {GetUser, fixLocation, GetUserPicture} from '@/lib'
