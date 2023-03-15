@@ -5,13 +5,12 @@ from rest_framework import status
 from django.http import HttpResponse, JsonResponse
 from django.forms.models import model_to_dict
 from django.core.exceptions import ObjectDoesNotExist
-from .serializers import UserGetSerializer, UserCreateSerializer, UserAuthSerializer, UserUpdateSerializer
+from .serializers import UserCreateSerializer, UserAuthSerializer, UserUpdateSerializer
 from .models import *
 from django.core import serializers
 from django.shortcuts import get_object_or_404
 import json
 import pytz
-from django.db.models import Q
 from PIL import Image
 import base64
 from django.core.files.base import ContentFile
@@ -46,8 +45,56 @@ class RegisterUserInfoView(APIView):
             return Response(status=status.HTTP_400_BAD_REQUEST)
 
 
+class GoodFriendsMatching(APIView):
+    def post(self, request):
+        user_email = request.data.get('email')
+        user = getUserData(user_email)
 
-class Matching(APIView):
+        location_string = request.data.get('location').upper().replace(' ', '_')
+        location = get_object_or_404(Location, location=location_string)
+        work_type_string = request.data.get('work_type')
+        values_strings = request.data.get('values')
+
+        user_job = get_object_or_404(UserJob, user_job_name=work_type_string)
+        user.work_of_interest = user_job
+        user.location = location
+        for value in values_strings:
+            value_object = get_object_or_404(SocialValue, social_value_name=value)
+            if not user.values.filter(social_value_name=value).exists():
+                user.values.add(value_object)
+        user.save()
+
+        matchedByLocation = getMatchingUsersByLocation(location)
+        matchedByWorkType = getMatchingUsersByWork(work_type_string, matchedByLocation)
+        matchedByValues = getMatchingByValues(values_strings, matchedByWorkType)
+
+        for matched in matchedByValues:
+            if user != matched:
+                try:
+                    FriendMatch.objects.get(Q(user1=matched) | Q(user1=user), Q(user2=matched) | Q(user2=user))
+                except FriendMatch.DoesNotExist:
+                    FriendMatch.objects.create(user1=user, user2=matched)
+
+        result = False
+        if len(matchedByValues) > 0:
+            result = True
+        return Response({'match': result}, status=status.HTTP_200_OK)
+
+
+def getMatchingUsersByLocation(location):
+    matchingUsers = User.objects.filter(location=location)
+    return matchingUsers
+
+def getMatchingUsersByWork(work_type, users):
+    matchingUsers = users.filter(work_of_interest__user_job_name=work_type)
+    return matchingUsers
+
+def getMatchingByValues(values, users):
+    matchingUsers = users.filter(values__social_value_name__in=values)
+    return matchingUsers
+
+
+class GoodWorksMatching(APIView):
     def post(self, request):
         user_email = request.data.get('email')
         user = getUserData(user_email)
@@ -353,12 +400,14 @@ def matchRateOfPay(outsourcer_pay_rate, freelancer_pay_rate, PAY_RATE_MARGIN):
     freelancer_pay_range = freelancer_pay_rate.replace("£", "")
 
     if outsourcer_pay_rate.__contains__('+'):
-        outsourcer_pay_range = float(outsourcer_pay_range.replace('+', ''))
-        outsourcer_pay_range *= (1.0 - PAY_RATE_MARGIN)
-    elif freelancer_pay_rate.__contains__('+'):
-        freelancer_pay_range = float(freelancer_pay_range.replace('+', ''))
+        outsourcer_pay_range = [float(outsourcer_pay_range.replace('+', ''))]
+        outsourcer_pay_range[0] *= (1.0 - PAY_RATE_MARGIN)
     else:
         outsourcer_pay_range = [float(number) for number in outsourcer_pay_range.split('-')]
+
+    if freelancer_pay_rate.__contains__('+'):
+        freelancer_pay_range = [float(freelancer_pay_range.replace('+', ''))]
+    else:
         freelancer_pay_range = [float(number) for number in freelancer_pay_range.split('-')]
 
     if len(outsourcer_pay_range) == len(freelancer_pay_range) == 1:
@@ -425,7 +474,6 @@ def getUserData(email):
     custom_user = CustomUser.objects.get(email=email)
     user = get_object_or_404(User, user=custom_user)
     return user
-    return user
 
 
 class CheckUserInfoFilled(APIView):
@@ -481,10 +529,6 @@ class UpdateUserView(APIView):
         return Response(data=serializer.data, status=status.HTTP_200_OK)
 
 
-from django.conf import settings
-from django.http import JsonResponse
-
-
 class RetrieveUserPicture(APIView):
     def get(self, request):
         try:
@@ -500,10 +544,8 @@ class RetrieveUserPicture(APIView):
 
             return HttpResponse(image_data, content_type=content_type)
 
-
         except ObjectDoesNotExist as e:
             return Response(f"{e}")
-
 
 
 class Goodworks(APIView):
@@ -525,27 +567,45 @@ class Goodworks(APIView):
         except ObjectDoesNotExist as e:
             return Response(f"{e}")
 
-        job_context_dict = {
-            'title': workpost.title,
-            'job': job.user_job_name,
-            'description': workpost.description,
-            'hourly_rate': workpost.hourly_rate,
-            'location': workpost.location.location,
-            'company': workpost.outsourcer.company,
-            'company': workpost.outsourcer.company,
-            'outsourcer': workpost.outsourcer.user.firstname + ' ' + workpost.outsourcer.user.surname,
-            'outsourcer_id': workpost.outsourcer.pk,
-            'outsourcer_values': values,
-            'user_id': user.pk,
-            'job_id': workpost.pk,
-        }
+        if role == "freelancer":
+            job_context_dict = {
+                'title': workpost.title,
+                'job': job.user_job_name,
+                'description': workpost.description,
+                'hourly_rate': workpost.hourly_rate,
+                'location': workpost.location.location,
+                'company': workpost.outsourcer.company,
+                'outsourcer': workpost.outsourcer.user.firstname + ' ' + workpost.outsourcer.user.surname,
+                'outsourcer_email': workpost.outsourcer.user.user.email,
+                'outsourcer_id': workpost.outsourcer.pk,
+                'outsourcer_values': values,
+                'user_id': user.pk,
+                'job_id': workpost.pk,
+            }
+        else:
+            freelancer_values = [value.social_value_name for value in user.values.all()]
+            job_context_dict = {
+                'freelancer': workmatch.freelancer.user.firstname + ' ' + workmatch.freelancer.user.surname,
+                'freelancer_email': workmatch.freelancer.user.user.email,
+                'timezone': str(user.timezone),
+                'location': user.location.location,
+                'job': job.user_job_name,
+                'values': freelancer_values,
+                'user_id': user.pk,
+                'job_id': workpost.pk,
+            }
 
         return Response(job_context_dict)
 
 
 def getFreelancerJobPost(user):
     freelancer = Freelancer.objects.get(user=user)
-    workmatch = WorkMatch.objects.filter(freelancer=freelancer, freelancer_confirmed=None).first()
+    try:
+        outsourcer = Outsourcer.objects.get(user=user)
+        workmatch = WorkMatch.objects.exclude(outsourcer=outsourcer).filter(freelancer=freelancer, freelancer_confirmed=None).first()
+    except ObjectDoesNotExist:
+        workmatch = WorkMatch.objects.filter(freelancer=freelancer, freelancer_confirmed=None).first()
+
     return workmatch
 
 def getOutsourcerJobPost(user):
@@ -558,15 +618,23 @@ class DecideWorkMatch(APIView):
     def post(self, request):
         try:
             user_id = request.data.get('user_id')
-            job_post_id = request.data.get('job_id')
             user = get_object_or_404(User, id=user_id)
-            freelancer = get_object_or_404(Freelancer, user=user)
+            job_post_id = request.data.get('job_id')
             job_post = get_object_or_404(JobPost, id=job_post_id)
 
-            work_match = WorkMatch.objects.filter(freelancer=freelancer, job_post=job_post, freelancer_confirmed=None).first()
-            work_match.freelancer_confirmed = request.data.get('status')
-
-            work_match.save()
+            action_taker = request.data.get('action_taker')
+            if action_taker == 'freelancer':
+                freelancer = get_object_or_404(Freelancer, user=user)
+                work_match = WorkMatch.objects.filter(freelancer=freelancer, job_post=job_post,
+                                                      freelancer_confirmed=None).first()
+                work_match.freelancer_confirmed = request.data.get('status')
+                work_match.save()
+            else:
+                outsourcer = get_object_or_404(Outsourcer, user=user)
+                work_match = WorkMatch.objects.filter(outsourcer=outsourcer, job_post=job_post,
+                                                      outsourcer_confirmed=None).first()
+                work_match.outsourcer_confirmed = request.data.get('status')
+                work_match.save()
             return Response(status=status.HTTP_200_OK)
 
         except ObjectDoesNotExist as e:
@@ -580,10 +648,10 @@ class GoodFriends(APIView):
             custom_user = CustomUser.objects.get(email=request.data.get('email'))
             user = User.objects.get(user=custom_user)
             friend_match = FriendMatch.objects.filter((Q(user1=user) & Q(status_user1=None)) | (Q(user2=user) & Q(status_user2=None))).first()
-            if friend_match == None:
+            if friend_match is None:
                 return Response("No matches.")
 
-            if friend_match.user2==user:
+            if friend_match.user2 == user:
                 friend = friend_match.user1
             else:
                 friend = friend_match.user2
@@ -599,17 +667,17 @@ class GoodFriends(APIView):
         friend_context_dict = {
             'name': friend.firstname + ' ' + friend.surname,
             'values': values,
+            'work_type': friend.work_of_interest.user_job_name,
             'location': friend.location.location,
             'timezone': str(friend.timezone),
-            'timezone_difference': str(friend.time_diff_tolerance)[:5:],
             'friend_id': friend.pk,
             'user_id': user.pk
         }
 
         return Response(friend_context_dict)
 
-class DecideFriendMatch(APIView):
 
+class DecideFriendMatch(APIView):
     def post(self, request):
         try:
             user = User.objects.get(pk=request.data.get('user_id'))
@@ -651,7 +719,6 @@ class GetFreelancerAndOutsourcerIfExists(APIView):
         response = {}
         try:
             freelancer = Freelancer.objects.get(user=user)
-            response['isFreelancer'] = 1
             freelancer_dict = model_to_dict(freelancer)
 
             work_types = [str(job) for job in freelancer_dict['work_types']]
@@ -666,7 +733,7 @@ class GetFreelancerAndOutsourcerIfExists(APIView):
                                    'skills': skills}
             
             response = {'freelancer': freelancer_response,
-                        'isFreelancer': 1}
+                        'isFreelancer': 1,}
         except Freelancer.DoesNotExist:
             response['isFreelancer'] = 0
             
@@ -708,3 +775,85 @@ class GetJobPost(APIView):
         response['job_post']['could_haves'] = [str(skill) for skill in OutsourcerSkillSet.objects.filter(job_post=job_post, required=False)]
         response['job_post']['outsourcers_company'] = outsourcer.company
         return Response(response, status=status.HTTP_200_OK)
+    
+
+class GetAcceptedMatches(APIView):
+    def post(self, request):
+        type = request.data.get('type')
+        user = getUserData(request.data.get('email'))
+        if type == 'freelancer':
+            freelancer = Freelancer.objects.filter(user=user)[0]
+            matches = WorkMatch.objects.filter(Q(freelancer=freelancer) & (Q(outsourcer_confirmed='yes') | Q(outsourcer_confirmed='Yes')) & (Q(freelancer_confirmed='yes') | Q(freelancer_confirmed='Yes')))
+            job_posts = [match.job_post for match in matches]
+            job_post_dict = {job.id: model_to_dict(job, fields=('id', 'title', 'hourly_rate', 'description')) for job in job_posts}
+
+            for id, job_dict in job_post_dict.items():
+                job = JobPost.objects.filter(id=id)[0]
+                outsourcer = job.outsourcer
+                job_dict['outsourcer'] = model_to_dict(outsourcer)
+                job_dict['outsourcer_email'] = job.outsourcer.user.user.email
+                job_dict['location'] = str(job.location)
+                job_dict['time_diff_tolerance'] = str(job.time_diff_tolerance)
+                job_dict['job_types'] = [str(job_type) for job_type in job.job_types.all()]
+                job_dict['social_values'] = [str(soc_value) for soc_value in job.social_values.all()]
+
+            if (job_post_dict == {}):
+                job_post_dict = 'no matches'
+                
+            return Response(job_post_dict, status=status.HTTP_200_OK)
+        elif type == 'outsourcer':
+            outsourcer = Outsourcer.objects.filter(user=user)[0]
+            matches = WorkMatch.objects.filter(Q(outsourcer=outsourcer) & (Q(outsourcer_confirmed='yes') | Q(outsourcer_confirmed='Yes')) & (Q(freelancer_confirmed='yes') | Q(freelancer_confirmed='Yes')))
+            response = {}
+            for match in matches:
+                response[match.job_post.title] = []
+
+            outsourcer_job_posts = JobPost.objects.filter(outsourcer=outsourcer)
+            for job in outsourcer_job_posts:
+                for match in matches:
+                    if job == match.job_post:
+                        freelancer = match.freelancer
+
+                        freelancer_dict = model_to_dict(freelancer)
+                        freelancer_user = freelancer.user
+                        user_dict = model_to_dict(freelancer_user)
+                        freelancer_email = freelancer_user.user.email
+                        candidate = {'firstname': freelancer_user.firstname,
+                                     'surname': freelancer_user.surname,
+                                     'location': str(freelancer_user.location),
+                                     'timezone': str(freelancer_user.timezone),
+                                     'time_diff_tolerance': str(freelancer.time_diff_tolerance),
+                                     'email': freelancer_email,
+                                     'hourly_rate': freelancer.hourly_rate,
+                                     'work_types': [str(job) for job in freelancer_dict['work_types']],
+                                     'values': [str(value) for value in user_dict['values']]
+                                     }
+                        response[match.job_post.title].append(candidate)
+
+            if (response == {}):
+                response = 'no matches'
+
+            return Response(response, status=status.HTTP_200_OK)
+        else:
+            return Response(status=status.HTTP_400_BAD_REQUEST)        
+
+
+class Unmatch(APIView):
+    def post(self, request):
+        freelancer_email = request.data.get('freelancer_email')
+        outsourcer_email = request.data.get('outsourcer_email')
+        job_title = request.data.get('job_title')
+
+        freelancer_user = getUserData(freelancer_email)
+        outsourcer_user = getUserData(outsourcer_email)
+
+        freelancer = Freelancer.objects.filter(user=freelancer_user)[0]
+        outsourcer = Outsourcer.objects.filter(user=outsourcer_user)[0]
+
+        job_post = JobPost.objects.filter(outsourcer=outsourcer, title=job_title)[0]
+
+        workmatch = WorkMatch.objects.filter(freelancer=freelancer, outsourcer=outsourcer, job_post=job_post)[0]
+        workmatch.freelancer_confirmed = None
+        workmatch.outsourcer_confirmed = None
+        workmatch.save()
+        return Response(status=status.HTTP_200_OK)

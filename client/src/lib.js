@@ -2,6 +2,8 @@ import axios from "axios";
 import store from '@/store/index.js';
 import router from '@/router/index.js'
 
+
+
 export async function Login(props, routeTo, isFilledUserInfo) {
     let errors = null;
     await axios.post("api/login/", props)
@@ -56,18 +58,18 @@ export async function GetWorkMatches(email, role) {
     return response.data
 }
 
-export async function AcceptWorkMatch(user_id, job_id) {
-    const response = await axios.post("/api/goodworks/change_workmatch_status/", {'user_id': user_id,'job_id': job_id, 'status':'yes'})
+export async function AcceptWorkMatch(user_id, job_id, action_taker) {
+    const response = await axios.post("/api/goodworks/change_workmatch_status/", {'user_id': user_id,'job_id': job_id, 'status':'yes', 'action_taker': action_taker})
     return response.data
 }
 
-export async function RejectWorkMatch(user_id, job_id) {
-    const response = await axios.post("/api/goodworks/change_workmatch_status/", {'user_id': user_id,'job_id': job_id,  'status':'no'})
+export async function RejectWorkMatch(user_id, job_id, action_taker) {
+    const response = await axios.post("/api/goodworks/change_workmatch_status/", {'user_id': user_id,'job_id': job_id,  'status':'no', 'action_taker': action_taker})
     return response.data
 }
 
-export async function MaybeWorkMatch(user_id, job_id) {
-    const response = await axios.post("/api/goodworks/change_workmatch_status/", {'user_id': user_id,'job_id': job_id,  'status':'maybe'})
+export async function MaybeWorkMatch(user_id, job_id, action_taker) {
+    const response = await axios.post("/api/goodworks/change_workmatch_status/", {'user_id': user_id,'job_id': job_id,  'status':'maybe', 'action_taker': action_taker})
     return response.data
 }
 
@@ -79,12 +81,17 @@ export async function GetFriendMatches(email) {
 }
 
 export async function AcceptFriendMatch(friend_id, user_id) {
-    const response = await axios.post("/api/goodfriends/change_friend_status/", {'user_id': user_id, 'friend_id': friend_id, 'user_status':1})
+    const response = await axios.post("/api/goodfriends/change_friend_status/", {'user_id': user_id, 'friend_id': friend_id, 'user_status':'yes'})
     return response.data
 }
 
 export async function RejectFriendMatch(friend_id, user_id) {
-    const response = await axios.post("/api/goodfriends/change_friend_status/", {'user_id': user_id, 'friend_id': friend_id, 'user_status':0})
+    const response = await axios.post("/api/goodfriends/change_friend_status/", {'user_id': user_id, 'friend_id': friend_id, 'user_status':'no'})
+    return response.data
+}
+
+export async function MaybeFriendMatch(friend_id, user_id) {
+    const response = await axios.post("/api/goodfriends/change_friend_status/", {'user_id': user_id, 'friend_id': friend_id, 'user_status':'maybe'})
     return response.data
 }
 
@@ -137,4 +144,17 @@ export function fixLocation(location){
     });
 
     return location_words_fixed.join(" ");
+}
+
+export async function GetAcceptedMatches(email, type){
+    let response = await axios.post('/api/get_accepted_matches', {'email': email, 'type': type})
+    return response.data;
+}
+
+export async function SendMail(to, subject) {
+    window.location.href = "mailto:" + to + "?subject=" + subject;
+}
+
+export async function Unmatch(freelancer_email, outsourcer_email, job_title){
+    await axios.post('/api/unmatch', {'freelancer_email': freelancer_email, 'outsourcer_email': outsourcer_email, 'job_title': job_title})
 }

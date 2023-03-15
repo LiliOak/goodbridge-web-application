@@ -38,9 +38,6 @@
   </body>
 </template>
 
-
-
-
 <style scoped>
 
 .container {
@@ -125,6 +122,4 @@ img {
     bottom: 4px;
   }
 }
-
-
 </style>

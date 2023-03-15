@@ -168,9 +168,9 @@ def populate():
          "email": "john.johnson@gmail.com",
          "location": "Europe",
          "timezone": pytz.timezone("Europe/London"),
-         "time_diff_tolerance": datetime.time(3, 0, 0),
          "bio": "Every moment is a miracle and my photos capture this beauty.",
          "values": ["Sexual Health", "Mental Health", "Disability Right"],
+         "work_of_interest": "Admin Support",
          "freelancer_data": {
              "hourly_rate": "£20-£30",
              "time_diff_tolerance": datetime.time(3, 0, 0),
@@ -191,9 +191,9 @@ def populate():
          "email": "tom.tomlinson@gmail.com",
          "location": "Europe",
          "timezone": pytz.timezone("Europe/Riga"),
-         "time_diff_tolerance": datetime.time(2, 0, 0),
          "bio": "I like taking photos of the wild and also animate various stories.",
          "values": ["Sexual Health", "Climate Justice"],
+         "work_of_interest": "Animation",
          "freelancer_data": {
              "hourly_rate": "£20-£30",
              "time_diff_tolerance": datetime.time(2, 0, 0),
@@ -214,9 +214,9 @@ def populate():
          "email": "andy.anderson@gmail.com",
          "location": "Europe",
          "timezone": pytz.timezone("Europe/Amsterdam"),
-         "time_diff_tolerance": datetime.time(1, 30, 0),
          "bio": "I was inspired to help people understand themselves better via photography and created a company named The Great Lens for this cause.",
          "values": ["COVID19", "Mental Health", "Voting Rights"],
+         "work_of_interest": "Animation",
          "freelancer_data": None,
          "outsourcer_data": {
              "company": "The Great Lens"
@@ -289,13 +289,13 @@ def add_custom_user(dictionary):
 
 def add_user(dictionary):
     location = Location.objects.get(location=dictionary["location"])
-    time_diff_tolerance = dictionary["time_diff_tolerance"]
-    user = User.objects.get_or_create(user=dictionary["custom_user"], location=location, time_diff_tolerance=time_diff_tolerance)[0]
+    user = User.objects.get_or_create(user=dictionary["custom_user"], location=location)[0]
     user.firstname = dictionary["firstname"]
     user.surname = dictionary["surname"]
     user.timezone = dictionary["timezone"]
-    user.time_diff_tolerance = dictionary["time_diff_tolerance"]
     user.bio = dictionary["bio"]
+    user_job = UserJob.objects.get(user_job_name=dictionary["work_of_interest"])
+    user.work_of_interest = user_job
 
     for value_name in dictionary["values"]:
         value = SocialValue.objects.get(social_value_name=value_name)

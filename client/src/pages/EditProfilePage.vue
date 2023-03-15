@@ -57,8 +57,10 @@
 import Multiselect from 'vue-multiselect';
 </script>
 
-<script>
+<script scoped>
+
   import axios from 'axios'
+  
   import {GetUser, fixLocation, GetUserPicture} from '@/lib'
   export default {
       data() {

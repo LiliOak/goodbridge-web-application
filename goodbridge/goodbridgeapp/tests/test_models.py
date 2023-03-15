@@ -25,9 +25,9 @@ class UserTests(TestCase):
         john_custom_user.save()
         adam_custom_user.save()
 
-        User.objects.create(user=john_custom_user, firstname="John", surname="Doe", location=location, time_diff_tolerance="01:00")
+        User.objects.create(user=john_custom_user, firstname="John", surname="Doe", location=location)
 
-        User.objects.create(user=adam_custom_user, firstname="Adam", surname="Adamson",location=location, time_diff_tolerance="01:00")
+        User.objects.create(user=adam_custom_user, firstname="Adam", surname="Adamson",location=location)
 
         SocialValue.objects.create(social_value_name="value 1")
         SocialValue.objects.create(social_value_name="value 2")
@@ -77,7 +77,7 @@ class JobTests(TestCase):
         adam_custom_user.save()
 
         User.objects.create(user=adam_custom_user, firstname="Adam", surname="Adamson",
-                            location=location, time_diff_tolerance="01:00")
+                            location=location)
 
         user_adam = User.objects.get(firstname="Adam")
         Outsourcer.objects.create(user=user_adam, company="JP Morgan")
@@ -140,10 +140,10 @@ class FriendMatchTests(TestCase):
         adam_custom_user.save()
 
         User.objects.create(user=john_custom_user ,firstname="John", surname="Doe",
-                            location=location, time_diff_tolerance="01:00")
+                            location=location)
 
         User.objects.create(user=adam_custom_user, firstname="Adam", surname="Adamson",
-                            location=location, time_diff_tolerance="01:00")
+                            location=location)
         
         user_john = User.objects.get(firstname="John")
         user_adam = User.objects.get(firstname="Adam")
