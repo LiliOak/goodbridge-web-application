@@ -3,6 +3,7 @@
     <div class="container_for_content">
         <div v-if="friend_context_dict.toString() === 'No matches.'">
           <p> No friends matching your current values. Come back another time!</p>
+          <button class="button_for_buttoning" @click="this.$router.push('/')">Home</button>
         </div>
         <div v-else-if="friend_context_dict" >
           <!--#TODO add friend picture -->

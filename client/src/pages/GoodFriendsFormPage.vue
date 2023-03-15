@@ -26,7 +26,7 @@
   
 <script>
   import Multiselect from 'vue-multiselect';
-  import {GetUser, GetFreelancerAndOutsourcerIfExists} from '@/lib';
+  import {GetUser} from '@/lib';
   import axios from 'axios'
   import Swal from 'sweetalert2'
 
@@ -107,19 +107,14 @@
               let user = response;
               this.selectedLocation = user.location;
               this.selectedValues = user.values.split(", ");
+              if (user.work_of_interest !== 'None'){
+                this.selectedWorkType = user.work_of_interest;
+              }
           })
         },
         async getUserJobs(){
           await axios.get("api/get_user_jobs/").then(response => {
             this.workTypes = response.data;
-          });
-        },
-        async getFreelancerAndOutsourcer(){
-          await GetFreelancerAndOutsourcerIfExists(this.user_email).then(response => {
-            this.isFreelancer = response.isFreelancer;
-            if (this.isFreelancer === 1) {
-              this.selectedWork = response.freelancer_work_types;
-            }
           });
         }
     },
@@ -127,7 +122,6 @@
       this.getUserJobs();
       this.getInfoData();
       this.loadUser();
-      this.getFreelancerAndOutsourcer();
     }
   }
 </script>

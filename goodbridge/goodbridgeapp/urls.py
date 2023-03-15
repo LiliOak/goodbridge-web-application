@@ -34,5 +34,6 @@ urlpatterns = [
     path('get_job_post', GetJobPost.as_view(), name='get_job_post'),
     path('get_accepted_matches', GetAcceptedMatches.as_view(), name='get_accepted_matches'),
     path('unmatch', Unmatch.as_view(), name='unmatch'),
-
+    path('get_friends', GetFriendsView.as_view(), name='get_friends'),
+    path('unfriend', Unfriend.as_view(), name='unfriend'),
 ]
