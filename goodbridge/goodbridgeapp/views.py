@@ -503,6 +503,7 @@ class RetrieveUserView(APIView):
 
         dict_user['picture_url'] = "../" + user.picture.url[user.picture.url.find("asset")::]
 
+        dict_user['work_of_interest'] = str(user.work_of_interest)
         return Response(dict_user)
 
 
@@ -856,4 +857,47 @@ class Unmatch(APIView):
         workmatch.freelancer_confirmed = None
         workmatch.outsourcer_confirmed = None
         workmatch.save()
+        return Response(status=status.HTTP_200_OK)
+    
+
+class GetFriendsView(APIView):
+    def post(self, request):
+        user = getUserData(request.data.get('email'))
+        matches = FriendMatch.objects.filter((Q(user1=user) | Q(user2=user))
+                                             & (Q(status_user1='yes') | Q(status_user1='Yes'))
+                                             & (Q(status_user2='yes') | Q(status_user2='Yes')))
+        
+        response = {}
+        for match in matches:
+            if match.user1 == user:
+                response[match.user2.firstname] = user_to_dict(match.user2)
+            else:
+                response[match.user1.firstname] = user_to_dict(match.user1)
+        
+        if (response == {}):
+            response = 'no matches'
+        return Response(response, status=status.HTTP_200_OK)
+
+def user_to_dict(user):
+    response = {'firstname': user.firstname,
+                'surname': user.surname,
+                'location': str(user.location),
+                'timezone': str(user.timezone),
+                'values': [str(value) for value in user.values.all()],
+                'work_of_interest': str(user.work_of_interest),
+                'email': user.user.email}
+
+    return response
+
+class Unfriend(APIView):
+    def post(self, request):
+        user1_email = request.data.get('email1')
+        user2_email = request.data.get('email2')
+        user1 = getUserData(user1_email)
+        user2 = getUserData(user2_email)
+
+        match = FriendMatch.objects.filter((Q(user1=user1) & Q(user2=user2)) | (Q(user1=user2) & Q(user2=user1)))[0]
+        match.status_user1 = None
+        match.status_user2 = None
+        match.save()
         return Response(status=status.HTTP_200_OK)
