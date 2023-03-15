@@ -45,8 +45,9 @@
     </div>
 </template>
 
-<script>
+<script setup>
   import axios from 'axios'
+  
   import {GetUser, fixLocation, GetUserPicture} from '@/lib'
   import Multiselect from 'vue-multiselect';
   export default {

@@ -2,6 +2,8 @@ import axios from "axios";
 import store from '@/store/index.js';
 import router from '@/router/index.js'
 
+
+
 export async function Login(props, routeTo, isFilledUserInfo) {
     let errors = null;
     await axios.post("api/login/", props)
@@ -142,4 +144,17 @@ export function fixLocation(location){
     });
 
     return location_words_fixed.join(" ");
+}
+
+export async function GetAcceptedMatches(email, type){
+    let response = await axios.post('/api/get_accepted_matches', {'email': email, 'type': type})
+    return response.data;
+}
+
+export async function SendMail(to, subject) {
+    window.location.href = "mailto:" + to + "?subject=" + subject;
+}
+
+export async function Unmatch(freelancer_email, outsourcer_email, job_title){
+    await axios.post('/api/unmatch', {'freelancer_email': freelancer_email, 'outsourcer_email': outsourcer_email, 'job_title': job_title})
 }

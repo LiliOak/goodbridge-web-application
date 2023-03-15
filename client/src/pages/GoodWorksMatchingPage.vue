@@ -7,7 +7,7 @@
 </template>
 
 <script>
-import {GetWorkMatches, fixLocation} from "@/lib";
+import {GetWorkMatches, fixLocation, MaybeWorkMatch} from "@/lib";
 import OutsourcerCard from "@/components/OutsourcerCard";
 import FreelancerCard from "@/components/FreelancerCard";
 export default {
@@ -37,6 +37,9 @@ export default {
         }
       })
     },
+    async maybeMatch() {
+      await MaybeWorkMatch(this.job_context_dict.user_id, this.job_context_dict.job_id).then(window.location.reload())
+    }
   },
   created(){
     this.getData();

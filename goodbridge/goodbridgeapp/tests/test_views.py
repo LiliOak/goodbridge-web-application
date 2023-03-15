@@ -370,6 +370,84 @@ class GetFreelancerAndOutsourcerIfExistsTests(APITestCase):
         self.assertEquals(response['isOutsourcer'], 1)
 
 
+class GetAcceptedMatchesNoMatchesTests(APITestCase):
+    def setUp(self):
+        populate()
+
+    def test_freelancer_no_matches(self):
+        sign_up_freelancer_form = create_sign_up_form_data('freelancer@example.com')
+        freelancer_info_data = create_user_info_form_data('freelancer@example.com')
+        
+        self.client.post('/api/register/', sign_up_freelancer_form, format='json')        
+        self.client.post('/api/userinfo/', freelancer_info_data, format='json')
+
+        # sign up as freelancer
+        self.freelancer_form = create_freelancer_form_data('freelancer@example.com')
+        self.client.post("/api/goodworks-match/?type=freelancer", self.freelancer_form, format='json')
+
+        response =  self.client.post('/api/get_accepted_matches', {'email': 'freelancer@example.com', 'type': 'freelancer'})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data, 'no matches')
+
+    def test_outsourcer_no_matches(self):
+
+        sign_up_outsourcer_form = create_sign_up_form_data('outsourcer@example.com')
+        outsourcer_info_data = create_user_info_form_data('outsourcer@example.com')
+        self.client.post('/api/register/', sign_up_outsourcer_form, format='json')        
+        self.client.post('/api/userinfo/', outsourcer_info_data, format='json')
+        self.outsourcer_form = create_outsourcer_form_data('outsourcer@example.com')
+        self.client.post("/api/goodworks-match/?type=outsourcer", self.outsourcer_form, format='json')
+
+        response =  self.client.post('/api/get_accepted_matches', {'email': 'outsourcer@example.com', 'type': 'outsourcer'})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data, 'no matches')
+
+
+
+class GetAcceptedMatchesTests(APITestCase):
+    def setUp(self):
+        populate()
+        sign_up_freelancer_form = create_sign_up_form_data('freelancer@example.com')
+        freelancer_info_data = create_user_info_form_data('freelancer@example.com')
+        self.client.post('/api/register/', sign_up_freelancer_form, format='json')        
+        self.client.post('/api/userinfo/', freelancer_info_data, format='json')
+        self.freelancer_form = create_freelancer_form_data('freelancer@example.com')
+        self.client.post("/api/goodworks-match/?type=freelancer", self.freelancer_form, format='json')
+
+
+        sign_up_outsourcer_form = create_sign_up_form_data('outsourcer@example.com')
+        outsourcer_info_data = create_user_info_form_data('outsourcer@example.com')
+        self.client.post('/api/register/', sign_up_outsourcer_form, format='json')        
+        self.client.post('/api/userinfo/', outsourcer_info_data, format='json')
+        self.outsourcer_form = create_outsourcer_form_data('outsourcer@example.com')
+        self.client.post("/api/goodworks-match/?type=outsourcer", self.outsourcer_form, format='json')
+
+        freelancer_custom_user = CustomUser.objects.filter(email='freelancer@example.com')[0]
+        freelancer_user = User.objects.filter(user=freelancer_custom_user)[0]
+        freelancer = Freelancer.objects.filter(user=freelancer_user)[0]
+
+        outsourcer_custom_user = CustomUser.objects.filter(email='outsourcer@example.com')[0]
+        outsourcer_user = User.objects.filter(user=outsourcer_custom_user)[0]
+        outsourcer_user_id = outsourcer_user.pk
+        freelancer_user_id = freelancer_user.pk
+        workmatch =  WorkMatch.objects.filter(freelancer=freelancer)[0]
+        self.job_post = workmatch.job_post
+        self.job_id = self.job_post.pk
+
+        self.client.post("/api/goodworks/change_workmatch_status/", {'user_id': freelancer_user_id,'job_id': self.job_id, 'status':'yes', 'action_taker': 'freelancer'})
+        self.client.post("/api/goodworks/change_workmatch_status/", {'user_id': outsourcer_user_id,'job_id': self.job_id, 'status':'yes', 'action_taker': 'outsourcer'})
+
+    def test_freelancer_with_matches(self):
+
+        response = self.client.post('/api/get_accepted_matches', {'email': 'freelancer@example.com', 'type': 'freelancer'})
+        self.assertEqual(response.data[self.job_id]['title'], self.job_post.title)
+
+    def test_outsourcer_with_matches(self):
+
+        response = self.client.post('/api/get_accepted_matches', {'email': 'outsourcer@example.com', 'type': 'outsourcer'})
+        self.assertEqual(list(response.data.keys())[0], self.job_post.title)
+
+
 class GoodfriendsViewTests(APITestCase):
     def setUp(self):
         populate()
@@ -383,3 +461,5 @@ class GoodfriendsViewTests(APITestCase):
         self.client.post("/api/goodfriends-match/", self.goodfriends_form_data, format='json')
         response = self.client.post("/api/goodfriends/retrieve_friends/", {'email': "john.johnson@gmail.com"}, format='json')
         self.assertEqual(response.data["work_type"], self.goodfriends_form_data["work_type"])
+
+
