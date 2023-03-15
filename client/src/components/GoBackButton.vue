@@ -1,4 +1,4 @@
-<template lang="html">
+<template lang="jade">
   <div class="box">
     <button @click="goBack">
       <font-awesome-icon class='icon' icon="fa-solid fa-arrow-left" />

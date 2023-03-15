@@ -31,12 +31,11 @@
   </body>
 </template>
 
-<script setup>
-import GoBackButton from '@/components/GoBackButton';
-</script>
+
 
 <script>
   import axios from "axios";
+  
   import {Login} from "@/lib";
   export default {
     name: 'SignUp',

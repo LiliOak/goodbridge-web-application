@@ -124,6 +124,7 @@ button {
 
   </style>
 
+
 <script>
   import {GetUser, GetFreelancerAndOutsourcerIfExists} from '@/lib'
   export default {
