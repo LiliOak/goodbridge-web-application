@@ -1,7 +1,7 @@
 <template>
   <body>
     <div class="row">
-      <div class="container">
+      <div class="container_for_content">
         <div class="row text-row">
           <h1>User Information</h1>
         </div>
@@ -32,8 +32,8 @@
             </option>
           </select><br>
 
+          <label for="values">Choose your values</label>
           <div class="values">
-            <p for="values">Choose your values</p>
             <multiselect v-model="selectedValues" min="2" max="6" :options=values :multiple="true" :close-on-select="false" placeholder="Choose your values">
             </multiselect>
           </div>
@@ -132,7 +132,6 @@ h2 {
 }
 label{
   display: inline-block;
-  float: left;
   clear: left;
   width: 250px;
   text-align: center;
@@ -149,14 +148,6 @@ input{
   color: white;
 }
 
-.container {
-  background: #F5EAE7;
-  height: 100%;
-  width: 500px;
-  margin: 5% auto;
-  border-radius: 10px;
-  padding: 15px 20px;
-}
 
 label {
   font-weight: bold;
