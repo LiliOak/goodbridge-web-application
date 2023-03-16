@@ -1,12 +1,12 @@
 <template>
-    <div>
+    <div class="container_for_content">
       <h1>Our Latest Newsletter</h1>
       <h2>{{ title }}</h2>
       <p>{{ date }}</p>
       <p>{{ content }}</p>
     </div>
 
-    <div class="container">
+    <div class="container_for_content">
     <header>
       <h1>Subscribe to our Newsletter</h1>
       <p>Stay up to date with our latest news and promotions</p>
@@ -36,74 +36,7 @@ export default {
 </script>
 
 <style scoped>
-  h1 {
-    text-align: center;
-    font-size: 2rem;
-  }
-
-  h2 {
-    font-weight: bold;
-    margin-bottom: 1rem;
-    font-size: 1.5rem;
-  }
-
-  p {
-    line-height: 1.5;
-    margin-bottom: 1rem;
-    font-size: 2.5vh;
-  }
 
 
-  .container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 2rem;
-  }
-
-  header {
-    margin-bottom: 2rem;
-  }
-
-  form {
-    width: 60%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  label,
-  input,
-
-
-
-
-
-
-  @media (max-width: 768px) {
-    form {
-      width: 80%;
-    }
-  }
-
-  @media (max-width: 767px) {
-    h1 {
-      font-size: 1.5rem;
-
-    }
-
-    h2 {
-      font-size: 1.25rem;
-
-    }
-
-    p {
-      font-size: 0.875rem;
-    }
-  }
-
-  @media (max-width: 480px) {
-
-}
 
 </style>

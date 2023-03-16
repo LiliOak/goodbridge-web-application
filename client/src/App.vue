@@ -92,7 +92,7 @@ router-link {
 
 .container_for_content {
   height: 100%;
-  width: 70%;
+  width: 50%;
   margin: auto;
   margin-top: 30px;
   padding: 30px;
@@ -158,7 +158,7 @@ form {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 80%;
+  width: 50%;
   align-self: center;
 }
 form input {
@@ -188,9 +188,12 @@ td{
   padding-right: 1em;
 }
 
-@media (max-width: 500px) {
+@media (max-width: 1000px) {
   form {
     width: 100%;
+  }
+  .container_for_content {
+    width: 70%;
   }
 }
 .option{

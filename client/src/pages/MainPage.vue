@@ -2,7 +2,7 @@
 
     <h1 >Welcome to GoodBridge</h1>
 
-    <div id="slideshow-container">
+    <div id="slideshow-container" class="container_for_content">
       <img v-bind:src="currentImage"/>
       <div class="slideshow-text"><strong>{{ currentText }}</strong></div>
       <router-link to='/login'>
@@ -91,10 +91,6 @@ export default {
 
 #slideshow-container{
   position: relative;
-  height: 50%;
-  width: 80%;
-  height: 100%;
-  width: 70%;
   margin: auto;
   margin-top: 30px;
   padding: 30px;
@@ -156,7 +152,6 @@ h1{
 @media screen and (max-width: 500px){
 
   .slideshow-text {
-    width: 80%;
     font-size: 23px;
   }
   #signup-button{
