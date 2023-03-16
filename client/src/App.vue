@@ -158,26 +158,40 @@ form {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 50%;
+  align-self: center;
+  width: 70%;
   align-self: center;
 }
 form input {
   margin: 5px 0;
-  width: 100%;
+  min-width: 60%;
   padding: 10px;
   border: 1px solid lightgrey;
   box-sizing: border-box;
   border-radius: 5px;
 }
+form input[type="submit"] {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  width: 260px;
+  padding: 13px;
+  background-color: #F9680A;
+  border: none;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 10px;
+}
 form textarea{
   border-radius: 5px;
   border: 1px solid lightgrey;
-  width: 100%;
+  min-width: 60%;
   height: 100%;
   margin-bottom: 15px;
   margin-top: 10px;
   padding: 12px 10px;
   box-sizing: border-box;
+  align-self: center;
 }
 
 td{
@@ -186,6 +200,23 @@ td{
 .label{
   font-weight: bold;
   padding-right: 1em;
+}
+
+.slideshow-container img{
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+}
+
+.slideshow-container{
+  position: relative;
+  padding: 2rem 0;
+  height: 50%;
+  width: 80%;
+  margin-left: auto;
+  margin-right: auto;
+  align-content: center;
 }
 
 @media (max-width: 1000px) {

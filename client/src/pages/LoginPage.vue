@@ -1,64 +1,43 @@
 <template>
-  <body>
-  
-    <div class="row">
-      <div class="container">
-        <div class="row text-row">
+      <div class="container_for_content">
           <h2>Login</h2>
           <h3>Or sign up <a href="/signup" style="text-decoration: none;">here</a></h3>
-        </div>
-        <div class="row buttons-row">
-          <div class="button">
-            <div class='image'>
-              <img src="../assets/icons/google.png" />
-            </div>
+
+          <button>
+            <img class='image' src="../assets/icons/google.png" />
             <p class="login">Google!</p>
-          </div>
-          <div class="button">
-            <div class='image'>
-              <img src="../assets/icons/apple.png" />
-            </div>
+          </button>
+
+          <button>
+            <img class='image' src="../assets/icons/apple.png" />
             <p class="login">Apple!</p>
-          </div>
-          <div class="button">
-            <div class='image'>
-              <img src="../assets/icons/facebook.png" />
-            </div>
+          </button>
+
+          <button>
+            <img class='image' src="../assets/icons/facebook.png" />
             <p class="login">Facebook!</p>
-          </div>
-          <div class="button">
-            <div class='image'>
-              <img src="../assets/icons/email.png" />
-            </div>
-            <p><router-link to="/login/email" class="login" style="bottom: 4px;">Email!</router-link></p>
-          </div>
+          </button>
+
+          <button>
+            <img class='image' src="../assets/icons/email.png" />
+            <router-link to="/login/email" class="login" style="bottom: 4px;">Email!</router-link>
+          </button>
         </div>
-      </div>
-    </div>
-  </body>
 </template>
 
 <style scoped>
 
-.container {
-  background: #F5EAE7;
-  max-width: 40%;
-  margin: 8rem auto 0;
+
+button {
+  display: flex;
+  margin: auto;
+  width: 290px;
+  height: 50px;
+  background: #F9680A;
   border-radius: 10px;
-  padding: 15px;
-  padding-bottom: 8rem;
-  margin-top: 10rem;
-}
-
-h2 {
-  font-size: 28px;
   margin-top: 20px;
+  justify-content: center;
 }
-
-h3 {
-  font-size: 20px;
-}
-
 
 
 .image {
@@ -75,28 +54,15 @@ img {
 }
 
 .login {
+  margin: auto;
+  margin-left: 5px;
   font-size: 20px;
   position: relative;
-  bottom: 7px;
-  margin-left: 5px;
   color: white;
   text-decoration: none;
 }
 
 @media screen and (max-width: 768px) {
-  .container {
-    max-width: 80%;
-    margin-top: 8rem;
-  }
-
-  h2 {
-    font-size: 24px;
-  }
-
-  h3 {
-    font-size: 18px;
-  }
-
 
 
   .image {

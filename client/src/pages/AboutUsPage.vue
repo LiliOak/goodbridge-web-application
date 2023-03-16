@@ -59,21 +59,5 @@
   
 <style scoped>
 
-  img{
-    object-fit: cover;
-    width: 100%;
-    height: 100%;
-    border-radius: 20px;
-  }
-
-  .slideshow-container{
-    position: relative;
-    padding: 2rem 0;
-    height: 50%;
-    width: 80%;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
   
 </style>
