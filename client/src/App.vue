@@ -109,6 +109,13 @@ router-link {
   padding-right: 1em;
 }
 .container_for_content img {align-self: center;}
+.container_for_content button {align-self: center;}
+.container_for_content .mini_box{
+  border-radius: 10px;
+  padding: 20px 20px;
+  border: 2px solid gray;
+  align-self: center;
+}
 
 
 h1, h2 {
@@ -162,6 +169,7 @@ form {
   width: 70%;
   align-self: center;
 }
+
 form input {
   margin: 5px 0;
   min-width: 60%;
@@ -170,6 +178,7 @@ form input {
   box-sizing: border-box;
   border-radius: 5px;
 }
+
 form input[type="submit"] {
   margin-top: 1.5rem;
   margin-bottom: 1.5rem;
@@ -182,6 +191,7 @@ form input[type="submit"] {
   cursor: pointer;
   border-radius: 10px;
 }
+
 form textarea{
   border-radius: 5px;
   border: 1px solid lightgrey;
@@ -193,6 +203,17 @@ form textarea{
   box-sizing: border-box;
   align-self: center;
 }
+
+form select {
+  padding: 10px;
+  margin-bottom: 20px;
+  min-width: 60%;
+  border-radius: 5px;
+  border: 1px solid lightgrey;
+  color: dimgrey;
+}
+
+
 
 td{
   padding-bottom: 15px;

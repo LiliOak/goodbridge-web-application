@@ -74,7 +74,7 @@
 
         </table>
 
-        <div class="jobs" v-for="job_post in this.job_posts" v-bind:key="job_post">
+        <div class="mini_box" v-for="job_post in this.job_posts" v-bind:key="job_post">
           <table>
             <tr>
               <td class="label">Title</td>
@@ -117,9 +117,7 @@
             </tr>
           </table>
 
-          <div>
-            <button   @click="redirectOutoutsourcerForm(job_post.id)">Edit</button>
-          </div>          
+          <button   @click="redirectOutoutsourcerForm(job_post.id)">Edit</button>
         </div>
 
       </div>
@@ -144,10 +142,7 @@
     padding-right: 1em;
   }
 
-  .jobs{
-    border-radius: 10px;
-    border: 2px solid gray;
-  }
+  table{ align-self: center}
 
 
 </style>

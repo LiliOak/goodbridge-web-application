@@ -1,49 +1,43 @@
 <template>
-  <body>
-    <div class="row">
-      <div class="container_for_content">
-        <div class="row text-row">
-          <h1>User Information</h1>
+    <div class="container_for_content">
+      <h1>User Information</h1>
+      <form @submit.prevent="submitForm">
+        <label for="firstname">First name:</label>
+        <input type="text" id="firstname" name="firstname" v-model="firstname" required><br>
+
+        <label for="surname">Surname:</label>
+        <input type="text" id="surname" name="surname" v-model="surname" required><br>
+
+        <label for="location">Choose your location:</label>
+        <select v-model="selectedLocation">
+          <option disabled value="" id="location">Please select one</option>
+          <option>Europe</option>
+          <option>Asia</option>
+          <option>North America</option>
+          <option>South America</option>
+          <option>Antarctica</option>
+          <option>Africa</option>
+          <option>Oceania</option>
+        </select><br>
+
+        <label for="timezone">Choose your timezone</label>
+        <select v-model="timezone">
+          <option disabled value="" id="timezone">Please select one</option>
+          <option v-for="tz in timezones" v-bind:key="tz">
+            {{ tz }}
+          </option>
+        </select><br>
+
+        <label for="values">Choose your values</label>
+        <div class="multi">
+          <multiselect v-model="selectedValues" min="2" max="6" :options=values :multiple="true" :close-on-select="false" placeholder="Choose your values">
+          </multiselect>
         </div>
-        <form @submit.prevent="submitForm">
-          <label for="firstname">First name:</label>
-          <input type="text" id="firstname" name="firstname" v-model="firstname" required><br>
 
-          <label for="surname">Surname:</label>
-          <input type="text" id="surname" name="surname" v-model="surname" required><br>
 
-          <label for="location">Choose your location:</label>
-          <select v-model="selectedLocation">
-            <option disabled value="" id="location">Please select one</option>
-            <option>Europe</option>
-            <option>Asia</option>
-            <option>North America</option>
-            <option>South America</option>
-            <option>Antarctica</option>
-            <option>Africa</option>
-            <option>Oceania</option>
-          </select><br>
-
-          <label for="timezone">Choose your timezone</label>
-          <select v-model="timezone">
-            <option disabled value="" id="timezone">Please select one</option>
-            <option v-for="tz in timezones" v-bind:key="tz">
-              {{ tz }}
-            </option>
-          </select><br>
-
-          <label for="values">Choose your values</label>
-          <div class="values">
-            <multiselect v-model="selectedValues" min="2" max="6" :options=values :multiple="true" :close-on-select="false" placeholder="Choose your values">
-            </multiselect>
-          </div>
-          
-
-          <input type="submit" value="Sign Up">
-        </form>
-      </div>
+        <input type="submit" value="Sign Up">
+      </form>
     </div>
-  </body>
 </template>
 
 <script setup>
@@ -109,64 +103,21 @@ import Multiselect from 'vue-multiselect';
   }
 </script>
 
-<style src="vue-multiselect/dist/vue-multiselect.css"></style>
 <style scoped>
 
-.values{
-  margin: auto;
-  width: 75%;
-  padding: 10px;
-}
-
-p{
-  display: inline-block;
-  clear: left;
-  width: 250px;
-  text-align: center;
-  font-weight: bold;
-  margin-right: 10px;
-}
-
-h2 {
-  margin-top: 20px;
-}
-label{
-  display: inline-block;
-  clear: left;
-  width: 250px;
-  text-align: center;
-}
-input{
-  display: inline-block;
-}
-
-
-
-label {
-  font-weight: bold;
-  margin-right: 10px;
-}
-
-input[type="text"],
-input[type="number"], select, multi-select {
+input[type="number"], select {
   padding: 10px;
   margin-bottom: 20px;
-  width: 200px;
+  min-width: 60%;
   border-radius: 5px;
-  border: 1px solid gray;
+  border: 1px solid lightgrey;
 }
 
-input[type="submit"] {
-  margin-bottom: 2rem;
-  margin-top: 1rem;
-  padding: 10px 20px;
-  background: #F9680A;
-  font-size: 1.5vw;
-  cursor: pointer;
-  width: 15vw;
-  height: 3.5vw;
-  border-radius: 10px;
-  border: none;
-  color: white;
+.ms{
+  width:260px;
+  min-width: 60%;
 }
+
 </style>
+<style src="vue-multiselect/dist/vue-multiselect.css"></style>
+

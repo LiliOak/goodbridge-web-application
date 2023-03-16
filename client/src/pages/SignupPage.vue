@@ -1,5 +1,6 @@
 <template>
-    <form @submit.prevent="submitForm" class="container_for_content">
+  <div class="container_for_content">
+    <form @submit.prevent="submitForm" >
       <h1>Sign Up</h1>
 
       <label for="email">Email:</label>
@@ -19,6 +20,7 @@
 
       <input type="submit" value="Sign Up">
     </form>
+  </div>
 </template>
 
 

@@ -31,12 +31,10 @@
 button {
   display: flex;
   margin: auto;
-  width: 290px;
   height: 50px;
   background: #F9680A;
   border-radius: 10px;
   margin-top: 20px;
-  justify-content: center;
 }
 
 
@@ -48,10 +46,7 @@ button {
   margin: 0 15px;
 }
 
-img {
-  max-width: 100%;
-  max-height: 100%;
-}
+
 
 .login {
   margin: auto;
