@@ -9,7 +9,7 @@
 </template>
 
 <script>
-import {GetFriendMatches, fixLocation} from "@/lib";
+import {GetFriendMatches, fixLocation, GetUserPicture} from "@/lib";
 import GoodfriendsCard from "@/components/GoodfriendsCard";
 export default {
   components: {GoodfriendsCard},
@@ -26,6 +26,9 @@ export default {
         if (this.friend_context_dict.location){
           this.friend_context_dict.location = fixLocation(this.friend_context_dict.location)
         }
+        GetUserPicture(this.friend_context_dict.email).then(response => {
+          this.friend_context_dict.picture = response;
+        })
       })
     },
   },
