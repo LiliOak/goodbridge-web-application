@@ -20,7 +20,6 @@ image: python:3.8
 
 stages:
   - build
-  - cleanup
   - django-tests
 
 variables:
@@ -37,19 +36,14 @@ default:
       - ~/.cache/pip
 
 
-
-cleanup:
-  stage: cleanup
-  image: debian:latest
-  script:
-    - rm -rf /cache/*
-
-
 test:
+  image: debian:latest
   stage: django-tests
   before_script:
     # the tzdata package requires user input, causing the pipeline to hang - this fixes it
     - ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
+    - rm -rf /cache/*
+    - df -h
     - apt-get update -y -qq
     - apt-get install -y -qq --no-install-recommends default-mysql-client
     - apt -y install python3.9 python3-pip
