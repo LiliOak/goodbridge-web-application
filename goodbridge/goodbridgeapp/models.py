@@ -106,7 +106,7 @@ class User(models.Model):
     timezone = TimeZoneField(default='UTC', choices=[(tz, tz) for tz in pytz.all_timezones])
     values = models.ManyToManyField(SocialValue)
     bio = models.TextField(blank=True, default=None, null=True)
-    picture = models.ImageField(default=os.path.join(settings.MEDIA_ROOT, 'profile_pics', 'default.jpg'))
+    picture = models.ImageField(default=os.path.join(settings.MEDIA_ROOT, 'profile_pics', 'default.jpg'), max_length=256)
     work_of_interest = models.ForeignKey(UserJob, on_delete=models.CASCADE, null=True, default=None)
 
     def __str__(self):
@@ -126,7 +126,7 @@ class Outsourcer(models.Model):
     company = models.CharField(max_length=256, default=None)
 
 class Skill(models.Model):
-    skill_name = models.CharField(max_length=128)
+    skill_name = models.CharField(max_length=128, unique=True)
     user_job = models.ForeignKey(UserJob, on_delete=models.CASCADE)
 
     def __str__(self):
@@ -156,6 +156,7 @@ class WorkMatch(models.Model):
     job_post = models.ForeignKey(JobPost, on_delete=models.CASCADE)
     outsourcer_confirmed = models.CharField(max_length=5, null=True, default=None, choices=CONFIRMATION_STATUS)
     freelancer_confirmed = models.CharField(max_length=5, null=True, default=None, choices=CONFIRMATION_STATUS)
+    score = models.FloatField(default=0.0)
 
 
 class FreelancerSkillSet(models.Model):
@@ -194,4 +195,5 @@ class FriendMatch(models.Model):
     user2 = models.ForeignKey(User, on_delete=models.CASCADE, related_name='user2')
     status_user1 = models.CharField(max_length=5, null=True, default=None, choices=CONFIRMATION_STATUS)
     status_user2 = models.CharField(max_length=5, null=True, default=None, choices=CONFIRMATION_STATUS)
+    score = models.FloatField(default=0.0)
 
