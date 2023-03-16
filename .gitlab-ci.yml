@@ -42,10 +42,10 @@ test:
   before_script:
     # the tzdata package requires user input, causing the pipeline to hang - this fixes it
     - ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
+    - apt-get update && apt-get install -y sudo
     - sudo rm -rf /cache/*
     - sudo apt-get clean
     - df -h
-    - apt-get update -y -qq
     - apt-get install -y -qq --no-install-recommends default-mysql-client
     - apt -y install python3.9 python3-pip
     - apt -y upgrade
