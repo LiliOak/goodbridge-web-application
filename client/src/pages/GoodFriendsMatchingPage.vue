@@ -2,6 +2,9 @@
   <body class="main">
     <h1>GOODFRIENDS</h1>
     <GoodfriendsCard :friend_context_dict="this.friend_context_dict" />
+    <router-link to="/goodfriends_matches">
+      <button class="button_for_buttoning">Your Friends</button>
+    </router-link>
   </body>
 </template>
 

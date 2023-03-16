@@ -158,3 +158,12 @@ export async function SendMail(to, subject) {
 export async function Unmatch(freelancer_email, outsourcer_email, job_title){
     await axios.post('/api/unmatch', {'freelancer_email': freelancer_email, 'outsourcer_email': outsourcer_email, 'job_title': job_title})
 }
+
+export async function GetFriends(email){
+    let response = await axios.post('/api/get_friends', {'email': email});
+    return response.data;
+}
+
+export async function Unfriend(email1, email2){
+    await axios.post('/api/unfriend', {'email1': email1, 'email2': email2})
+}
