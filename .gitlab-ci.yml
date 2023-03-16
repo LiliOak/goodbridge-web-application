@@ -38,8 +38,8 @@ default:
 before_script:
   # the tzdata package requires user input, causing the pipeline to hang - this fixes it
   - ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
-  - apt-get clean
   - df -h
+  - sudo du -h --max-depth=1
   - apt-get update -y -qq
   - apt-get install -y -qq --no-install-recommends default-mysql-client
   - apt -y install python3.9 python3-pip
