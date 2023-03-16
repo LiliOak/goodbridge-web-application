@@ -1,3 +1,12 @@
+# Licensing
+
+```
+Copyright (c) 2023 Iliyan Kalphov, Gary Allan, Matas Remeika,
+                    Elisabet Tammjarv, Ruberwa Kabishi, Andriy Garbovskyy
+Licensed under the CC Attribution 4.0 International License.
+See LICENSE file in the project root for license information.
+```
+
 # Set up
 
 ## MySQL
