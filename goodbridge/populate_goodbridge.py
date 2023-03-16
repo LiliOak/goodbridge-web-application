@@ -124,13 +124,13 @@ def populate():
         {"user_job_name": "Videography/ Video Editing",
          "skills": [
              "Excellent computer/ technical literacy",
-             "Proficiency with complex camera equipment",
+             "Proficiency using complex camera equipment",
              "Experience with Adobe products including Premiere, After Effects, Photoshop, and Illustrator",
              "Experience cutting and editing recorded footage using features such as colour corrections",
              "Experience creating motion and title graphics",
              "Experience editing audio tracks using software such as Garage Band",
              "Excellent interpersonal skills",
-             "Relative fitness and stamina to work long hours"
+             "Relative fitness and stamina to work extended hours"
              ]},
 
         {"user_job_name": " Visual/ Mixed Media Art",
@@ -232,7 +232,7 @@ def populate():
          "created_at": datetime.datetime(2022, 10, 27, 12, 0, 0, tzinfo=pytz.UTC),
          "job_types": ["Photography", ],
          "social_values": ["Sexual Health", "Mental Health"],
-         "time_diff_tolerance": datetime.time(1, 30, 0),
+         "time_diff_tolerance": datetime.time(2, 0, 0),
          "skill_set": [
              {"user_job": "Photography",
               "skills": [("Experience capturing portraits", True),
