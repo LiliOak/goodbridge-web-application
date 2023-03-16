@@ -45,6 +45,12 @@ before_script:
   - apt -y upgrade
   - pip3 install -r ./goodbridge/requirements.txt
 
+clear:
+  stage: django-tests
+  image: docker:latest
+  script: docker image prune --filter label=stage=intermediate
+
+
 test:
   stage: django-tests
   script:
