@@ -33,6 +33,7 @@ export default {
     }
   },
   mounted() {
+    document.title = 'Goodbridge';
     setInterval(() => {
       this.getAccess()
     }, 50000)
