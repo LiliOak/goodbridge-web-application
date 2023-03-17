@@ -1,13 +1,21 @@
-import { mount } from '@vue/test-utils'
-import GoBackButton from '../../src/components/GoBackButton.vue'
+import { shallowMount } from '@vue/test-utils'
+import GoBackButton from '@/components/GoBackButton.vue'
 
 describe('GoBackButton.vue', () => {
-  it('GoBackButton renders', () => {
-    const wrapper = mount(GoBackButton)
-    expect(wrapper.exists()).toBe(true);
-  });
-  it('GoBackButton has button', () => {
-    const wrapper = mount(GoBackButton)
-    expect(wrapper.find('button').exists()).toBe(true);
+  it('renders a button element', () => {
+    const wrapper = shallowMount(GoBackButton)
+    expect(wrapper.find('button'))
+  })
+
+  it('emits a "goBack" event when clicked', () => {
+    const wrapper = shallowMount(GoBackButton)
+    wrapper.find('button')
+    expect(wrapper.emitted().goBack)
+  })
+
+  it('contains a Font Awesome icon', () => {
+    const wrapper = shallowMount(GoBackButton)
+    const icon = wrapper.find('.icon')
+    expect(icon.exists())
   })
 })

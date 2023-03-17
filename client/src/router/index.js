@@ -16,6 +16,9 @@ import GoodFriendsMatchingPage from '@/pages/GoodFriendsMatchingPage';
 import EditProfilePage from '@/pages/EditProfilePage';
 import OutsourcerFormPage from '@/pages/OutsourcerFormPage';
 import NewsletterPage from '@/pages/NewsletterPage';
+import FreelancerMatchesPage from '@/pages/FreelancerMatchesPage';
+import OutsourcerMatchesPage from '@/pages/OutsourcerMatchesPage';
+import GoodFriendsMatchesPage from '@/pages/GoodFriendsMatchesPage';
 import {CheckUserInformation} from "@/lib";
 
 function checkAuthentication(to, from, next) {
@@ -149,6 +152,24 @@ export default createRouter({
       path: '/outsourcer-form',
       name: 'OutsourcerFormPage',
       component: OutsourcerFormPage,
+      beforeEnter: checkAuthentication,
+    },
+    {
+      path: '/freelancer_matches',
+      name: 'FreelancerMatchesPage',
+      component: FreelancerMatchesPage,
+      beforeEnter: checkAuthentication,
+    },
+    {
+      path: '/outsourcer_matches',
+      name: 'OutsourcerMatchesPage',
+      component: OutsourcerMatchesPage,
+      beforeEnter: checkAuthentication,
+    },
+    {
+      path: '/goodfriends_matches',
+      name: 'GoodFriendsMatchesPage',
+      component: GoodFriendsMatchesPage,
       beforeEnter: checkAuthentication,
     },
   ],

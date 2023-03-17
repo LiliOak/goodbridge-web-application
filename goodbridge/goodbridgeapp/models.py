@@ -91,25 +91,27 @@ class SocialValue(models.Model):
         return self.social_value_name
 
 
+class UserJob(models.Model):
+    user_job_name = models.CharField(max_length=128, unique=True)
+
+    def __str__(self):
+        return self.user_job_name
+
+
 class User(models.Model):
     user = models.OneToOneField(CustomUser, on_delete=models.CASCADE)
     firstname = models.CharField(max_length=128)
     surname = models.CharField(max_length=128)
     location = models.ForeignKey(Location, on_delete=models.CASCADE)
     timezone = TimeZoneField(default='UTC', choices=[(tz, tz) for tz in pytz.all_timezones])
-    time_diff_tolerance = models.TimeField(auto_now=False, null=True, auto_now_add=False, help_text="The allowable matching time difference")
     values = models.ManyToManyField(SocialValue)
     bio = models.TextField(blank=True, default=None, null=True)
-    picture = models.ImageField(default=os.path.join(settings.MEDIA_ROOT, 'profile_pics', 'default.jpg'))
+    picture = models.ImageField(default=os.path.join(settings.MEDIA_ROOT, 'profile_pics', 'default.jpg'), max_length=256)
+    work_of_interest = models.ForeignKey(UserJob, on_delete=models.CASCADE, null=True, default=None)
 
     def __str__(self):
         return f"{self.firstname} {self.surname}"
 
-class UserJob(models.Model):
-    user_job_name = models.CharField(max_length=128, unique=True)
-
-    def __str__(self):
-        return self.user_job_name
     
 class Freelancer(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, unique=True)
@@ -121,10 +123,10 @@ class Freelancer(models.Model):
 
 class Outsourcer(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, unique=True)
-    company = models.CharField(max_length=256, default=None)
+    company = models.CharField(max_length=256, default=None, null=True)
 
 class Skill(models.Model):
-    skill_name = models.CharField(max_length=128)
+    skill_name = models.CharField(max_length=128, unique=True)
     user_job = models.ForeignKey(UserJob, on_delete=models.CASCADE)
 
     def __str__(self):
@@ -142,7 +144,6 @@ class JobPost(models.Model):
     time_diff_tolerance = models.TimeField(auto_now=False, null=True, auto_now_add=False, help_text="The allowable matching time difference")
 
 
-
 class WorkMatch(models.Model):
     CONFIRMATION_STATUS = [
         ('yes', 'Yes'),
@@ -155,6 +156,7 @@ class WorkMatch(models.Model):
     job_post = models.ForeignKey(JobPost, on_delete=models.CASCADE)
     outsourcer_confirmed = models.CharField(max_length=5, null=True, default=None, choices=CONFIRMATION_STATUS)
     freelancer_confirmed = models.CharField(max_length=5, null=True, default=None, choices=CONFIRMATION_STATUS)
+    score = models.FloatField(default=0.0)
 
 
 class FreelancerSkillSet(models.Model):
@@ -182,9 +184,16 @@ class OutsourcerSkillSet(models.Model):
 
 
 class FriendMatch(models.Model):
+    CONFIRMATION_STATUS = [
+        ('yes', 'Yes'),
+        ('maybe', 'Maybe'),
+        ('no', 'No'),
+    ]
+
     id = models.AutoField(primary_key=True)
     user1 = models.ForeignKey(User, on_delete=models.CASCADE, related_name='user1')
     user2 = models.ForeignKey(User, on_delete=models.CASCADE, related_name='user2')
-    status_user1 = models.BooleanField(null=True, default=None)
-    status_user2 = models.BooleanField(null=True, default=None)
+    status_user1 = models.CharField(max_length=5, null=True, default=None, choices=CONFIRMATION_STATUS)
+    status_user2 = models.CharField(max_length=5, null=True, default=None, choices=CONFIRMATION_STATUS)
+    score = models.FloatField(default=0.0)
 

@@ -17,7 +17,8 @@ urlpatterns = [
 
     path('retrieve_user/', RetrieveUserView.as_view(), name='retrieve_user'),
     path('update_user/', UpdateUserView.as_view(), name='update_user'),
-    path('match/', Matching.as_view(), name='algorithm'),
+    path('goodworks-match/', GoodWorksMatching.as_view(), name='goodworks_alg'),
+    path('goodfriends-match/', GoodFriendsMatching.as_view(), name='goodfriends_alg'),
 
     path('retrieve_user_picture/', RetrieveUserPicture.as_view(), name='retrieve_user_picture'),
 
@@ -31,4 +32,8 @@ urlpatterns = [
     path('get_user_jobs/', GetUserJobs.as_view(), name='get_user_jobs'),
     path('get_freelancer_and_outsourcer_if_exists', GetFreelancerAndOutsourcerIfExists.as_view(), name='get_freelancer_and_outsourcer_if_exists'),
     path('get_job_post', GetJobPost.as_view(), name='get_job_post'),
+    path('get_accepted_matches', GetAcceptedMatches.as_view(), name='get_accepted_matches'),
+    path('unmatch', Unmatch.as_view(), name='unmatch'),
+    path('get_friends', GetFriendsView.as_view(), name='get_friends'),
+    path('unfriend', Unfriend.as_view(), name='unfriend'),
 ]

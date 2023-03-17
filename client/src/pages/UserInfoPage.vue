@@ -52,6 +52,7 @@ import Multiselect from 'vue-multiselect';
 
 <script>
   import axios from 'axios'
+  import {EmptyFieldsAlert, InvalidValuesAlert} from '@/lib';
   export default {
       data() {
           return {
@@ -93,14 +94,21 @@ import Multiselect from 'vue-multiselect';
               email: email,
               values: this.selectedValues
             }
-            axios.post("/api/userinfo/", formData)
-              .then(() => {
-                sessionStorage.setItem("isAuthenticated", JSON.parse('true'))
-                this.$router.push('/landing')
-              })
-              .catch(error => {
-                console.log(error)
-              })
+            if (formData.firstname === '' || formData.location === '' || formData.location === '' || formData.timezone === '' || formData.values.length === 0){
+              EmptyFieldsAlert();
+            }else if (formData.values.length < 2 || formData.values.length > 6) {
+              InvalidValuesAlert();
+            } else{
+              axios.post("/api/userinfo/", formData)
+                .then(() => {
+                  sessionStorage.setItem("isAuthenticated", JSON.parse('true'))
+                  this.$router.push('/landing')
+                })
+                .catch(error => {
+                  console.log(error)
+                })
+            }
+            
           },
       },
       created() {

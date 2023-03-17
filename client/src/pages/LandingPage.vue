@@ -1,30 +1,31 @@
 <template>
     <div class="hello">
-      <h1>Hey {{ received_user.firstname }}!</h1>
+      <h1 id="title">Hey {{ received_user.firstname }}!</h1>
       <h1>Where would you like to start your Journey?</h1>
       <br>
     </div>
 
     <div class="buttons">
         <router-link to='/goodfriends-form'>
-          <button class="button-slide1">
-            GoodFriends Matches
+          <button>
+            Find Friends
           </button>
         </router-link>
    
     
         <router-link to='/outsourcer-form'>
-          <button class="button-slide2">
-            Outsourcer Matches
+          <button>
+            Find Freelancers
           </button>
         </router-link>
 
         <router-link to='/freelancer-form'>
-          <button class="button-slide2">
-            Freelancers Matches
+          <button>
+            Find Work
           </button>
         </router-link>
       </div>
+
 
 </template>
 
@@ -40,18 +41,10 @@
   h1, h2 {
     font-weight: normal;
   }
-  ul {
-    list-style-type: none;
-    padding: 0;
+  #title {
+    font-size: 2.5em;
   }
-  li {
-    display: inline-block;
-    margin: 0 10px;
-  }
-  a {
-    color: #42b983;
-  }
-  .buttons{
+.buttons{
   position: absolute;
 
   flex-direction: column;
@@ -61,7 +54,7 @@
   left: 200px;
   right: 200px;
   display: flex;
-  justify-content:space-around;
+  justify-content:space-evenly;
   padding: 0 1em;
 }
 button{
@@ -73,7 +66,7 @@ button{
   border: none;
   outline: none;
   cursor: pointer;
-
+  width: 35%;
 }
 
 @media screen and (max-width: 1200px) {
@@ -82,6 +75,8 @@ button{
   top:30%;
   left: 10%;
   right: 10%;
+  width: 40%;
+  margin: auto;
 }
 button {
   border-radius: 5px;
@@ -129,13 +124,17 @@ button {
 
   </style>
 
+
 <script>
-  import {GetUser} from '@/lib'
+  import {GetUser, GetFreelancerAndOutsourcerIfExists} from '@/lib'
   export default {
     data() {
           return {
               user_email: '',
-              received_user: ''
+              received_user: '',
+              is_freelancer: false,
+              is_outsourcer: false,
+
           }
       },
     props: ['forceRerender'],
@@ -152,11 +151,22 @@ button {
             console.log(error);
           }
         }
-      }
+      },
+      async getFreelancerAndOutsourcer(){
+        if (this.user_email !== ''){
+          GetFreelancerAndOutsourcerIfExists(this.user_email).then(response => {
+            this.is_freelancer = response.isFreelancer
+            this.is_outsourcer = response.isOutsourcer            
+          });
+        }
+      },
     },
+    
     created(){
       this.forceRerender()
       this.getUser();
+      this.getFreelancerAndOutsourcer();
+
     },
   }
 </script>

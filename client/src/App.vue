@@ -32,6 +32,7 @@ export default {
     }
   },
   mounted() {
+    document.title = 'Goodbridge';
     setInterval(() => {
       this.getAccess()
     }, 50000)
@@ -80,6 +81,28 @@ a:visited {
 
 router-link {
   text-decoration: none;
+}
+
+.profile_picture {
+  border-radius: 50%;
+  border: 2px solid rgb(0, 0, 0);
+  height: 250px;
+  width: 250px;
+}
+
+.box{
+  display: table;
+  align-items:center;
+  text-align: center;
+  font-size: 20px;
+  border-radius: 20px;
+  margin-top: 3%;
+  margin-left: auto;
+  margin-right: auto;
+  width: 60%;
+  border: 2px solid gray;
+  background-color: #F5EAE7;
+  padding-bottom: 5%;
 }
 
 .container_for_content {

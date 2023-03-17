@@ -1,5 +1,4 @@
 <template>
-    <div class="container">
       <div class="box">
         <h1>My Profile</h1>
 
@@ -106,7 +105,7 @@
               <ul v-for="skill in job_post.must_haves" v-bind:key="skill"> {{ skill }}</ul>
             </tr>
 
-            <tr>
+            <tr v-if="job_post.could_haves.length !== 0">
               <td class="label">Could Have Skills</td>
               <ul v-for="skill in job_post.could_haves" v-bind:key="skill"> {{ skill }}</ul>
             </tr>
@@ -124,7 +123,6 @@
 
       </div>
       <div class="push-down"></div>
-    </div>
   </template>
 
 <style scoped>
@@ -138,20 +136,6 @@
   .label{
     font-weight: bold;
     padding-right: 1em;
-  }
-  .box{
-    display: table;
-    align-items:center;
-    text-align: center;
-    font-size: 20px;
-    border-radius: 20px;
-    margin-top: 3%;
-    margin-left: auto;
-    margin-right: auto;
-    width: 60%;
-    border: 2px solid gray;
-    background-color: #F5EAE7;
-    padding-bottom: 5%;
   }
 
   .jobs{
@@ -168,13 +152,6 @@
     background-color: #BAE4F3;
   }
 
-  /* For when we have profile pictures, this will make it look nice */
-  .box img{
-    border-radius: 50%;
-    border: 2px solid rgb(0, 0, 0);
-    height: 250px;
-    width: 250px;
-  }
 
   table{
     margin: auto;
@@ -194,7 +171,7 @@
 </style>
 
 <script>
-  import {GetUser, fixLocation, GetFreelancerAndOutsourcerIfExists, GetUserPicture} from '@/lib'
+  import {GetUser, GetFreelancerAndOutsourcerIfExists, GetUserPicture} from '@/lib'
   export default {
     data() {
           return {
@@ -232,7 +209,7 @@
           this.$router.push('/freelancer-form');
         },
         async redirectOutoutsourcerForm(job_id){
-          sessionStorage.setItem("job-id", job_id);
+          sessionStorage.setItem("job_id", job_id);
           this.$router.push('/outsourcer-form');
         },
         async getFreelancerAndOutsourcer(){
@@ -248,11 +225,6 @@
             if (this.isOutsourcer === 1){
               this.outsourcer_company = response.outsourcer.company;
               this.job_posts = response.job_posts;
-              
-              Object.keys(this.job_posts).forEach(id => {
-                this.job_posts[id].location = fixLocation(this.job_posts[id].location);
-                this.job_posts[id].time_diff_tolerance = this.job_posts[id].time_diff_tolerance.slice(0, -3)
-              })
             }
           });
         }
