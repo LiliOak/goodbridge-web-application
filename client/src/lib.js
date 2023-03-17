@@ -1,6 +1,7 @@
 import axios from "axios";
 import store from '@/store/index.js';
-import router from '@/router/index.js'
+import router from '@/router/index.js';
+import Swal from 'sweetalert2';
 
 
 
@@ -123,10 +124,30 @@ export async function CheckUserInformation(email) {
 
 export async function GetFreelancerAndOutsourcerIfExists(email) {
     let response = await axios.post("/api/get_freelancer_and_outsourcer_if_exists", {'email': email})
-    if (response.data.isFreelancer === 0){
+    if (response.data.isOutsourcer === 1) {
+        for (const key in response.data.job_posts) {
+            response.data.job_posts[key].location = fixLocation(response.data.job_posts[key].location);
+            if (response.data.job_posts[key].time_diff_tolerance === '00:00:00') {
+                response.data.job_posts[key].time_diff_tolerance = "My Timezone only";
+            } else if (response.data.job_posts[key].time_diff_tolerance === 'None') {
+                response.data.job_posts[key].time_diff_tolerance = "Any";
+            } else {
+                response.data.job_posts[key].time_diff_tolerance = response.data.job_posts[key].time_diff_tolerance.slice(0, -3);
+            }
+        }
+    }
+    
+    if (response.data.isFreelancer === 0) {
         return response.data;
     }
-    response.data.freelancer.time_diff_tolerance = response.data.freelancer.time_diff_tolerance.slice(0, -3);
+
+    if (response.data.freelancer.time_diff_tolerance === null) {
+        response.data.freelancer.time_diff_tolerance = "Any";
+    } else if (response.data.freelancer.time_diff_tolerance === "00:00:00") {
+        response.data.freelancer.time_diff_tolerance = "My Timezone only";
+    } else {
+        response.data.freelancer.time_diff_tolerance = response.data.freelancer.time_diff_tolerance.slice(0, -3);
+    }
     response.data.freelancer.work_types = response.data.freelancer.work_types.split('~');
     response.data.freelancer.skills = response.data.freelancer.skills.split('~');
     return response.data;
@@ -157,6 +178,24 @@ export async function SendMail(to, subject) {
 
 export async function Unmatch(freelancer_email, outsourcer_email, job_title){
     await axios.post('/api/unmatch', {'freelancer_email': freelancer_email, 'outsourcer_email': outsourcer_email, 'job_title': job_title})
+}
+
+export async function EmptyFieldsAlert(){
+    await Swal.fire({
+        title: 'You will need to fill all fields in order to continue!',
+        showCancelButton: false,
+        confirmButtonColor: '#2EAD84',
+        confirmButtonText: 'Go back!'
+      })
+}
+
+export async function InvalidValuesAlert(){
+    await Swal.fire({
+        title: 'You must pick between 2 and 6 values',
+        showCancelButton: false,
+        confirmButtonColor: '#2EAD84',
+        confirmButtonText: 'Go back!'
+      })
 }
 
 export async function GetFriends(email){

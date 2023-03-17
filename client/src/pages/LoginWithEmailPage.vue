@@ -16,13 +16,14 @@
             <label for="password1">Password:</label>
             <input type="password" id="password1" name="password1" v-model="password"><br><br>
 
+            <input type="submit" value="Login">
+            <br><br>
             <div id="errors">
               <li v-for="error in errors" v-bind:key="error">
                 {{ error }}
               </li>
             </div>
-
-            <input type="submit" value="Login">
+            
           </form>
           
         </div>
@@ -36,7 +37,7 @@ import GoBackButton from '@/components/GoBackButton';
 </script>
 <script>
 import axios from "axios";
-import {Login} from "@/lib";
+import {Login, EmptyFieldsAlert} from "@/lib";
 import {CheckUserInformation} from "@/lib";
 
 export default {
@@ -57,6 +58,9 @@ export default {
       const formData = {
           email: this.email,
           password: this.password,
+        }
+        if (formData.email === '' || formData.password === ''){
+          EmptyFieldsAlert();
         }
 
       var isFilledUserInfo = await CheckUserInformation(this.email)

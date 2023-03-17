@@ -123,7 +123,7 @@ class Freelancer(models.Model):
 
 class Outsourcer(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, unique=True)
-    company = models.CharField(max_length=256, default=None)
+    company = models.CharField(max_length=256, default=None, null=True)
 
 class Skill(models.Model):
     skill_name = models.CharField(max_length=128, unique=True)
