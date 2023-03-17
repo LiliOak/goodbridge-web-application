@@ -1,6 +1,6 @@
 <template>
   <body class="main">
-    <h1>Goodworks</h1>
+    <h1>Goodworks Matching</h1>
     <OutsourcerCard :job_context_dict="job_context_dict" :outsourcer_link="'outsourcer_link'"/>
     <FreelancerCard :freelancer_context_dict="freelancer_context_dict" :freelancer_link="''"/>
   </body>

@@ -29,7 +29,7 @@
     </div>
 
     <button class="button_for_buttoning" v-if="job_context_dict !== 'Freelancer matching query does not exist.'" @click="$router.push('/freelancer_matches')">
-      View Freelancer Matches
+      My Outsourcer Matches
     </button>
 
   </div>

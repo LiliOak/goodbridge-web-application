@@ -6,7 +6,7 @@
           <button class="button_for_buttoning" @click="this.$router.push('/')">Home</button>
         </div>
         <div v-else-if="friend_context_dict" >
-          <img class="profile_picture" v-bind:src="friend_context_dict.picture">
+          <img class="profile_picture_on_card" v-bind:src="friend_context_dict.picture">
           <p> Name: {{ friend_context_dict.name }} </p>
           <p> Values: {{ friend_context_dict.values }} </p>
           <p> Location: {{ friend_context_dict.location }} </p>
@@ -21,6 +21,7 @@
 </template>
 
 <style scoped>
+
 .container_for_content{
   border-style: solid;
   border-color: #C5B7F4;

@@ -92,6 +92,13 @@ h1, h2 {
   width: 250px;
 }
 
+.profile_picture_on_card {
+  border-radius: 50%;
+  border: 2px solid rgb(0, 0, 0);
+  height: 200px;
+  width: 200px;
+}
+
 .container_for_content {
   height: 100%;
   margin: auto;
@@ -130,6 +137,11 @@ button {
   font-size: 16px;
   cursor: pointer;
   border-radius: 10px;
+}
+
+#accept_button, #reject_button, #maybe_button{
+  width: 25%;
+  margin: 10px;
 }
 
 form {

@@ -24,13 +24,14 @@
         <button type="button" title="Reject" id="reject_button" @click="rejectMatch" class="button_for_buttoning"><font-awesome-icon icon="fa-solid fa-xmark" /></button>
     </div>
       <button class="button_for_buttoning" v-if="freelancer_context_dict !== 'Outsourcer matching query does not exist.'" @click="$router.push('/outsourcer_matches')">
-        View Outsourcer Matches
+        My Freelancer Matches
       </button>
   </div>
   </body>
 </template>
 
 <style scoped>
+
 .container_for_content{
   border-style: solid;
   border-color: #C5B7F4;
