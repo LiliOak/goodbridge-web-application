@@ -10,7 +10,7 @@
 
             <h3> {{job_post.title}}</h3>
 
-            <img class="profile_picture" v-bind:src="job_post.outsourcer_picture">
+            <img class="profile_picture_mini" v-bind:src="job_post.outsourcer_picture">
             <br/><br/>
 
             <table>

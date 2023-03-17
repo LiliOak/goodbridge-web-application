@@ -7,7 +7,7 @@
 </template>
 
 <script>
-import {GetWorkMatches, fixLocation, MaybeWorkMatch} from "@/lib";
+import {GetWorkMatches, fixLocation, MaybeWorkMatch, GetUserPicture} from "@/lib";
 import OutsourcerCard from "@/components/OutsourcerCard";
 import FreelancerCard from "@/components/FreelancerCard";
 export default {
@@ -35,6 +35,9 @@ export default {
         if (this.freelancer_context_dict.freelancer) {
           this.freelancer_context_dict.location = fixLocation(this.freelancer_context_dict.location);
         }
+        GetUserPicture(this.freelancer_context_dict.freelancer_email).then(response => {
+          this.freelancer_context_dict.freelancer_picture = response;
+        })
       })
     },
     async maybeMatch() {

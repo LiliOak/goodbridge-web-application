@@ -39,12 +39,6 @@
 
 <style scoped>
 
-  .profile_picture{
-    height: 150px;
-    width: 150px;
-  }
-
-
 </style>
 
 <script>

@@ -13,7 +13,7 @@
 
         <div class="container_for_content" v-for="candidate in value" :key="candidate">
         <br>
-        <img class="profile_picture" id="candidate_picture" v-bind:src="candidate.freelancer_picture">
+        <img class="profile_picture_mini" id="candidate_picture" v-bind:src="candidate.freelancer_picture">
         <br>
 
         <p>Name: {{ candidate.firstname }} {{ candidate.surname }}</p>
@@ -40,12 +40,6 @@
 </template>
 
 <style scoped>
-
-  .profile_picture{
-    height: 100px;
-    width: 100px;
-    align-self: center;
-  }
 
 </style>
 

@@ -13,6 +13,7 @@
         </div>
         <div v-else-if="freelancer_context_dict" >
 
+        <img class="profile_picture_mini" v-bind:src="freelancer_context_dict.freelancer_picture">
         <p>Freelancer: {{ freelancer_context_dict.freelancer }}</p>
         <p>Contact Email: <a href="" @click="sendMail(freelancer_context_dict.freelancer_email, freelancer_context_dict.job)">{{ freelancer_context_dict.freelancer_email }}</a></p>
         <p>Timezone: {{freelancer_context_dict.timezone}}</p>

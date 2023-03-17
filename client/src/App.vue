@@ -92,11 +92,12 @@ h1, h2 {
   width: 250px;
 }
 
-.profile_picture_on_card {
+.profile_picture_mini {
   border-radius: 50%;
   border: 2px solid rgb(0, 0, 0);
   height: 200px;
   width: 200px;
+  align-self: center;
 }
 
 .container_for_content {
