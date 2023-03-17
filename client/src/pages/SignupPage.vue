@@ -12,21 +12,23 @@
       <label for="password2">Confirm Password:</label>
       <input type="password" id="password2" name="password2" v-model="password2">
 
+      <button>Sign Up</button>
+      <br><br>
       <div id="errors">
           <li v-for="error in errors" v-bind:key="error">
             {{ error }}
           </li>
       </div>
 
-      <button>Sign Up</button>
+      
     </form>
   </div>
 </template>
 
 <script>
   import axios from "axios";
-  
-  import {Login} from "@/lib";
+  import {Login, EmptyFieldsAlert} from "@/lib";
+  import Swal from 'sweetalert2';
   export default {
     name: 'SignUp',
     data() {
@@ -55,7 +57,17 @@
           password: this.password,
           password2: this.password2,
         }
-        axios.post("/api/register/", formData)
+        if (formData.email === '' || formData.password === '' || formData.password2 === '') {
+          EmptyFieldsAlert();
+        } else if (formData.password !== formData.password2){
+          await Swal.fire({
+            title: 'The passwords do not match',
+            showCancelButton: false,
+            confirmButtonColor: '#2EAD84',
+            confirmButtonText: 'Go back!'
+          })
+        } else{
+          axios.post("/api/register/", formData)
             .then(() => {
               this.logIn()
             })
@@ -68,6 +80,10 @@
               })
               this.clear()
             })
+        }
+
+
+        
       },
       clear() {
         this.email = ''

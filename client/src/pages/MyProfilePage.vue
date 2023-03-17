@@ -106,7 +106,7 @@
               <ul v-for="skill in job_post.must_haves" v-bind:key="skill"> {{ skill }}</ul>
             </tr>
 
-            <tr>
+            <tr v-if="job_post.could_haves.length !== 0">
               <td class="label">Could Have Skills</td>
               <ul v-for="skill in job_post.could_haves" v-bind:key="skill"> {{ skill }}</ul>
             </tr>
@@ -148,7 +148,7 @@
 </style>
 
 <script>
-  import {GetUser, fixLocation, GetFreelancerAndOutsourcerIfExists, GetUserPicture} from '@/lib'
+  import {GetUser, GetFreelancerAndOutsourcerIfExists, GetUserPicture} from '@/lib'
   export default {
     data() {
           return {
@@ -186,7 +186,7 @@
           this.$router.push('/freelancer-form');
         },
         async redirectOutoutsourcerForm(job_id){
-          sessionStorage.setItem("job-id", job_id);
+          sessionStorage.setItem("job_id", job_id);
           this.$router.push('/outsourcer-form');
         },
         async getFreelancerAndOutsourcer(){
@@ -202,11 +202,6 @@
             if (this.isOutsourcer === 1){
               this.outsourcer_company = response.outsourcer.company;
               this.job_posts = response.job_posts;
-              
-              Object.keys(this.job_posts).forEach(id => {
-                this.job_posts[id].location = fixLocation(this.job_posts[id].location);
-                this.job_posts[id].time_diff_tolerance = this.job_posts[id].time_diff_tolerance.slice(0, -3)
-              })
             }
           });
         }

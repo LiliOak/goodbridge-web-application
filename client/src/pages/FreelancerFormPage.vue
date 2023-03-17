@@ -19,31 +19,31 @@
   </div>
 </template>
     
-<script>
-import Multiselect from 'vue-multiselect';
-import axios from 'axios';
-import {GetUser, GetFreelancerAndOutsourcerIfExists} from '@/lib';
-
-export default {
-  components: { Multiselect },
-  data(){
-    return {
-      availableTimeDifferences: ['My Timezone only', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', 'Any'],
-      availablePayRanges: ['£10-£20', '£20-£30', '£30-£40', '£40-£50', '£50-£60', '£60-£70', '£70+'],
-      selectedTimeDifference:'',
-      selectedPayRange: '',
-      availableFreelanceTypes: [],
-      selectedFreelanceTypes: '',
-      skills: [],
-      availableSkills: [],
-    }
-  },
-  methods: {
-    async submitForm() {
-        let email = null
-        if (sessionStorage.getItem("email")){
-          email = sessionStorage.getItem("email")
+    <script>
+    import Multiselect from 'vue-multiselect';
+    import axios from 'axios';
+    import {GetUser, GetFreelancerAndOutsourcerIfExists, EmptyFieldsAlert} from '@/lib';
+  
+    export default {
+      components: { Multiselect },
+      data(){
+        return {
+          availableTimeDifferences: ['My Timezone only', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', 'Any'],
+          availablePayRanges: ['£10-£20', '£20-£30', '£30-£40', '£40-£50', '£50-£60', '£60-£70', '£70+'],
+          selectedTimeDifference:'',
+          selectedPayRange: '',
+          availableFreelanceTypes: [],
+          selectedFreelanceTypes: '',
+          skills: [],
+          availableSkills: [],
         }
+      },
+      methods: {
+        async submitForm() {
+            let email = null
+            if (sessionStorage.getItem("email")){
+              email = sessionStorage.getItem("email")
+            }
 
         const formData = {
           email: email,
@@ -53,22 +53,28 @@ export default {
           skills: this.skills
         };
 
-         axios.post("/api/goodworks-match/?type=freelancer", formData)
-          .then(() => {
-            if(window.history.state.back === '/my_profile'){
-              this.$router.push('/my-profile')
-            }else{
-              this.$router.push('/matching-goodworks')
+            if (formData.time_difference === '' || formData.pay_range === null || formData.freelanceTypes.length === 0 || formData.skills.length === 0){
+              EmptyFieldsAlert();
+            } else{
+              axios.post("/api/goodworks-match/?type=freelancer", formData)
+                .then(() => {
+                  if(window.history.state.back === '/my-profile'){
+                    this.$router.push('/my-profile')
+                  }else{
+                    this.$router.push('/matching-goodworks')
+                  }
+                })
+                .catch(error => {
+                  console.log(error)
+                })
             }
-          })
-          .catch(error => {
-            console.log(error)
-          })
-      },
-      async getInfoData() {
-          try {
-            const response = await axios.get('/api/infodata/');
-            let responseValues = JSON.parse(response.data.values);
+
+             
+          },
+          async getInfoData() {
+              try {
+                const response = await axios.get('/api/infodata/');
+                let responseValues = JSON.parse(response.data.values);
 
             Object.keys(responseValues).forEach(key => {
               this.importantValues.push(responseValues[key]['fields']['social_value_name'])

@@ -41,87 +41,80 @@
     </div>
 </template>
     
-<script>
-import Multiselect from 'vue-multiselect';
-import axios from 'axios';
-import {GetUser, fixLocation} from '@/lib';
-
-export default {
-  components: { Multiselect },
-  data(){
-    return {
-      jobPostTitle: '',
-      availableTimeDifferences: ['My Timezone only', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', 'Any'],
-      selectedTimeDifference:'',
-      availablePayRanges: ['£10-£20', '£20-£30', '£30-£40', '£40-£50', '£50-£60', '£60-£70', '£70+'],
-      selectedPayRange: '',
-      availableFreelanceTypes: [],
-      selectedFreelanceType: '',
-      selectedValues: [],
-      importantValues: [],
-      mustHaveSkills: [],
-      niceHaveSkills: [],
-      availableSkills: [],
-      locations: ['Europe', 'Asia', 'North America',
-                      'South America', 'Australia', 'Africa', 'Oceania'],
-      selectedLocation: '',
-      description: '',
-      company: '',
-      job_post_id: '',
-    }
-  },
-  methods: {
-    async submitForm() {
-        let user_email = null
-        if (sessionStorage.getItem("email")){
-          user_email = sessionStorage.getItem("email")
+    <script>
+    import Multiselect from 'vue-multiselect';
+    import axios from 'axios';
+    import {GetUser, fixLocation, EmptyFieldsAlert, InvalidValuesAlert} from '@/lib';
+  
+    export default {
+      components: { Multiselect },
+      data(){
+        return {
+          jobPostTitle: '',
+          availableTimeDifferences: ['My Timezone only', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', 'Any'],
+          selectedTimeDifference:'',
+          availablePayRanges: ['£10-£20', '£20-£30', '£30-£40', '£40-£50', '£50-£60', '£60-£70', '£70+'],
+          selectedPayRange: '',
+          availableFreelanceTypes: [],
+          selectedFreelanceType: '',
+          selectedValues: [],
+          importantValues: [],
+          mustHaveSkills: [],
+          niceHaveSkills: [],
+          availableSkills: [],
+          locations: ['Europe', 'Asia', 'North America',
+                          'South America', 'Australia', 'Africa', 'Oceania'],
+          selectedLocation: '',
+          description: '',
+          company: '',
+          job_post_id: '',
         }
-
-        if (this.selectedFreelanceType === '') {
-          alert("Please specify a freelance type")
-          return
-        } else if (this.selectedValues.length < 1) {
-          alert("Please select at least one value that best aligns with yourself")
-          return
-        } else if (this.mustHaveSkills.length === 0) {
-          alert("Please select at least one must have skill that applicants should have")
-          return
-        } else if (this.niceHaveSkills.length === 0) {
-          alert("Please select at least one nice to have skill that applicants would ideally have")
-          return
-        }
-
-        const formData = {
-          email: user_email,
-          title: this.jobPostTitle,
-          time_difference: this.selectedTimeDifference,
-          pay_range: this.selectedPayRange,
-          job: this.selectedFreelanceType,
-          must_have_skills: this.mustHaveSkills,
-          nice_have_skills: this.niceHaveSkills,
-          location: this.selectedLocation,
-          description: this.description,
-          values: this.selectedValues,
-          company: this.company,
-          id: this.job_post_id
-        };
-
-        axios.post("/api/goodworks-match/?type=outsourcer", formData)
-        .then(() => {
-          if(window.history.state.back === '/my-profile'){
-              this.$router.push('/my-profile')
-            }else{
-              this.$router.push('/matching-goodworks')
-            }
-        })
-        .catch(error => {
-          console.log(error)
-        })
       },
-      async getInfoData() {
-          try {
-            const response = await axios.get('/api/infodata/');
-            let responseValues = JSON.parse(response.data.values);
+      methods: {
+        async submitForm() {
+            let user_email = null
+            if (sessionStorage.getItem("email")){
+              user_email = sessionStorage.getItem("email")
+            }
+            const formData = {
+              email: user_email,
+              title: this.jobPostTitle,
+              time_difference: this.selectedTimeDifference,
+              pay_range: this.selectedPayRange,
+              job: this.selectedFreelanceType,
+              must_have_skills: this.mustHaveSkills,
+              nice_have_skills: this.niceHaveSkills,
+              location: this.selectedLocation,
+              description: this.description,
+              values: this.selectedValues,
+              company: this.company,
+              id: this.job_post_id
+            };
+            if (formData.title === '' || formData.time_difference === '' || formData.pay_range === '' || formData.job === '' ||
+                formData.must_have_skills.length === 0 || formData.nice_have_skills.length === 0 || formData.location === '' ||
+                formData.description === '' || formData.values.length === 0){
+
+              EmptyFieldsAlert();
+            } else if (formData.values.length < 2 || formData.values.length > 6){
+              InvalidValuesAlert();
+            } else{
+              axios.post("/api/goodworks-match/?type=outsourcer", formData)
+                .then(() => {
+                  if(window.history.state.back === '/my-profile'){
+                      this.$router.push('/my-profile')
+                    }else{
+                      this.$router.push('/matching-goodworks')
+                    }
+                })
+                .catch(error => {
+                  console.log(error)
+                })
+            }
+          },
+          async getInfoData() {
+              try {
+                const response = await axios.get('/api/infodata/');
+                let responseValues = JSON.parse(response.data.values);
 
             Object.keys(responseValues).forEach(key => {
               this.importantValues.push(responseValues[key]['fields']['social_value_name'])
@@ -157,12 +150,19 @@ export default {
       });
     },
     async getJobPost(){
-      let job_post_id = sessionStorage.getItem("job-id");
+      let job_post_id = sessionStorage.getItem("job_id");
       if (job_post_id){
         sessionStorage.removeItem("job_id");
         await axios.post("api/get_job_post", {'job_post_id': job_post_id}).then(response => {
           this.jobPostTitle = response.data.job_post.title;
-          this.selectedTimeDifference = response.data.job_post.time_diff_tolerance.slice(0, -3);
+          if (response.data.job_post.time_diff_tolerance === '00:00:00') {
+              response.data.job_post.time_diff_tolerance = "My Timezone only";
+            } else if (response.data.job_post.time_diff_tolerance === 'None') {
+              response.data.job_post.time_diff_tolerance = "Any";
+            } else {
+              response.data.job_post.time_diff_tolerance = response.data.job_post.time_diff_tolerance.slice(0, -3);
+            }
+          this.selectedTimeDifference = response.data.job_post.time_diff_tolerance;
           this.selectedPayRange = response.data.job_post.hourly_rate
           this.selectedFreelanceType = response.data.job_post.job_types
           this.onSelect(this.selectedFreelanceType);
@@ -186,8 +186,6 @@ export default {
 </script>
 
 <style src="vue-multiselect/dist/vue-multiselect.css"></style>
-<style scoped>
 
-</style>
   
   
