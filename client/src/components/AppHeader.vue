@@ -1,70 +1,74 @@
 <template>
     <header>
               <nav class="navbar">
-                  <router-link to="/">
+                <router-link to="/">
                   <img style="width:80px;border-radius:50%;" src="../assets/logo.png">
                 </router-link>
+
                   <ul class="nav-menu">
+                    <router-link to="/" active-class="active" exact-active-class="active">
                       <li class="nav-item custom-header-li">
-                          <a href="">
-                            <router-link to="/" active-class="active" exact-active-class="active">
-                              <font-awesome-icon class='icon' icon="fa-solid fa-house" />
-                              <span class="menu-text">Home</span>
-                            </router-link>
-                          </a>
-                      </li>
-                      <li class="nav-item custom-header-li">
-                          <a href="">
-                            <router-link to="/about-us" active-class="active" exact-active-class="active">
-                              <font-awesome-icon class='icon' icon="fa-solid fa-circle-info" />
-                              <span class="menu-text">About Us</span>
-                            </router-link>
-                          </a>
-                      </li>
-
-                      <li class="nav-item custom-header-li">
-                          <a href="">
-                            <router-link to="/contact-us" active-class="active" exact-active-class="active">
-                              <font-awesome-icon class='icon' icon="fa-solid fa-envelope" />
-                              <span class="menu-text">Contact Us</span>
-                            </router-link>
-                          </a>
-                      </li>
-                      <li class="nav-item custom-header-li" v-if="isAuthenticated">
                         <a href="">
-                          <router-link to="/matching-goodworks" active-class="active" exact-active-class="active">
-                            <font-awesome-icon class='icon' icon="fa-solid fa-briefcase" />
-                            <span class="menu-text">GoodWorks</span>
-                          </router-link>
-
+                          <font-awesome-icon class='icon' icon="fa-solid fa-house" />
+                          <span class="menu-text">Home</span>
                         </a>
                       </li>
-                    <li class="nav-item custom-header-li" v-if="isAuthenticated">
-                      <a href="">
-                        <router-link to="/matching-goodfriends" active-class="active" exact-active-class="active">
+                    </router-link>
+
+                    <router-link to="/about-us" active-class="active" exact-active-class="active">
+                      <li class="nav-item custom-header-li">
+                        <a href="">
+                          <font-awesome-icon class='icon' icon="fa-solid fa-circle-info" />
+                          <span class="menu-text">About Us</span>
+                        </a>
+                      </li>
+                    </router-link>
+
+                    <router-link to="/contact-us" active-class="active" exact-active-class="active">
+                      <li class="nav-item custom-header-li">
+                        <a href="">
+                          <font-awesome-icon class='icon' icon="fa-solid fa-envelope" />
+                          <span class="menu-text">Contact Us</span>
+                        </a>
+                      </li>
+                    </router-link>
+
+                    <router-link to="/matching-goodworks" active-class="active" exact-active-class="active">
+                      <li class="nav-item custom-header-li" v-if="isAuthenticated">
+                        <a href="">
+                          <font-awesome-icon class='icon' icon="fa-solid fa-briefcase" />
+                          <span class="menu-text">GoodWorks</span>
+                        </a>
+                      </li>
+                    </router-link>
+
+                    <router-link to="/matching-goodfriends" active-class="active" exact-active-class="active">
+                      <li class="nav-item custom-header-li" v-if="isAuthenticated">
+                        <a href="">
                           <font-awesome-icon class='icon' icon="fa-solid fa-handshake" />
                           <span class="menu-text">GoodFriends</span>
-                        </router-link>
+                        </a>
+                      </li>
+                    </router-link>
 
-                      </a>
-                    </li>
+                    <router-link to="/" @click="Logout" active-class="active" exact-active-class="active">
                       <li class="nav-item custom-header-li" v-if="isAuthenticated">
                         <a href="">
-                          <router-link to="/" @click="Logout" active-class="active" exact-active-class="active">
-                            <font-awesome-icon class='icon' icon="fa-solid fa-sign-out" />
-                            <span class="menu-text">Log Out</span>
-                          </router-link>
+                          <font-awesome-icon class='icon' icon="fa-solid fa-sign-out" />
+                          <span class="menu-text">Log Out</span>
                         </a>
                       </li>
+                    </router-link>
+
+                    <router-link to="/my-profile" active-class="active" exact-active-class="active">
                       <li class="nav-item custom-header-li" v-if="isAuthenticated">
                         <a href="">
-                          <router-link to="/my-profile" active-class="active" exact-active-class="active">
-                            <font-awesome-icon class='icon' icon="fa-solid fa-user" />
-                            <span class="menu-text">Profile</span>
-                          </router-link>
-                            
+                          <font-awesome-icon class='icon' icon="fa-solid fa-user" />
+                          <span class="menu-text">Profile</span>
                         </a>
                       </li>
+                    </router-link>
+
                   </ul>
                   <div v-on:click="toggleMenu" class="hamburger">
                       <span class="bar"></span>
@@ -192,24 +196,7 @@ margin: 5px;
 transition: all 0.3s ease-in-out;
 background-color: #F5EAE7;
 }
-@media(max-width:900px) {
-  .nav-menu {
-    right: auto;  
-  }
-}
-@media screen and (max-width: 468px) {
-  .nav-menu li a {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 0;
-    text-align: center;
-  }
-  .nav-menu li span {
-    display: none;
-  }
 
-}
 .hamburger {
   display: block;
 }
@@ -229,7 +216,7 @@ background-color: #F5EAE7;
   position: fixed;
   display: none;
   top: 70px;
-  width: 20%;
+  width: 250px;
   flex-direction: column;
   background-color: #2EAD84;
   text-align: left;
