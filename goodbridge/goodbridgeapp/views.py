@@ -173,7 +173,7 @@ def matchWithFreelancers(request, user):
     not_wanted_skills = getNotSelectedRelevantSkills(must_haves=must_haves, could_haves=could_haves)
 
     outsourcer_company = request.data.get('company')
-    outsourcer = Outsourcer.objects.get_or_create(user=user, company=outsourcer_company)[0]
+    outsourcer = Outsourcer.objects.get_or_create(user=user)[0]
     outsourcer.company = outsourcer_company
     outsourcer.save()
     values_strings = request.data.get('values')

@@ -47,8 +47,7 @@
 
 <script>
   import axios from 'axios'
-  
-  import {GetUser, fixLocation, GetUserPicture} from '@/lib'
+  import {GetUser, fixLocation, GetUserPicture, EmptyFieldsAlert, InvalidValuesAlert} from '@/lib'
   import Multiselect from 'vue-multiselect';
   export default {
     components: {Multiselect},
@@ -98,13 +97,20 @@
               values: this.values,
               image: this.image
             }
-             axios.post("/api/update_user/", formData)
-              .then(() => {
-                this.$router.push('/my-profile')
-              })
-              .catch(error => {
-                console.log(error)
-              })
+            if (formData.firstname === '' || formData.surname === '' || formData.location === '' || formData.timezone === '' || formData.values.length === 0){
+              EmptyFieldsAlert();
+            } else if (formData.values.length < 2 || formData.values.length > 6){
+              InvalidValuesAlert();
+            } else{
+              axios.post("/api/update_user/", formData)
+                .then(() => {
+                  this.$router.push('/my-profile')
+                })
+                .catch(error => {
+                  console.log(error)
+                })
+            }
+             
           },
           async loadUser(){
             this.user_email = sessionStorage.getItem("email");

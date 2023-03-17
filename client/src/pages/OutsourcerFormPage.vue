@@ -66,7 +66,7 @@
     <script>
     import Multiselect from 'vue-multiselect';
     import axios from 'axios';
-    import {GetUser, fixLocation} from '@/lib';
+    import {GetUser, fixLocation, EmptyFieldsAlert, InvalidValuesAlert} from '@/lib';
   
     export default {
       components: { Multiselect },
@@ -98,21 +98,6 @@
             if (sessionStorage.getItem("email")){
               user_email = sessionStorage.getItem("email")
             }
-
-            if (this.selectedFreelanceType === '') {
-              alert("Please specify a freelance type")
-              return
-            } else if (this.selectedValues.length < 1) {
-              alert("Please select at least one value that best aligns with yourself")
-              return
-            } else if (this.mustHaveSkills.length === 0) {
-              alert("Please select at least one must have skill that applicants should have")
-              return
-            } else if (this.niceHaveSkills.length === 0) {
-              alert("Please select at least one nice to have skill that applicants would ideally have")
-              return
-            }
-
             const formData = {
               email: user_email,
               title: this.jobPostTitle,
@@ -127,18 +112,26 @@
               company: this.company,
               id: this.job_post_id
             };
+            if (formData.title === '' || formData.time_difference === '' || formData.pay_range === '' || formData.job === '' ||
+                formData.must_have_skills.length === 0 || formData.nice_have_skills.length === 0 || formData.location === '' ||
+                formData.description === '' || formData.values.length === 0){
 
-            axios.post("/api/goodworks-match/?type=outsourcer", formData)
-            .then(() => {
-              if(window.history.state.back === '/my-profile'){
-                  this.$router.push('/my-profile')
-                }else{
-                  this.$router.push('/matching-goodworks')
-                }
-            })
-            .catch(error => {
-              console.log(error)
-            })
+              EmptyFieldsAlert();
+            } else if (formData.values.length < 2 || formData.values.length > 6){
+              InvalidValuesAlert();
+            } else{
+              axios.post("/api/goodworks-match/?type=outsourcer", formData)
+                .then(() => {
+                  if(window.history.state.back === '/my-profile'){
+                      this.$router.push('/my-profile')
+                    }else{
+                      this.$router.push('/matching-goodworks')
+                    }
+                })
+                .catch(error => {
+                  console.log(error)
+                })
+            }
           },
           async getInfoData() {
               try {
@@ -179,12 +172,19 @@
           });
         },
         async getJobPost(){
-          let job_post_id = sessionStorage.getItem("job-id");
+          let job_post_id = sessionStorage.getItem("job_id");
           if (job_post_id){
             sessionStorage.removeItem("job_id");
             await axios.post("api/get_job_post", {'job_post_id': job_post_id}).then(response => {
               this.jobPostTitle = response.data.job_post.title;
-              this.selectedTimeDifference = response.data.job_post.time_diff_tolerance.slice(0, -3);
+              if (response.data.job_post.time_diff_tolerance === '00:00:00') {
+                response.data.job_post.time_diff_tolerance = "My Timezone only";
+              } else if (response.data.job_post.time_diff_tolerance === 'None') {
+                response.data.job_post.time_diff_tolerance = "Any";
+              } else {
+                response.data.job_post.time_diff_tolerance = response.data.job_post.time_diff_tolerance.slice(0, -3);
+              }
+              this.selectedTimeDifference = response.data.job_post.time_diff_tolerance;
               this.selectedPayRange = response.data.job_post.hourly_rate
               this.selectedFreelanceType = response.data.job_post.job_types
               this.onSelect(this.selectedFreelanceType);
