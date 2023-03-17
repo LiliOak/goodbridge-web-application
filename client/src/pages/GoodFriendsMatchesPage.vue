@@ -2,7 +2,7 @@
     <div class="container_for_content">
       <h1>Your Friends</h1>
 
-      <div class="mini_box" v-if="friends === 'no matches'">
+      <div v-if="friends === 'no matches'">
         <h4> You have no friends :(</h4>
         <router-link to="/matching-goodfriends">
           <button class="button_for_buttoning">Find Friends</button>

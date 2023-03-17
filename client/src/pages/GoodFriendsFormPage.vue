@@ -1,28 +1,20 @@
 <template>
-  <body>
-    <div class="container_for_content">
-      <h1>GoodFriends Form</h1>
+  <div class="container_for_content">
+    <h1>Find GoodFriends</h1>
 
-      <form @submit.prevent="submitForm">
-        <div class="option">
-          <label for="location">Choose your Location:</label>
-          <multiselect class='multi' v-model="this.selectedLocation" :options="this.possibleLocations" :multiple="false" :close-on-select="true" placeholder="Choose your location" :allow-empty="false"></multiselect>
-        </div>
+    <form @submit.prevent="submitForm">
+      <label for="location">Choose your Location:</label>
+      <multiselect class='multi' v-model="this.selectedLocation" :options="this.possibleLocations" :multiple="false" :close-on-select="true" placeholder="Choose your location" :allow-empty="false"></multiselect>
 
-        <div class="option">
-            <label for="value">What sort of work do you do?</label>
-            <multiselect class='multi' v-model="this.selectedWorkType" :options="this.workTypes" :multiple="false" :close-on-select="true" placeholder="Choose your work of interest" :allow-empty="false"></multiselect>
-        </div>
+      <label for="value">What sort of work do you do?</label>
+      <multiselect class='multi' v-model="this.selectedWorkType" :options="this.workTypes" :multiple="false" :close-on-select="true" placeholder="Choose your work of interest" :allow-empty="false"></multiselect>
 
-        <div class="option">
-          <label for="value">Choose your most important values:</label>
-          <multiselect class='multi' min=2 max=6 v-model="this.selectedValues" :options="this.importantValues" :multiple="true" :close-on-select="false" placeholder="Choose your values" :allow-empty="false"></multiselect>
-        </div>
+      <label for="value">Choose your most important values:</label>
+      <multiselect class='multi' min=2 max=6 v-model="this.selectedValues" :options="this.importantValues" :multiple="true" :close-on-select="false" placeholder="Choose your values" :allow-empty="false"></multiselect>
 
-        <button>Submit</button>
-      </form>
-    </div>
-  </body>
+      <button>Submit</button>
+    </form>
+  </div>
 </template>
   
 <script>
