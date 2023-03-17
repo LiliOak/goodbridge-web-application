@@ -4,25 +4,18 @@
       <h2>Where would you like to start your Journey?</h2>
       <br>
 
-        <router-link to='/goodfriends-form'>
-          <button>
-            Find Friends
-          </button>
-        </router-link>
-   
-    
-        <router-link to='/outsourcer-form'>
-          <button>
-            Find Freelancers
-          </button>
-        </router-link>
+      <button  @click="$router.push('/goodfriends-form')">
+        Find Friends
+      </button>
 
-        <router-link to='/freelancer-form'>
-          <button>
-            Find Work
-          </button>
-        </router-link>
-      </div>
+      <button @click="$router.push('/outsourcer-form')">
+        Find Freelancers
+      </button>
+
+      <button @click="$router.push('/freelancer-form')">
+        Find Work
+      </button>
+    </div>
 
 
 </template>
