@@ -1,212 +1,193 @@
 <template>
     <div class="container_for_content">
-      <h1>Outsourcer Form</h1>
+      <h1>Become a GoodWorks Outsourcer</h1>
+
       <form @submit.prevent="submitForm">
-        <div class="option">
-          <label for="job_post_title">Title of the job posting</label>
-          <input type="text" name="job_post_title" v-model="this.jobPostTitle" id="job_post_title" placeholder="Title" required/>
-        </div>
+        <label for="job_post_title">Title of the job posting</label>
+        <input type="text" name="job_post_title" v-model="this.jobPostTitle" id="job_post_title" placeholder="Title" required/>
 
-        <div class="option">
-          <label for="company">What company do you work for?</label>
-          <input type="text" name="company" v-model="this.company" id="company" placeholder="Company" required/>
-        </div>
+        <label for="company">What company do you work for?</label>
+        <input type="text" name="company" v-model="this.company" id="company" placeholder="Company" required/>
 
-        <div class="option">
-          <label>Allowable time difference</label>
-          <multiselect class='multi' v-model="selectedTimeDifference" :options="this.availableTimeDifferences" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Specify a time difference"></multiselect>
-        </div>
+        <label>Allowable time difference</label>
+        <multiselect class='multi' v-model="selectedTimeDifference" :options="this.availableTimeDifferences" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Specify a time difference"></multiselect>
 
-        <div class="option">
-          <label>Hourly rate/pay:</label>
-          <multiselect class='multi' v-model="selectedPayRange" :options="this.availablePayRanges" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Choose your pay range"></multiselect>
-        </div>
+        <label>Hourly rate/pay:</label>
+        <multiselect class='multi' v-model="selectedPayRange" :options="this.availablePayRanges" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Choose your pay range"></multiselect>
 
-        <div class="option">
-          <label>What types of freelancers are you looking for?</label>
-          <multiselect class='multi' v-model="this.selectedFreelanceType" :options="this.availableFreelanceTypes" :close-on-select="true" placeholder="Choose your types" :allow-empty="false" @select="onSelect" @remove="onRemove">
-          </multiselect>
-        </div>
+        <label>What types of freelancers are you looking for?</label>
+        <multiselect class='multi' v-model="this.selectedFreelanceType" :options="this.availableFreelanceTypes" :close-on-select="true" placeholder="Choose your types" :allow-empty="false" @select="onSelect" @remove="onRemove">
+        </multiselect>
 
-        <div class="option">
-          <label>What are some must-have skills?</label>
-          <multiselect class='multi' v-model="this.mustHaveSkills" :options="this.availableSkills" :multiple="true" :close-on-select="false" placeholder="Choose your skills">
-          </multiselect>
-        </div>
+        <label>What are some must-have skills?</label>
+        <multiselect class='multi' v-model="this.mustHaveSkills" :options="this.availableSkills" :multiple="true" :close-on-select="false" placeholder="Choose your skills">
+        </multiselect>
 
-        <div class="option">
-          <label>What are some nice-to-have skills?</label>
-          <multiselect class='multi' v-model="this.niceHaveSkills" :options="this.availableSkills" :multiple="true" :close-on-select="false" placeholder="Choose your skills">
-          </multiselect>
-        </div>
+        <label>What are some nice-to-have skills?</label>
+        <multiselect class='multi' v-model="this.niceHaveSkills" :options="this.availableSkills" :multiple="true" :close-on-select="false" placeholder="Choose your skills">
+        </multiselect>
 
-        <div class="option">
-          <label>Where is the role based?</label>
-          <multiselect class='multi' v-model="selectedLocation" :options="this.locations" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Specify a location"></multiselect>
-        </div>
+        <label>Where is the role based?</label>
+        <multiselect class='multi' v-model="selectedLocation" :options="this.locations" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Specify a location"></multiselect>
 
-        <div class="option">
-          <label>Choose your most important values:</label>
-          <multiselect class='multi' :min=2 :max=6 v-model="this.selectedValues" :options="this.importantValues" :multiple="true" :close-on-select="false" placeholder="Choose your values"></multiselect>
-        </div>
+        <label>Choose your most important values:</label>
+        <multiselect class='multi' :min=2 :max=6 v-model="this.selectedValues" :options="this.importantValues" :multiple="true" :close-on-select="false" placeholder="Choose your values"></multiselect>
 
-        <div class="option">
-          <label>Please give a description of the role</label>
-          <textarea v-model="this.description"></textarea>
-        </div>
+        <label>Please give a description of the role</label>
+        <textarea v-model="this.description"></textarea>
 
         <button>Submit</button>
       </form>
     </div>
 </template>
     
-    <script>
-    import Multiselect from 'vue-multiselect';
-    import axios from 'axios';
-    import {GetUser, fixLocation} from '@/lib';
-  
-    export default {
-      components: { Multiselect },
-      data(){
-        return {
-          jobPostTitle: '',
-          availableTimeDifferences: ['My Timezone only', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', 'Any'],
-          selectedTimeDifference:'',
-          availablePayRanges: ['£10-£20', '£20-£30', '£30-£40', '£40-£50', '£50-£60', '£60-£70', '£70+'],
-          selectedPayRange: '',
-          availableFreelanceTypes: [],
-          selectedFreelanceType: '',
-          selectedValues: [],
-          importantValues: [],
-          mustHaveSkills: [],
-          niceHaveSkills: [],
-          availableSkills: [],
-          locations: ['Europe', 'Asia', 'North America',
-                          'South America', 'Australia', 'Africa', 'Oceania'],
-          selectedLocation: '',
-          description: '',
-          company: '',
-          job_post_id: '',
-        }
-      },
-      methods: {
-        async submitForm() {
-            let user_email = null
-            if (sessionStorage.getItem("email")){
-              user_email = sessionStorage.getItem("email")
-            }
+<script>
+import Multiselect from 'vue-multiselect';
+import axios from 'axios';
+import {GetUser, fixLocation} from '@/lib';
 
-            if (this.selectedFreelanceType === '') {
-              alert("Please specify a freelance type")
-              return
-            } else if (this.selectedValues.length < 1) {
-              alert("Please select at least one value that best aligns with yourself")
-              return
-            } else if (this.mustHaveSkills.length === 0) {
-              alert("Please select at least one must have skill that applicants should have")
-              return
-            } else if (this.niceHaveSkills.length === 0) {
-              alert("Please select at least one nice to have skill that applicants would ideally have")
-              return
-            }
-
-            const formData = {
-              email: user_email,
-              title: this.jobPostTitle,
-              time_difference: this.selectedTimeDifference,
-              pay_range: this.selectedPayRange,
-              job: this.selectedFreelanceType,
-              must_have_skills: this.mustHaveSkills,
-              nice_have_skills: this.niceHaveSkills,
-              location: this.selectedLocation,
-              description: this.description,
-              values: this.selectedValues,
-              company: this.company,
-              id: this.job_post_id
-            };
-
-            axios.post("/api/goodworks-match/?type=outsourcer", formData)
-            .then(() => {
-              if(window.history.state.back === '/my-profile'){
-                  this.$router.push('/my-profile')
-                }else{
-                  this.$router.push('/matching-goodworks')
-                }
-            })
-            .catch(error => {
-              console.log(error)
-            })
-          },
-          async getInfoData() {
-              try {
-                const response = await axios.get('/api/infodata/');
-                let responseValues = JSON.parse(response.data.values);
-
-                Object.keys(responseValues).forEach(key => {
-                  this.importantValues.push(responseValues[key]['fields']['social_value_name'])
-                })
-
-              } catch (error) {
-                  console.log(error);
-              }
-          },
-          async loadUser(){
-            this.user_email = sessionStorage.getItem("email");
-            GetUser(this.user_email).then(response => {
-                let user = response;
-                this.selectedLocation = fixLocation(user.location);
-                let regex_pattern = /\[|\]|'/g;
-                this.selectedValues = user.values.replaceAll(regex_pattern, '').split(", ");
-            })
-        },
-        async onSelect(selectedFreelanceType) {
-          this.availableSkills = []
-          this.mustHaveSkills = []
-          this.niceHaveSkills = []
-          await axios.post("api/get_skills/", {'selectedFreelanceTypes': selectedFreelanceType,}).then(response => {
-            let responseValues = JSON.parse(response.data);
-            responseValues.forEach(response_item => {
-              this.availableSkills.push(response_item['fields']['skill_name']);
-            })
-          });
-        },
-        async getUserJobs(){
-          await axios.get("api/get_user_jobs/").then(response => {
-            this.availableFreelanceTypes = response.data;
-          });
-        },
-        async getJobPost(){
-          let job_post_id = sessionStorage.getItem("job-id");
-          if (job_post_id){
-            sessionStorage.removeItem("job_id");
-            await axios.post("api/get_job_post", {'job_post_id': job_post_id}).then(response => {
-              this.jobPostTitle = response.data.job_post.title;
-              this.selectedTimeDifference = response.data.job_post.time_diff_tolerance.slice(0, -3);
-              this.selectedPayRange = response.data.job_post.hourly_rate
-              this.selectedFreelanceType = response.data.job_post.job_types
-              this.onSelect(this.selectedFreelanceType);
-              this.mustHaveSkills = response.data.job_post.must_haves
-              this.niceHaveSkills = response.data.job_post.could_haves
-              this.description = response.data.job_post.description
-              this.company = response.data.job_post.outsourcers_company
-              this.job_post_id = job_post_id
-              
-            });
-          }
-        },
-      },
-      created(){
-        this.getUserJobs();
-        this.getInfoData();
-        this.loadUser();
-        this.getJobPost();             
-      }
+export default {
+  components: { Multiselect },
+  data(){
+    return {
+      jobPostTitle: '',
+      availableTimeDifferences: ['My Timezone only', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', 'Any'],
+      selectedTimeDifference:'',
+      availablePayRanges: ['£10-£20', '£20-£30', '£30-£40', '£40-£50', '£50-£60', '£60-£70', '£70+'],
+      selectedPayRange: '',
+      availableFreelanceTypes: [],
+      selectedFreelanceType: '',
+      selectedValues: [],
+      importantValues: [],
+      mustHaveSkills: [],
+      niceHaveSkills: [],
+      availableSkills: [],
+      locations: ['Europe', 'Asia', 'North America',
+                      'South America', 'Australia', 'Africa', 'Oceania'],
+      selectedLocation: '',
+      description: '',
+      company: '',
+      job_post_id: '',
     }
-    </script>
-  
-    <style src="vue-multiselect/dist/vue-multiselect.css"></style>
-  <style scoped>
+  },
+  methods: {
+    async submitForm() {
+        let user_email = null
+        if (sessionStorage.getItem("email")){
+          user_email = sessionStorage.getItem("email")
+        }
 
-  </style>
+        if (this.selectedFreelanceType === '') {
+          alert("Please specify a freelance type")
+          return
+        } else if (this.selectedValues.length < 1) {
+          alert("Please select at least one value that best aligns with yourself")
+          return
+        } else if (this.mustHaveSkills.length === 0) {
+          alert("Please select at least one must have skill that applicants should have")
+          return
+        } else if (this.niceHaveSkills.length === 0) {
+          alert("Please select at least one nice to have skill that applicants would ideally have")
+          return
+        }
+
+        const formData = {
+          email: user_email,
+          title: this.jobPostTitle,
+          time_difference: this.selectedTimeDifference,
+          pay_range: this.selectedPayRange,
+          job: this.selectedFreelanceType,
+          must_have_skills: this.mustHaveSkills,
+          nice_have_skills: this.niceHaveSkills,
+          location: this.selectedLocation,
+          description: this.description,
+          values: this.selectedValues,
+          company: this.company,
+          id: this.job_post_id
+        };
+
+        axios.post("/api/goodworks-match/?type=outsourcer", formData)
+        .then(() => {
+          if(window.history.state.back === '/my-profile'){
+              this.$router.push('/my-profile')
+            }else{
+              this.$router.push('/matching-goodworks')
+            }
+        })
+        .catch(error => {
+          console.log(error)
+        })
+      },
+      async getInfoData() {
+          try {
+            const response = await axios.get('/api/infodata/');
+            let responseValues = JSON.parse(response.data.values);
+
+            Object.keys(responseValues).forEach(key => {
+              this.importantValues.push(responseValues[key]['fields']['social_value_name'])
+            })
+
+          } catch (error) {
+              console.log(error);
+          }
+      },
+      async loadUser(){
+        this.user_email = sessionStorage.getItem("email");
+        GetUser(this.user_email).then(response => {
+            let user = response;
+            this.selectedLocation = fixLocation(user.location);
+            let regex_pattern = /\[|\]|'/g;
+            this.selectedValues = user.values.replaceAll(regex_pattern, '').split(", ");
+        })
+    },
+    async onSelect(selectedFreelanceType) {
+      this.availableSkills = []
+      this.mustHaveSkills = []
+      this.niceHaveSkills = []
+      await axios.post("api/get_skills/", {'selectedFreelanceTypes': selectedFreelanceType,}).then(response => {
+        let responseValues = JSON.parse(response.data);
+        responseValues.forEach(response_item => {
+          this.availableSkills.push(response_item['fields']['skill_name']);
+        })
+      });
+    },
+    async getUserJobs(){
+      await axios.get("api/get_user_jobs/").then(response => {
+        this.availableFreelanceTypes = response.data;
+      });
+    },
+    async getJobPost(){
+      let job_post_id = sessionStorage.getItem("job-id");
+      if (job_post_id){
+        sessionStorage.removeItem("job_id");
+        await axios.post("api/get_job_post", {'job_post_id': job_post_id}).then(response => {
+          this.jobPostTitle = response.data.job_post.title;
+          this.selectedTimeDifference = response.data.job_post.time_diff_tolerance.slice(0, -3);
+          this.selectedPayRange = response.data.job_post.hourly_rate
+          this.selectedFreelanceType = response.data.job_post.job_types
+          this.onSelect(this.selectedFreelanceType);
+          this.mustHaveSkills = response.data.job_post.must_haves
+          this.niceHaveSkills = response.data.job_post.could_haves
+          this.description = response.data.job_post.description
+          this.company = response.data.job_post.outsourcers_company
+          this.job_post_id = job_post_id
+
+        });
+      }
+    },
+  },
+  created(){
+    this.getUserJobs();
+    this.getInfoData();
+    this.loadUser();
+    this.getJobPost();
+  }
+}
+</script>
+
+<style src="vue-multiselect/dist/vue-multiselect.css"></style>
+<style scoped>
+
+</style>
   
   

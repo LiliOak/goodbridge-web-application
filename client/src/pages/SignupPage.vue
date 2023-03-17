@@ -1,16 +1,16 @@
 <template>
   <div class="container_for_content">
-    <form @submit.prevent="submitForm" >
-      <h1>Sign Up</h1>
+    <h1>Sign Up</h1>
 
+    <form @submit.prevent="submitForm" >
       <label for="email">Email:</label>
-      <input type="email" id="email" name="email" v-model="email"><br><br>
+      <input type="email" id="email" name="email" v-model="email">
 
       <label for="password1">Password:</label>
-      <input type="password" id="password1" name="password1" v-model="password"><br><br>
+      <input type="password" id="password1" name="password1" v-model="password">
 
       <label for="password2">Confirm Password:</label>
-      <input type="password" id="password2" name="password2" v-model="password2"><br><br>
+      <input type="password" id="password2" name="password2" v-model="password2">
 
       <div id="errors">
           <li v-for="error in errors" v-bind:key="error">
@@ -18,12 +18,10 @@
           </li>
       </div>
 
-      <input type="submit" value="Sign Up">
+      <button>Sign Up</button>
     </form>
   </div>
 </template>
-
-
 
 <script>
   import axios from "axios";
@@ -91,8 +89,10 @@
   }
 </script>
 
-
 <style scoped>
-
+  #errors{
+    display: inline-block;
+    text-align: left;
+  }
 
 </style>

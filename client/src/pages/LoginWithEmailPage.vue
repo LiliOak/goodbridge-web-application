@@ -1,22 +1,23 @@
 <template>
-    <div class="container_for_content">
-        <h1>Login</h1>
-        <form @submit.prevent="submitForm">
-          <label for="email">Email:</label>
-          <input type="email" id="email" name="email" v-model="email"><br><br>
+  <div class="container_for_content">
+    <h1>Login</h1>
 
-          <label for="password1">Password:</label>
-          <input type="password" id="password1" name="password1" v-model="password"><br><br>
+    <form @submit.prevent="submitForm">
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" v-model="email">
 
-          <div id="errors">
-            <li v-for="error in errors" v-bind:key="error">
-              {{ error }}
-            </li>
-          </div>
+      <label for="password1">Password:</label>
+      <input type="password" id="password1" name="password1" v-model="password">
 
-          <input type="submit" value="Login">
-        </form>
-    </div>
+      <div id="errors">
+        <li v-for="error in errors" v-bind:key="error">
+          {{ error }}
+        </li>
+      </div>
+
+      <button>Login</button>
+    </form>
+  </div>
 </template>
 
 
@@ -53,5 +54,8 @@ export default {
 </script>
 
 <style scoped>
-
+  #errors {
+    display: inline-block;
+    text-align: left;
+  }
 </style>

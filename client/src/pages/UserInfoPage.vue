@@ -1,12 +1,13 @@
 <template>
     <div class="container_for_content">
       <h1>User Information</h1>
+
       <form @submit.prevent="submitForm">
         <label for="firstname">First name:</label>
-        <input type="text" id="firstname" name="firstname" v-model="firstname" required><br>
+        <input type="text" id="firstname" name="firstname" v-model="firstname" required>
 
         <label for="surname">Surname:</label>
-        <input type="text" id="surname" name="surname" v-model="surname" required><br>
+        <input type="text" id="surname" name="surname" v-model="surname" required>
 
         <label for="location">Choose your location:</label>
         <select v-model="selectedLocation">
@@ -18,7 +19,7 @@
           <option>Antarctica</option>
           <option>Africa</option>
           <option>Oceania</option>
-        </select><br>
+        </select>
 
         <label for="timezone">Choose your timezone</label>
         <select v-model="timezone">
@@ -26,16 +27,13 @@
           <option v-for="tz in timezones" v-bind:key="tz">
             {{ tz }}
           </option>
-        </select><br>
+        </select>
 
         <label for="values">Choose your values</label>
-        <div class="multi">
-          <multiselect v-model="selectedValues" min="2" max="6" :options=values :multiple="true" :close-on-select="false" placeholder="Choose your values">
-          </multiselect>
-        </div>
+        <multiselect class="multi" v-model="selectedValues" min="2" max="6" :options=values :multiple="true" :close-on-select="false" placeholder="Choose your values">
+        </multiselect>
 
-
-        <input type="submit" value="Sign Up">
+        <button>Save Changes</button>
       </form>
     </div>
 </template>
@@ -104,19 +102,6 @@ import Multiselect from 'vue-multiselect';
 </script>
 
 <style scoped>
-
-input[type="number"], select {
-  padding: 10px;
-  margin-bottom: 20px;
-  min-width: 60%;
-  border-radius: 5px;
-  border: 1px solid lightgrey;
-}
-
-.ms{
-  width:260px;
-  min-width: 60%;
-}
 
 </style>
 <style src="vue-multiselect/dist/vue-multiselect.css"></style>

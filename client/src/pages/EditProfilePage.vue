@@ -1,62 +1,49 @@
 <template >
-    <div class="container_for_content">
-      <div class="row">
-          <div class="row text-row">
-            <h1>Edit Profile</h1>
+  <div class="container_for_content">
+    <h1>Edit Profile</h1>
 
-            <div>
-              <img id="here_goes_the_image" alt="Profile Picture" @mouseover="showChangePfpOverlay" @mouseleave="hideChangePfpOverlay" @click="showFileInput">
-              <input style="display: none" type="file" ref="fileInput" @change="uploadImage" accept=".png,.jpg,.gif,.jpeg">
-              <label class="profile-pic-upload" @mouseover="showChangePfpOverlay" @mouseleave="hideChangePfpOverlay" @click="showFileInput">Click to change</label>
-            </div>
-            <p></p>
-
-
-            <form @submit.prevent="submitForm">
-              <label for="firstname">First name:</label>
-              <input type="text" id="firstname" name="firstname" v-model="firstname">
-              <br>
-
-              <label for="surname">Surname:</label>
-              <input type="text" id="surname" name="surname" v-model="surname">
-              <br>
-
-              <label for="location">Choose your location:</label>
-              <select v-model="selectedLocation">
-                <option disabled value="" id="location">Please select one</option>
-                <option v-for="loc in this.locations" v-bind:key="loc">
-                  {{ loc }}
-                </option>
-              </select>
-              <br>
-
-              <label for="timezone">Choose your timezone:</label>
-              <select v-model="timezone">
-                <option disabled value="" id="timezone">Please select one</option>
-                <option v-for="tz in timezones" v-bind:key="tz">
-                  {{ tz }}
-                </option>
-              </select>
-
-              <div class="values">
-                <label>Choose your values:</label>
-                <p></p>
-                <multiselect v-model="this.values" min="2" max="6" :options=this.values_available :multiple="true" :close-on-select="false" placeholder="Choose your values">
-                </multiselect>
-              </div>
-
-              <br>
-              <input  type="submit" value="Edit Profile">
-            </form>
-          </div>
-      </div>
+    <div>
+      <img id="here_goes_the_image" alt="Profile Picture" @mouseover="showChangePfpOverlay" @mouseleave="hideChangePfpOverlay" @click="showFileInput">
+      <input style="display: none" type="file" ref="fileInput" @change="uploadImage" accept=".png,.jpg,.gif,.jpeg">
+      <label class="profile-pic-upload" @mouseover="showChangePfpOverlay" @mouseleave="hideChangePfpOverlay" @click="showFileInput">Click to change</label>
     </div>
+
+
+    <form @submit.prevent="submitForm">
+      <label for="firstname">First name:</label>
+      <input type="text" id="firstname" name="firstname" v-model="firstname">
+
+      <label for="surname">Surname:</label>
+      <input type="text" id="surname" name="surname" v-model="surname">
+
+      <label for="location">Choose your location:</label>
+      <select v-model="selectedLocation">
+        <option disabled value="" id="location">Please select one</option>
+        <option v-for="loc in this.locations" v-bind:key="loc">
+          {{ loc }}
+        </option>
+      </select>
+
+      <label for="timezone">Choose your timezone:</label>
+      <select v-model="timezone">
+        <option disabled value="" id="timezone">Please select one</option>
+        <option v-for="tz in timezones" v-bind:key="tz">
+          {{ tz }}
+        </option>
+      </select>
+
+      <label>Choose your values:</label>
+      <multiselect class="multi" v-model="this.values" min="2" max="6" :options=this.values_available :multiple="true" :close-on-select="false" placeholder="Choose your values">
+      </multiselect>
+
+      <button>Save Changes</button>
+    </form>
+  </div>
 </template>
 
 <script setup>
 import Multiselect from 'vue-multiselect';
 </script>
-
 <script scoped>
 
   import axios from 'axios'
@@ -174,7 +161,7 @@ import Multiselect from 'vue-multiselect';
 
 .profile-pic-upload {
   position: absolute;
-  top: 53%; 
+  top: 53%;
   left: 50%;
   transform: translate(-50%, -50%);
   color: white;
@@ -186,38 +173,6 @@ import Multiselect from 'vue-multiselect';
   border: 2px solid rgb(0, 0, 0);
   height: 250px;
   width: 250px;
-}
-
-label{
-  width: 250px;
-  text-align: center;
-  font-weight: bold;
-  margin-right: 10px;
-}
-
-
-input[type="text"],
-
-input[type="number"], select {
-  padding: 10px;
-  margin-bottom: 20px;
-  width: 200px;
-  border-radius: 5px;
-  border: 1px solid gray;
-}
-
-input[type="submit"] {
-  margin-bottom: 2rem;
-  margin-top: 1rem;
-  padding: 10px 20px;
-  background: #F9680A;
-  font-size: 1.5vw;
-  cursor: pointer;
-  width: 15vw;
-  height: 3.5vw;
-  border-radius: 10px;
-  border: none;
-  color: white;
 }
 
 </style>
