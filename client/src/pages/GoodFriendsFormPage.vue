@@ -26,7 +26,7 @@
   
 <script>
   import Multiselect from 'vue-multiselect';
-  import {GetUser} from '@/lib';
+  import {GetUser, EmptyFieldsAlert, InvalidValuesAlert} from '@/lib';
   import axios from 'axios'
   import Swal from 'sweetalert2'
 
@@ -58,15 +58,10 @@
               values: this.selectedValues
             };
             if (formData.location === '' || formData.work_type === '' || formData.values.length === 0) {
-              await Swal.fire({
-                title: 'You will need to fill all fields in order to continue!',
-                icon: 'warning',
-                showCancelButton: false,
-                confirmButtonColor: '#3085d6',
-                confirmButtonText: 'Go back!'
-              })
-            }
-            else {
+              EmptyFieldsAlert();
+            } else if (formData.values.length < 2 || formData.values.length > 6){
+              InvalidValuesAlert();
+            } else {
               await Swal.fire({
               title: 'Please bear in mind that your profile details will be updated with the ones provided in the form. Would you like to continue?',
               icon: 'warning',

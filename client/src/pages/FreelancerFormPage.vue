@@ -31,7 +31,7 @@
     <script>
     import Multiselect from 'vue-multiselect';
     import axios from 'axios';
-    import {GetUser, GetFreelancerAndOutsourcerIfExists} from '@/lib';
+    import {GetUser, GetFreelancerAndOutsourcerIfExists, EmptyFieldsAlert} from '@/lib';
   
     export default {
       components: { Multiselect },
@@ -62,17 +62,23 @@
               skills: this.skills
             };
 
-             axios.post("/api/goodworks-match/?type=freelancer", formData)
-              .then(() => {
-                if(window.history.state.back === '/my_profile'){
-                  this.$router.push('/my-profile')
-                }else{
-                  this.$router.push('/matching-goodworks')
-                }
-              })
-              .catch(error => {
-                console.log(error)
-              })
+            if (formData.time_difference === '' || formData.pay_range === null || formData.freelanceTypes.length === 0 || formData.skills.length === 0){
+              EmptyFieldsAlert();
+            } else{
+              axios.post("/api/goodworks-match/?type=freelancer", formData)
+                .then(() => {
+                  if(window.history.state.back === '/my-profile'){
+                    this.$router.push('/my-profile')
+                  }else{
+                    this.$router.push('/matching-goodworks')
+                  }
+                })
+                .catch(error => {
+                  console.log(error)
+                })
+            }
+
+             
           },
           async getInfoData() {
               try {
