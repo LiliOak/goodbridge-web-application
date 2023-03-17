@@ -7,7 +7,47 @@ Licensed under the CC Attribution 4.0 International License.
 See LICENSE file in the project root for license information.
 ```
 
-# Set up
+# Goodbridge setup
+
+## Prerequisites
+
+### To run the application, there are three services that need to be installed
+ 1. Python - it can be installed from [here](https://www.python.org/downloads/)
+ 2. Node.js and NPM - it can be installed from [here](https://nodejs.org/en/download/)
+ 3. MySQL Server 8.0 - it can be installed from [here](https://dev.mysql.com/downloads/mysql/)
+
+
+## Instructions for set up
+
+1. Install all the required services by following the steps in **Prerequisites** instructions
+2. Navigate to `goodbridge` folder and run this command which installs all Django dependancies:
+```
+pip install -r requirements.txt 
+```
+3. Set up the MySQL database by following the steps in **MySQL** instructions - excluding points 4. and 9.
+4. Navigate to `client` folder and run this command which installs all Vue.js dependancies:
+```
+npm install
+```
+5. After everything has been installed, you will need to populated the database by running:
+```
+python populate_goodbridge.py
+```
+6. After the database has been migrated i.e., `python manage.py migrate` has been run and it is populated, you will need to create a superuser for the database from the `goodbridge` directory:
+```
+python manage.py createsuperuser
+```
+and enter email and password that will be used to have access to the database.
+7. If everything is run successful until now, then all is left is to start the two servers. Run the django REST application by running this command in the `goodbridge` folder:
+```
+python manage.py runserver
+```
+And then the Vue.js client server in the `client` folder:
+```
+npm run serve
+```
+8. **Reset MySQL** instructions go through the steps needed to reset the database if it is needed.
+
 
 ## MySQL
 
@@ -42,7 +82,7 @@ default-character-set = utf8
 
 <br />
 
-# Reset MySQL
+## Reset MySQL
     
 1. Open Windows Command Prompt by typing "cmd" in the Start menu.
 2. Open mysql client by typing `mysql -u root -p` and then your password.
