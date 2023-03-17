@@ -93,7 +93,6 @@ h1, h2 {
 
 .container_for_content {
   height: 100%;
-  width: 50%;
   margin: auto;
   margin-top: 30px;
   padding: 30px;
@@ -101,6 +100,7 @@ h1, h2 {
   flex-direction: column;
   background: #F5EAE7;
   border-radius: 10px;
+  width: 50%;
 }
 .container_for_content td{
   padding-bottom: 15px;
@@ -135,7 +135,9 @@ form {
   display: flex;
   flex-direction: column;
   align-items: self-start;
-}
+  align-self: center;
+  width:100%;
+  max-width:500px;}
 form .multi, select {
   border-width: 1px;
   border-color: -internal-light-dark(rgb(118, 118, 118), rgb(133, 133, 133));
@@ -152,12 +154,11 @@ form .multi input{
 form select, input, textarea {
   border-radius: 5px;
   border: 1px solid lightgrey;
-  min-width: 100%;
+  width: 100%;
   margin-bottom: 30px;
   padding: 12px 10px;
   box-sizing: border-box;
 }
-
 
 .slideshow-container img{
   object-fit: cover;
@@ -175,12 +176,14 @@ form select, input, textarea {
   align-content: center;
 }
 
-@media (max-width: 1000px) {
-  form {
-    width: 100%;
-  }
+@media only screen and (max-width: 1000px) {
   .container_for_content {
     width: 70%;
+  }
+}
+@media only screen and (max-width: 600px) {
+  .container_for_content {
+    width: 80%;
   }
 }
 
