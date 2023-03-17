@@ -6,7 +6,7 @@
           <button class="button_for_buttoning" @click="this.$router.push('/')">Home</button>
         </div>
         <div v-else-if="friend_context_dict" >
-          <!--#TODO add friend picture -->
+          <img class="profile_picture_mini" v-bind:src="friend_context_dict.picture">
           <p> Name: {{ friend_context_dict.name }} </p>
           <p> Values: {{ friend_context_dict.values }} </p>
           <p> Location: {{ friend_context_dict.location }} </p>
@@ -21,6 +21,7 @@
 </template>
 
 <style scoped>
+
 .container_for_content{
   border-style: solid;
   border-color: #C5B7F4;
@@ -45,19 +46,21 @@ import {
 } from "@/lib";
 
 export default {
-    props: {
-      friend_context_dict: Object,
+  props: {
+    friend_context_dict: Object,
+  },
+  methods: {
+    async acceptMatch() {
+      await AcceptFriendMatch(this.friend_context_dict.user_id, this.friend_context_dict.friend_id).then(window.location.reload())
     },
-    methods: {
-      async acceptMatch() {
-        await AcceptFriendMatch(this.friend_context_dict.user_id, this.friend_context_dict.friend_id).then(window.location.reload())
-      },
-      async rejectMatch() {
-        await RejectFriendMatch(this.friend_context_dict.user_id, this.friend_context_dict.friend_id).then(window.location.reload())
-      },
-      async maybeMatch() {
-        await MaybeFriendMatch(this.friend_context_dict.user_id, this.friend_context_dict.friend_id).then(window.location.reload())
-      }
-    }
-  }
+    async rejectMatch() {
+      await RejectFriendMatch(this.friend_context_dict.user_id, this.friend_context_dict.friend_id).then(window.location.reload())
+    },
+    async maybeMatch() {
+      await MaybeFriendMatch(this.friend_context_dict.user_id, this.friend_context_dict.friend_id).then(window.location.reload())
+    },
+  },
+}
+
+
 </script>

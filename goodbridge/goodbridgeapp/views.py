@@ -777,6 +777,8 @@ class GoodFriends(APIView):
         except ObjectDoesNotExist as e:
             return Response(f"{e} does not exist")
 
+        friend_email = CustomUser.objects.get(pk=friend.pk).email
+
         friend_context_dict = {
             'name': friend.firstname + ' ' + friend.surname,
             'values': values,
@@ -784,7 +786,8 @@ class GoodFriends(APIView):
             'location': friend.location.location,
             'timezone': str(friend.timezone),
             'friend_id': friend.pk,
-            'user_id': user.pk
+            'user_id': user.pk,
+            'email': friend_email,
         }
 
         return Response(friend_context_dict)
