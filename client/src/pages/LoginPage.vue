@@ -18,15 +18,20 @@
             <p class="login">Facebook!</p>
           </button>
 
-          <button>
-            <img class='image' src="../assets/icons/email.png" />
-            <router-link to="/login/email" class="login" style="bottom: 4px;">Email!</router-link>
-          </button>
+          <router-link to="/login/email" class="center" style="bottom: 4px;">
+            <button to="/login/email">
+              <img class='image' src="../assets/icons/email.png" />
+              Email!
+            </button>
+          </router-link>
         </div>
 </template>
 
 <style scoped>
-
+.center{
+  align-self:center;
+  text-decoration: none;
+}
 
 button {
   display: flex;
