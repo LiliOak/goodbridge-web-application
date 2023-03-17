@@ -3,23 +3,26 @@
       <h1 >Welcome to GoodBridge</h1>
 
       <div class="slideshow-container">
-
         <img v-bind:src="currentImage"/>
 
         <div class="slideshow-text"><strong>{{ currentText }}</strong></div>
-        <router-link to='/login'>
-          <button  id="login-button">
-            Login
-          </button>
-        </router-link>
-
-        <router-link to='/signup'>
-          <button  id="signup-button">
-            Sign Up
-          </button>
-        </router-link>
 
       </div>
+
+      <div class="button_container">
+      <router-link to='/login'>
+        <button  id="login-button">
+          Login
+        </button>
+      </router-link>
+
+      <router-link to='/signup'>
+        <button  id="signup-button">
+          Sign Up
+        </button>
+      </router-link>
+      </div>
+
     </div>
 
     <div class="container_for_content">
@@ -100,18 +103,20 @@ export default {
   left: 5%;
   text-align: center;
 }
+.button_container {
+  align-self: center;
+}
 
 button {
-  margin: 20px;
+  margin: 10px;
 }
+
 
 @media screen and (min-width: 500px){
 
   .slideshow-text {
     font-size: 23px;
   }
-  #signup-button{
-    margin: 0px;
-  }
+
 }
 </style>
