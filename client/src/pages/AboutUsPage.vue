@@ -11,9 +11,9 @@
           together who share a common purpose. We also connects individuals who are looking for
           meaningful work and for organizations that want to attract and retain
           employees who are passionate about making a positive impact.</p>
-    <router-link to='/newsletter'>
-      <button>Sign-up to our Newsletter</button>
-    </router-link>
+      <button @click="$router.push('/newsletter')">
+        Sign-up to our Newsletter
+      </button>
     </div>
   </template>
 

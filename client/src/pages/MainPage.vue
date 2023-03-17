@@ -10,17 +10,13 @@
       </div>
 
       <div class="button_container">
-      <router-link to='/login'>
-        <button  id="login-button">
+        <button  id="login-button" @click="$router.push('/login')">
           Login
         </button>
-      </router-link>
 
-      <router-link to='/signup'>
-        <button  id="signup-button">
+        <button  id="signup-button" @click="$router.push('/signup')">
           Sign Up
         </button>
-      </router-link>
       </div>
 
     </div>

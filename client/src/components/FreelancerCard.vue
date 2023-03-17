@@ -4,11 +4,9 @@
         <h1 v-if="freelancer_context_dict.freelancer">Freelancers</h1>
         <div v-if="freelancer_context_dict === 'Outsourcer matching query does not exist.'" >
           <p> You're not an outsourcer!</p>
-          <router-link to='/outsourcer-form'>
-            <button class="button_for_buttoning">
-              Become one!
-            </button>
-          </router-link>
+          <button class="button_for_buttoning" @click="$router.push('/outsourcer-form')">
+            Become one!
+          </button>
         </div>
         <div v-else-if="freelancer_context_dict === ''" >
             <p> No freelancers matching your current values at the moment. Come back another time!</p>
@@ -25,9 +23,9 @@
         <button type="button" title="Maybe" id="maybe_button" @click="maybeMatch" class="button_for_buttoning"><font-awesome-icon icon="fa-solid fa-question" /></button>
         <button type="button" title="Reject" id="reject_button" @click="rejectMatch" class="button_for_buttoning"><font-awesome-icon icon="fa-solid fa-xmark" /></button>
     </div>
-    <router-link v-if="freelancer_context_dict !== 'Outsourcer matching query does not exist.'" to="/outsourcer_matches">
-      <button class="button_for_buttoning">View Outsourcer Matches</button>
-    </router-link>
+      <button class="button_for_buttoning" v-if="freelancer_context_dict !== 'Outsourcer matching query does not exist.'" @click="$router.push('/outsourcer_matches')">
+        View Outsourcer Matches
+      </button>
   </div>
   </body>
 </template>

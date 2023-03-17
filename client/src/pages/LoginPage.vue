@@ -18,12 +18,10 @@
             <p class="login">Facebook!</p>
           </button>
 
-          <router-link to="/login/email" class="center" style="bottom: 4px;">
-            <button to="/login/email">
-              <img class='image' src="../assets/icons/email.png" />
-              Email!
-            </button>
-          </router-link>
+          <button to="/login/email" @click="$router.push('/login/email')">
+            <img class='image' src="../assets/icons/email.png" />
+            <p class="login">Email!</p>
+          </button>
         </div>
 </template>
 

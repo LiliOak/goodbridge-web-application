@@ -4,9 +4,9 @@
 
       <div v-if="friends === 'no matches'">
         <h4> You have no friends :(</h4>
-        <router-link to="/matching-goodfriends">
-          <button class="button_for_buttoning">Find Friends</button>
-        </router-link>
+        <button class="button_for_buttoning" @click="$router.push('/matching-goodfriends')">
+          Find Friends
+        </button>
       </div>
 
       <div v-else class="jobs" v-for="(friend, name) in friends" :key="name">
