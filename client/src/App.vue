@@ -2,6 +2,7 @@
   <AppHeader :key="headerKey"></AppHeader>
   <router-view :forceRerender="forceRerender" />
   <AppFooter></AppFooter>
+  <br> <br> <br> <br> <br>
 </template>
 
 <script>
@@ -66,7 +67,7 @@ export default {
 body {
   margin: 0px;
   padding: 0px;
-  height: 100%;
+  min-height: 100%;
   background-color: #BAE4F3;
   font-family: 'Avenir', Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -74,13 +75,14 @@ body {
   text-align: center;
   color: #2c3e50;
 }
-
 a:visited {
   text-decoration: none;
 }
-
 router-link {
   text-decoration: none;
+}
+h1, h2 {
+  font-weight: normal;
 }
 
 .profile_picture {
@@ -90,24 +92,16 @@ router-link {
   width: 250px;
 }
 
-.box{
-  display: table;
-  align-items:center;
-  text-align: center;
-  font-size: 20px;
-  border-radius: 20px;
-  margin-top: 3%;
-  margin-left: auto;
-  margin-right: auto;
-  width: 60%;
-  border: 2px solid gray;
-  background-color: #F5EAE7;
-  padding-bottom: 5%;
+.profile_picture_mini {
+  border-radius: 50%;
+  border: 2px solid rgb(0, 0, 0);
+  height: 200px;
+  width: 200px;
+  align-self: center;
 }
 
 .container_for_content {
   height: 100%;
-  width: 70%;
   margin: auto;
   margin-top: 30px;
   padding: 30px;
@@ -115,19 +109,97 @@ router-link {
   flex-direction: column;
   background: #F5EAE7;
   border-radius: 10px;
+  width: 50%;
+}
+.container_for_content td{
+  padding-bottom: 15px;
+}
+.container_for_content .label{
+  font-weight: bold;
+  padding-right: 1em;
+}
+.container_for_content img {align-self: center;}
+.container_for_content button {align-self: center;}
+.container_for_content .mini_box{
+  border-radius: 10px;
+  padding: 20px 20px;
+  border: 2px solid gray;
+  align-self: center;
 }
 
-.button_for_buttoning {
-  text-align: center;
-  margin: 1vw;
-  border-radius: 10px;
+button {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  width: 260px;
+  padding: 13px;
+  background-color: #F9680A;
   border: none;
-  background: #F9680A;
-  font-size: 1.5vw;
+  color: #fff;
+  font-size: 16px;
   cursor: pointer;
-  width: 20vw;
-  height: 4vw;
-  color: white;
+  border-radius: 10px;
 }
+
+#accept_button, #reject_button, #maybe_button{
+  width: 25%;
+  margin: 10px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: self-start;
+  align-self: center;
+  width:100%;
+  max-width:500px;}
+form .multi, select {
+  border-width: 1px;
+  border-color: -internal-light-dark(rgb(118, 118, 118), rgb(133, 133, 133));
+  border-image: initial;
+  margin-top: 0.6rem;
+  margin-bottom: 0.6rem;
+  border-radius: 10px;
+  color: dimgrey;
+  margin-bottom: 30px;
+}
+form .multi input{
+  min-width: 0px;
+}
+form select, input, textarea {
+  border-radius: 5px;
+  border: 1px solid lightgrey;
+  width: 100%;
+  margin-bottom: 30px;
+  padding: 12px 10px;
+  box-sizing: border-box;
+}
+
+.slideshow-container img{
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+}
+.slideshow-container{
+  position: relative;
+  padding: 2rem 0;
+  height: 50%;
+  width: 80%;
+  margin-left: auto;
+  margin-right: auto;
+  align-content: center;
+}
+
+@media only screen and (max-width: 1000px) {
+  .container_for_content {
+    width: 70%;
+  }
+}
+@media only screen and (max-width: 600px) {
+  .container_for_content {
+    width: 80%;
+  }
+}
+
 </style>
 

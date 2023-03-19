@@ -1,27 +1,20 @@
 <template>
-  <body>
-    <h1>GoodFriends Form</h1>
-    <div class="container">
-      <form @submit.prevent="submitForm">
-        <div class="option">
-          <label for="location">Choose your Location:</label>
-          <multiselect class='multi' v-model="this.selectedLocation" :options="this.possibleLocations" :multiple="false" :close-on-select="true" placeholder="Choose your location" :allow-empty="false"></multiselect>
-        </div>
+  <div class="container_for_content">
+    <h1>Find GoodFriends</h1>
 
-        <div class="option">
-            <label for="value">What sort of work do you do?</label>
-            <multiselect class='multi' v-model="this.selectedWorkType" :options="this.workTypes" :multiple="false" :close-on-select="true" placeholder="Choose your work of interest" :allow-empty="false"></multiselect>
-        </div>
+    <form @submit.prevent="submitForm">
+      <label for="location">Choose your Location:</label>
+      <multiselect class='multi' v-model="this.selectedLocation" :options="this.possibleLocations" :multiple="false" :close-on-select="true" placeholder="Choose your location" :allow-empty="false"></multiselect>
 
-        <div class="option">
-          <label for="value">Choose your most important values:</label>
-          <multiselect class='multi' min=2 max=6 v-model="this.selectedValues" :options="this.importantValues" :multiple="true" :close-on-select="false" placeholder="Choose your values" :allow-empty="false"></multiselect>
-        </div>
+      <label for="value">What sort of work do you do?</label>
+      <multiselect class='multi' v-model="this.selectedWorkType" :options="this.workTypes" :multiple="false" :close-on-select="true" placeholder="Choose your work of interest" :allow-empty="false"></multiselect>
 
-        <button>Submit</button>
-      </form>
-    </div>
-  </body>
+      <label for="value">Choose your most important values:</label>
+      <multiselect class='multi' min=2 max=6 v-model="this.selectedValues" :options="this.importantValues" :multiple="true" :close-on-select="false" placeholder="Choose your values" :allow-empty="false"></multiselect>
+
+      <button>Submit</button>
+    </form>
+  </div>
 </template>
   
 <script>
@@ -123,61 +116,6 @@
 
 <style src="vue-multiselect/dist/vue-multiselect.css"></style>
 <style scoped>
-  h1{
-      padding-top:1rem;
-    }
-    .multi {
-      min-width: 280px;
-      border-width: 1px;
-      border-color: -internal-light-dark(rgb(118, 118, 118), rgb(133, 133, 133));
-      border-image: initial;
-      margin-top: 0.6rem;
-      margin-bottom: 0.6rem;
-      border-radius: 10px;
-    }
 
-    form {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      width: 80%;
-      padding: 30px;
-
-    }
-    button {
-      margin-top: 1.5rem;
-      margin-bottom: 1.5rem;
-      width: 282px;
-      padding: 13px;
-      background-color: #F9680A;
-      border: none;
-      color: #fff;
-      font-size: 16px;
-      cursor: pointer;
-      border-radius: 10px;
-    }
-    @media (max-width: 500px) {
-      form {
-        width: 100%;
-      }
-    }
-    .container {
-      background: #F5EAE7;
-      position: relative;
-      display: flex;
-      top: 55%;
-      width: 100%;
-      max-width: 700px;
-      margin:0 auto;
-      border-radius: 10px;
-      justify-content: center;
-    }
-
-    .option{
-      text-align: center;
-      margin: 1rem;
-      width: 100%;
-    }
 </style>
 

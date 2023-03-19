@@ -1,18 +1,18 @@
 <template>
-    <div class="container">
-        <h1>Your Friends</h1>
+    <div class="container_for_content">
+      <h1>Your Friends</h1>
 
-        <div v-if="friends === 'no matches'">
-          <h4> You have no friends :(</h4>
-          <router-link to="/matching-goodfriends">
-            <button class="button_for_buttoning">Find Friends</button>
-          </router-link>
-        </div>
+      <div v-if="friends === 'no matches'">
+        <h4> You have no friends :(</h4>
+        <button class="button_for_buttoning" @click="$router.push('/matching-goodfriends')">
+          Find Friends
+        </button>
+      </div>
 
-        <div v-else class="jobs" v-for="(friend, name) in friends" :key="name">
-          <div class="box">
+      <div v-else class="jobs" v-for="(friend, name) in friends" :key="name">
+          <div class="mini_box">
             <br>
-            <img class="profile_picture" id="profile_picture" v-bind:src="friend.profile_picture">
+            <img class="profile_picture" v-bind:src="friend.profile_picture">
             <br><br>
 
             <p>Name: {{ friend.firstname }} {{ friend.surname }}</p>
@@ -29,23 +29,15 @@
           </div>
 
         </div>
-      </div>
+
       <div v-if="friends !== 'no matches'">
         <button type="button" class="button_for_buttoning" @click="this.$router.push('/matching-goodfriends')">Find More Friends</button>
       </div>
+    </div>
 
-    <div class="pushdown"></div>
 </template>
 
 <style scoped>
-
-  .profile_picture{
-    height: 150px;
-    width: 150px;
-  }
-  .pushdown{
-    height:200px;
-  }
 
 </style>
 

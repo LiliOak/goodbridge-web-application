@@ -1,51 +1,47 @@
 <template >
-    <div class="container_for_content">
-      <div class="row">
-          <div class="row text-row">
-            <h1>Edit Profile</h1>
+  <div class="container_for_content">
+    <h1>Edit Profile</h1>
 
-            <div>
-              <img id="here_goes_the_image" alt="Profile Picture" @mouseover="showChangePfpOverlay" @mouseleave="hideChangePfpOverlay" @click="showFileInput">
-              <input style="display: none" type="file" ref="fileInput" @change="uploadImage" accept=".png,.jpg,.gif,.jpeg">
-              <label class="profile-pic-upload" @mouseover="showChangePfpOverlay" @mouseleave="hideChangePfpOverlay" @click="showFileInput">Click to change</label>
-            </div>
-            <p></p>
-
-
-            <form @submit.prevent="submitForm">
-              <label for="firstname">First name:</label>
-              <input type="text" id="firstname" name="firstname" v-model="firstname">
-              <br>
-
-              <label for="surname">Surname:</label>
-              <input type="text" id="surname" name="surname" v-model="surname">
-              <br>
-
-              <div class="option" id="location">
-                <label for="location">Choose your location:</label>
-                <multiselect class='multi' v-model="selectedLocation" :options="this.locations" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Specify a location"></multiselect>
-              </div>
-
-              <div class="option" id="timezone">
-                <label for="timezone">Choose your timezone:</label>
-                <multiselect class='multi' v-model="timezone" :options="this.timezones" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Specify a location"></multiselect>
-              </div>
-
-              <div class="option">
-                <label>Choose your values:</label>
-                <multiselect class='multi' v-model="this.values" min="2" max="6" :options=this.values_available :multiple="true" :close-on-select="false" placeholder="Choose your values">
-                </multiselect>
-              </div>
-
-              <br>
-              <input class="button_for_buttoning" type="submit" value="Edit Profile">
-            </form>
-          </div>
-      </div>
+    <div>
+      <img id="here_goes_the_image" alt="Profile Picture" @mouseover="showChangePfpOverlay" @mouseleave="hideChangePfpOverlay" @click="showFileInput">
+      <input style="display: none" type="file" ref="fileInput" @change="uploadImage" accept=".png,.jpg,.gif,.jpeg">
+      <label class="profile-pic-upload" @mouseover="showChangePfpOverlay" @mouseleave="hideChangePfpOverlay" @click="showFileInput">Click to change</label>
     </div>
+
+    <form @submit.prevent="submitForm">
+      <label for="firstname">First name:</label>
+      <input type="text" id="firstname" name="firstname" v-model="firstname">
+
+      <label for="surname">Surname:</label>
+      <input type="text" id="surname" name="surname" v-model="surname">
+
+      <label for="location">Choose your location:</label>
+      <select v-model="selectedLocation">
+        <option disabled value="" id="location">Please select one</option>
+        <option v-for="loc in this.locations" v-bind:key="loc">
+          {{ loc }}
+        </option>
+      </select>
+
+      <label for="timezone">Choose your timezone:</label>
+      <select v-model="timezone">
+        <option disabled value="" id="timezone">Please select one</option>
+        <option v-for="tz in timezones" v-bind:key="tz">
+          {{ tz }}
+        </option>
+      </select>
+
+      <label>Choose your values:</label>
+      <multiselect class="multi" v-model="this.values" min="2" max="6" :options=this.values_available :multiple="true" :close-on-select="false" placeholder="Choose your values">
+      </multiselect>
+
+      <button>Save Changes</button>
+    </form>
+  </div>
 </template>
 
-<script>
+<script scoped>
+
   import axios from 'axios'
   import {GetUser, fixLocation, GetUserPicture, EmptyFieldsAlert, InvalidValuesAlert} from '@/lib'
   import Multiselect from 'vue-multiselect';
@@ -169,7 +165,7 @@
 
 .profile-pic-upload {
   position: absolute;
-  top: 53%; /*the perceived centre*/
+  top: 53%;
   left: 50%;
   transform: translate(-50%, -50%);
   color: white;

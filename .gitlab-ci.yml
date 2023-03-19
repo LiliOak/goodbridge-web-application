@@ -16,11 +16,10 @@
 # This specific template is located at:
 # https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Getting-Started.gitlab-ci.yml
 
-image: python:3.8
-
 stages:
   - build
-  - django-tests
+  - test
+  - deploy
 
 variables:
   TZ: Asia/Dubai
@@ -35,21 +34,24 @@ default:
     paths:
       - ~/.cache/pip
 
-before_script:
-  # the tzdata package requires user input, causing the pipeline to hang - this fixes it
-  - ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
-  - apt-get update -y -qq
-  - apt-get install -y -qq --no-install-recommends default-mysql-client
-  - apt -y install python3.9 python3-pip
-  - apt -y upgrade
-  - pip3 install -r ./goodbridge/requirements.txt
-
-
-test:
-  stage: django-tests
+django-test:
+  image: python:3.8
+  stage: test
+  before_script:
+    # the tzdata package requires user input, causing the pipeline to hang - this fixes it
+    - ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
+    - apt-get update -y -qq
+    - apt-get install -y -qq --no-install-recommends default-mysql-client
+    - pip install -r ./goodbridge/requirements.txt
   script:
-    - apt update -qy
     - mysql --version
     - python3 ./goodbridge/manage.py test goodbridgeapp --settings settings.ci
 
+vue-test:
+  image: node:latest
+  stage: test
+  script:
+    - cd ./client
+    - npm install --progress=false
+    - npm run test:unit
 

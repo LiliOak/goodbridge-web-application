@@ -18,7 +18,7 @@ describe('LoginPage.vue', () => {
   // Test case 3: Check if the login buttons are rendered correctly
   it('renders the login buttons', () => {
     const wrapper = shallowMount(LoginPage)
-    const buttons = wrapper.findAll('.button')
+    const buttons = wrapper.findAll('button')
     expect(buttons.length).toBe(4)
     expect(buttons.at(0).find('img').attributes('src'))
     expect(buttons.at(1).find('img').attributes('src'))
