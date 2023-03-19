@@ -1,7 +1,7 @@
 <template>
       <div class="container_for_content">
           <h2>Login</h2>
-          <h3>Or sign up <a href="/signup" style="text-decoration: none;">here</a></h3>
+          <h3>Or sign up <router-link to="/signup" style="text-decoration: none;">here</router-link></h3>
 
           <button>
             <img class='image' src="../assets/icons/google.png" />
@@ -18,7 +18,7 @@
             <p class="login">Facebook!</p>
           </button>
 
-          <button to="/login/email" @click="$router.push('/login/email')">
+          <button @click="$router.push('/login/email')">
             <img class='image' src="../assets/icons/email.png" />
             <p class="login">Email!</p>
           </button>
