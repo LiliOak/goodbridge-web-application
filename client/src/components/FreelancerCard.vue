@@ -3,9 +3,9 @@
   <div class="container_for_content">
         <h1 v-if="freelancer_context_dict.freelancer">Freelancers</h1>
         <div v-if="freelancer_context_dict === 'Outsourcer matching query does not exist.'" >
-          <p> You're not an outsourcer!</p>
+          <p> You're not signed up as an outsourcer!</p>
           <button class="button_for_buttoning" @click="$router.push('/outsourcer-form')">
-            Become one!
+            Sign up now!
           </button>
         </div>
         <div v-else-if="freelancer_context_dict === ''" >

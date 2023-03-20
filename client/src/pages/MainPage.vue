@@ -24,10 +24,8 @@
     <div class="container_for_content">
       <div id="text">
         <h1>Who are we...?</h1>
-        <p>GoodBridge is a social platform that connect professionals based on shared values so that people feel less isolated and more valued in the modern world of work. </p>
-        <p>GoodBridge offers two modes of matching - </p>
-        <p>1. GoodWorks: Connecting socially-conscious brands with like-minded freelancers through an ethical matching platform. </p>
-        <p>2. GoodFriends: Networking for purpose-driven people who are seeking companionship with like-minded colleagues, mentors and collaboration partners. </p>
+        <p>GoodBridge is a networking platform that connects mission-driven professionals based on shared values.</p>
+        <p>Here, you can post and find ethical work opportunities, and match with like-minded collaborators. </p>
       </div>
     </div>
 

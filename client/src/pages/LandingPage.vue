@@ -2,18 +2,19 @@
     <div class="container_for_content">
       <h1>Hey {{ received_user.firstname }}!</h1>
       <h2>Where would you like to start your Journey?</h2>
+      <h3>I want to...</h3>
       <br>
 
       <button  @click="$router.push('/goodfriends-form')">
-        Find Friends
+        Find like-minded collaboration partners
       </button>
 
       <button @click="$router.push('/outsourcer-form')">
-        Find Freelancers
+        Post a job opportunity
       </button>
 
       <button @click="$router.push('/freelancer-form')">
-        Find Work
+        Find work opportunities
       </button>
     </div>
 

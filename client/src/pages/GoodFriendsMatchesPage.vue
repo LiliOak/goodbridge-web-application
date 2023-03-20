@@ -3,7 +3,7 @@
       <h1>Your Friends</h1>
 
       <div v-if="friends === 'no matches'">
-        <h4> You have no friends :(</h4>
+        <h4>No matches...yet!</h4>
         <button class="button_for_buttoning" @click="$router.push('/matching-goodfriends')">
           Find Friends
         </button>
