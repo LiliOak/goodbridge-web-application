@@ -4,7 +4,7 @@ import pytz
 from rest_framework import serializers
 from django.core import exceptions
 import django.contrib.auth.password_validation as validators
-from .models import User, Location, CustomUser, SocialValue, Freelancer
+from .models import *
 from django.utils import timezone
 
 
@@ -104,5 +104,10 @@ class UserUpdateSerializer(serializers.HyperlinkedModelSerializer):
         instance.location = Location.objects.get(location=location_data)
         instance.timezone = pytz.timezone(timezone_data)
         instance.values.set(social_values_objects)
+
+        work_type = self.context.get('request').data.get('work_of_interest')
+        if (work_type != None):
+            job = UserJob.objects.filter(user_job_name=work_type)[0]
+            instance.work_of_interest = job
         instance.save()
         return instance
