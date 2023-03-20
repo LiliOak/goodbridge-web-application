@@ -4,7 +4,7 @@
 
     <form @submit.prevent="submitForm">
       <label for="timeDifference">How many hours outside of your timezone are you willing to work?</label>
-      <h5>(Remember, a larger time allowance will increase your pool of potential matches)</h5>
+      <label id="time_diff_label">(Remember, a larger time allowance will increase your pool of potential matches)</label>
       <multiselect class='multi' v-model="selectedTimeDifference" :options="this.availableTimeDifferences" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Specify a time difference"></multiselect>
 
       <label for="location">Hourly rate/pay:</label>

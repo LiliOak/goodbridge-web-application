@@ -4,7 +4,7 @@
       <br>
       <p>If you have any issues or suggestions on how we can make our service better, let us know at:</p>
       <br>
-      <p class="email" @click="sendMail('emma@goodbridge.work', 'Suggestions and Improvements')">emma@goodbridge.work</p>
+      <p class="email"><a href="" @click="sendMail('emma@goodbridge.work', 'Suggestions and Improvements')">emma@goodbridge.work</a></p>
       <br>
     </div>
   <br><br><br><br><br><br><br><br><br>
