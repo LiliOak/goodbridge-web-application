@@ -16,11 +16,10 @@
 </style>
 
 <script>
-import {SendMail} from "@/lib";
 export default {
   methods: {
-    async sendMail(to, subject){
-        await SendMail(to, subject);
+    async sendMail(to, subject) {
+      window.location.href = "mailto:" + to + "?subject=" + subject;
     }
   }
 }

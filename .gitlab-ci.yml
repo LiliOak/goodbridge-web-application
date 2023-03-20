@@ -47,11 +47,11 @@ django-test:
     - mysql --version
     - python3 ./goodbridge/manage.py test goodbridgeapp --settings settings.ci
 
-#vue-test:
-#  image: node:latest
-#  stage: test
-#  script:
-#    - cd ./client
-#    - npm install --progress=false
-#    - npm run test:unit
+vue-test:
+  image: node:latest
+  stage: test
+  script:
+    - cd ./client
+    - npm install --progress=false
+    - npm run test:unit
 

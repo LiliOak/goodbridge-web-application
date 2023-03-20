@@ -3,8 +3,6 @@ import store from '@/store/index.js';
 import router from '@/router/index.js';
 import Swal from 'sweetalert2';
 
-
-
 export async function Login(props, routeTo, isFilledUserInfo) {
     let errors = null;
     await axios.post("api/login/", props)
