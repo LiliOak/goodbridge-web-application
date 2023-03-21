@@ -30,4 +30,6 @@ import {
 library.add(faHouse, faHandshake, faCircleInfo, faQuestion, faEnvelope, faArrowLeft, faSignOut, faUser, faCheck, faXmark, faBriefcase)
 
 axios.defaults.baseURL = "http://127.0.0.1:8000"
-createApp(App).use(store).use(router, axios, Swal).component('font-awesome-icon', FontAwesomeIcon).mount('#app')
+createApp(App).use(store).use(router, axios, Swal)
+    .component('font-awesome-icon', FontAwesomeIcon)
+    .mount('#app')
