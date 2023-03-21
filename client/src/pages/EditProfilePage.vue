@@ -31,6 +31,10 @@
         </option>
       </select>
 
+      <label for="value">What sort of work do you do?</label>
+      <multiselect class='multi'  v-model="this.selectedWorkType" :options="this.workTypes" :multiple="false" :close-on-select="true" placeholder="Choose your work of interest" :allow-empty="false">
+      </multiselect>
+
       <label>Choose your values:</label>
       <multiselect class="multi" v-model="this.values" min="2" max="6" :options=this.values_available :multiple="true" :close-on-select="false" placeholder="Choose your values">
       </multiselect>
@@ -40,13 +44,13 @@
   </div>
 </template>
 
-<script scoped>
 
+<script>
   import axios from 'axios'
   import {GetUser, fixLocation, GetUserPicture, EmptyFieldsAlert, InvalidValuesAlert} from '@/lib'
   import Multiselect from 'vue-multiselect';
   export default {
-    components: {Multiselect},
+      components: { Multiselect },
       data() {
           return {
               timezones: [''],
@@ -60,6 +64,8 @@
               user: '',
               values_available: [],
               image: '',
+              workTypes: '',
+              selectedWorkType: '',
           }
       },
       methods: {
@@ -91,9 +97,10 @@
               timezone: this.timezone,
               email: email,
               values: this.values,
-              image: this.image
+              image: this.image,
+              work_of_interest: this.selectedWorkType,
             }
-            if (formData.firstname === '' || formData.surname === '' || formData.location === '' || formData.timezone === '' || formData.values.length === 0){
+            if (formData.firstname === '' || formData.surname === '' || formData.location === '' || formData.timezone === '' || formData.work_of_interest === '' || formData.values.length === 0){
               EmptyFieldsAlert();
             } else if (formData.values.length < 2 || formData.values.length > 6){
               InvalidValuesAlert();
@@ -121,6 +128,10 @@
               console.log(this.values)
               let regex_pattern = /\[|\]|'/g;
               this.values = this.values.replaceAll(regex_pattern, '').split(", ");
+              if (this.user.work_of_interest !== 'None') {
+                this.selectedWorkType = this.user.work_of_interest;
+              }
+              
           })
         },
         async displayImage() {
@@ -150,10 +161,16 @@
             this.image = reader.result;
             document.getElementById("here_goes_the_image").src = this.image;
           }
-        }
+        },
+        async getUserJobs(){
+          await axios.get("api/get_user_jobs/").then(response => {
+            this.workTypes = response.data;
+          });
+        },
       },
       created() {
           this.getInfoData();
+          this.getUserJobs();
           this.loadUser();
           this.displayImage();
       }

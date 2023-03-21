@@ -26,6 +26,14 @@
             <td class="label">Timezone</td>
             <td>{{ user.timezone }}</td>
           </tr>
+          <tr v-if="user.work_of_interest !== 'None'">
+            <td class="label">Work of Interest</td>
+            <td>{{ user.work_of_interest }}</td>
+          </tr>
+          <tr v-else>
+            <td class="label">Work of Interest</td>
+            <td>No Work Selected</td>
+          </tr>
           <tr>
             <td class="label">Values</td>
             <td>
