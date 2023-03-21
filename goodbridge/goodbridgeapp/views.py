@@ -1,6 +1,7 @@
 import datetime
-from datetime import time
 
+from django.utils.dateparse import parse_datetime
+from rest_framework.permissions import IsAdminUser
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
@@ -51,6 +52,29 @@ class InfoData(APIView):
         data = {'timezones': json.dumps(pytz.all_timezones), 'values': values}
         return JsonResponse(data, safe=False)
 
+
+class IsAdmin(APIView):
+    permission_classes = [IsAdminUser]
+
+    def post(self, request):
+        email = request.data.get('email')
+        admin = False
+        if email == "emma@goodbridge.work":
+            admin = True
+        return Response({'admin': admin})
+
+
+class UpdateNewsletter(APIView):
+    def get(self, request):
+        latest = Newsletter.objects.order_by('-date').first()
+        return Response({'content': latest.content, 'date': latest.date.strftime("%m/%d/%Y")})
+
+    def post(self, request):
+        date = request.data.get('date')
+        content = request.data.get('content')
+        date = parse_datetime(date)
+        Newsletter.objects.get_or_create(date=date, content=content)
+        return Response(status=status.HTTP_200_OK)
 
 class RegisterUserInfoView(APIView):
     def post(self, request):

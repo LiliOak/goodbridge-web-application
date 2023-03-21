@@ -20,7 +20,9 @@ export default {
   methods: {
     async sendMail(to, subject) {
       window.location.href = "mailto:" + to + "?subject=" + subject;
+      this.$router.push('/contact-us')
     }
   }
 }
+
 </script>

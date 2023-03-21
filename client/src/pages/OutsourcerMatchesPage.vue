@@ -81,7 +81,7 @@ export default {
       SendMail(to, subject);
     },
     unmatch(freelancer_email, outsourcer_email, job_title){
-      Unmatch(freelancer_email, outsourcer_email, job_title).then(window.location.reload());
+      Unmatch(freelancer_email, outsourcer_email, job_title).then(this.$router.push('/matching-goodworks'));
     },
   },
   created(){

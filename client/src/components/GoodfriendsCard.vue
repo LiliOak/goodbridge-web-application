@@ -51,13 +51,13 @@ export default {
   },
   methods: {
     async acceptMatch() {
-      await AcceptFriendMatch(this.friend_context_dict.user_id, this.friend_context_dict.friend_id).then(window.location.reload())
+      await AcceptFriendMatch(this.friend_context_dict.user_id, this.friend_context_dict.friend_id).then(this.$router.push('/goodfriends_matches'))
     },
     async rejectMatch() {
-      await RejectFriendMatch(this.friend_context_dict.user_id, this.friend_context_dict.friend_id).then(window.location.reload())
+      await RejectFriendMatch(this.friend_context_dict.user_id, this.friend_context_dict.friend_id).then(this.$router.push('/goodfriends_matches'))
     },
     async maybeMatch() {
-      await MaybeFriendMatch(this.friend_context_dict.user_id, this.friend_context_dict.friend_id).then(window.location.reload())
+      await MaybeFriendMatch(this.friend_context_dict.user_id, this.friend_context_dict.friend_id).then(this.$router.push('/goodfriends_matches'))
     },
   },
 }

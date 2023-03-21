@@ -30,4 +30,6 @@ import {
 library.add(faHouse, faHandshake, faCircleInfo, faQuestion, faEnvelope, faArrowLeft, faSignOut, faUser, faCheck, faXmark, faBriefcase)
 
 axios.defaults.baseURL = process.env.VUE_APP_BASE_URL
-createApp(App).use(store).use(router, axios, Swal).component('font-awesome-icon', FontAwesomeIcon).mount('#app')
+createApp(App).use(store).use(router, axios, Swal)
+    .component('font-awesome-icon', FontAwesomeIcon)
+    .mount('#app')
