@@ -4,18 +4,15 @@
     <div class="slideshow-container">
       <img v-bind:src="currentImage"/>
     </div>
-    <p >GoodBridge connects professionals who are driven by a sense of
-          purpose or mission, to the dynamic and evolving world of work.
-          Our platform provides a means for individuals to find job opportunities that
-          align with their values and aspirations, and helps to bring people
-          together who share a common purpose. We also connects individuals who are looking for
-          meaningful work and for organizations that want to attract and retain
-          employees who are passionate about making a positive impact.</p>
-      <button @click="$router.push('/newsletter')">
-        Sign-up to our Newsletter
-      </button>
-    </div>
-  </template>
+    <p>GoodBridge connects professionals who are driven by a sense of
+          purpose or mission. Our platform works in 2 ways:</p>
+    <p>1) to connect like-minded professionals for the purpose of networking, mentorship and collaboration (GoodFriends)</p>
+    <p>2) to help people post and find ethical meaningful opportunities (GoodWorks)</p>
+    <button @click="$router.push('/newsletter')">
+      Sign-up to our Newsletter
+    </button>
+  </div>
+</template>
 
 
   <script>

@@ -9,7 +9,8 @@
         <label for="company">What company do you work for?</label>
         <input type="text" name="company" v-model="this.company" id="company" placeholder="Company" required/>
 
-        <label>Allowable time difference</label>
+        <label>How many hours outside of your timezone are you willing to work?</label>
+        <label id="time_diff_label">(Remember, a larger time allowance will increase your pool of potential matches)</label>
         <multiselect class='multi' v-model="selectedTimeDifference" :options="this.availableTimeDifferences" :searchable="false" :close-on-select="true" :show-labels="false" placeholder="Specify a time difference"></multiselect>
 
         <label>Hourly rate/pay:</label>
