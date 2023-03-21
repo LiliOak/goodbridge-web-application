@@ -196,45 +196,4 @@
   width: 250px;
 }
 
-label{
-  width: 250px;
-  text-align: center;
-  font-weight: bold;
-  margin-right: 10px;
-}
-
-
-input[type="text"],
-
-input[type="number"], select {
-  padding: 10px;
-  margin-bottom: 20px;
-  width: 200px;
-  border-radius: 5px;
-  border: 1px solid gray;
-}
-
-input[type="submit"] {
-  margin-bottom: 2rem;
-  margin-top: 1rem;
-  padding: 10px 20px;
-  background: #F9680A;
-  font-size: 1.5vw;
-  cursor: pointer;
-  width: 15vw;
-  height: 3.5vw;
-  border-radius: 10px;
-  border: none;
-  color: white;
-}
-
-.multi {
-  width: 50%;
-  margin-left: auto;
-  margin-right: auto;
-  margin-top: 10px;
-}
-.option {
-  margin-top: 10px;
-}
 </style>
