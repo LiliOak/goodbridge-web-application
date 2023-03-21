@@ -197,3 +197,7 @@ class FriendMatch(models.Model):
     status_user2 = models.CharField(max_length=5, null=True, default=None, choices=CONFIRMATION_STATUS)
     score = models.FloatField(default=0.0)
 
+
+class Newsletter(models.Model):
+    content = models.TextField(blank=True, default=None, null=True)
+    date = models.DateTimeField(default=timezone.now)

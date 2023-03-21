@@ -1,9 +1,14 @@
 <template>
     <div class="container_for_content">
       <h1>Our Latest Newsletter</h1>
-      <h2>{{ title }}</h2>
-      <p>{{ date }}</p>
-      <p>{{ content }}</p>
+      <form @submit.prevent="submitForm" id="newsletter_form">
+        <h2>{{ title }}</h2>
+        <VueDatePicker v-if="is_admin === true" v-model="date" :enable-time-picker="false"></VueDatePicker>
+        <p v-else-if="is_admin === false">{{ date }}</p>
+        <textarea class="nl-content" v-if="is_admin === true" type="text" v-model="this.content"/>
+        <p v-else-if="is_admin === false">{{ content }}</p>
+        <button v-if="is_admin === true">Submit</button>
+      </form>
     </div>
 
     <div class="container_for_content">
@@ -20,23 +25,79 @@
 
   </template>
 
+<script setup>
+import VueDatePicker from '@vuepic/vue-datepicker'
+import '@vuepic/vue-datepicker/dist/main.css'
+</script>
+
+
 <script>
-
-
+import axios from "axios";
 export default {
   data() {
     return{
       title: 'Welcome to GoodBridge Newsletter',
-      date: 'February 12, 2023',
-      content: 'In this edition of our newsletter, we would like to share some exciting updates and news with you. Our team has been working hard to bring you new features and improvements to our platform. Stay tuned for more updates in the coming months. If you have any questions or feedback, please don t hesitate to reach out to us. Thank you for being a part of our community!'
+      date: '',
+      content: '',
+      is_admin: false,
     };
   },
+  methods: {
+    async checkAdmin() {
+      const email = sessionStorage.getItem("email")
+      if (email) {
+        await axios.post('/api/isadmin/', {'email':email})
+            .then(response => {
+                if (response.data["admin"] === true) {
+                  this.is_admin = true
+                }
+            }).catch(error => {
+              if (error.data["detail"]) {
+                return 0
+              }
+              else{
+                console.log(error)
+              }
+            })
+      }
+    },
+    async getNewsletterContent() {
+      await axios.get("/api/update_newsletter/")
+          .then(response => {
+            this.date = response.data["date"]
+            this.content = response.data["content"]
+          })
+    },
+    async submitForm() {
+      const formData = {
+        'date': this.date,
+        'content': this.content
+      }
+      if (this.is_admin) {
+        await axios.post("/api/update_newsletter/", formData)
+            .catch(errors => {
+              console.log(errors)
+            })
+      }
+    }
+  },
+  created() {
+    this.checkAdmin()
+    this.getNewsletterContent()
+  }
 
 };
 </script>
 
-<style scoped>
-
-
-
+<style>
+.dp__pointer{
+  margin-bottom: 0;
+}
+.nl-content{
+  margin-top: 30px;
+  height: 150px;
+}
+#newsletter_form{
+  align-items: center;
+}
 </style>

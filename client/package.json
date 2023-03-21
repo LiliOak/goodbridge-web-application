@@ -14,6 +14,7 @@
     "@fortawesome/free-regular-svg-icons": "^6.2.1",
     "@fortawesome/free-solid-svg-icons": "^6.2.1",
     "@fortawesome/vue-fontawesome": "^3.0.2",
+    "@vuepic/vue-datepicker": "^4.2.2",
     "axios": "^1.2.2",
     "bootstrap": "^5.2.3",
     "core-js": "^3.8.3",
@@ -41,6 +42,7 @@
     "babel-jest": "^27.5.1",
     "eslint": "^7.32.0",
     "eslint-plugin-vue": "^8.0.3",
+    "identity-obj-proxy": "^3.0.0",
     "jest": "^27.5.1",
     "msw": "^1.1.0"
   },
