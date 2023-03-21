@@ -9,7 +9,7 @@
                       </RouterLink>
                     </p>
                     <p class="copy">
-                        &copy;GoodBridge <span>2022</span>
+                        &copy;GoodBridgeApp LTD <span>2022</span>
                     </p>
                     <p>All Rights Reserved</p>
                 </div>

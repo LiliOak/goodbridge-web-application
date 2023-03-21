@@ -14,7 +14,7 @@
     <div class="container_for_content">
     <header>
       <h1>Subscribe to our Newsletter</h1>
-      <p>Stay up to date with our latest news and promotions</p>
+      <p>Sign up to receive bi-weekly updates about building the business, our mission-driven community, workplace news and more!</p>
     </header>
     <form>
       <label for="email"><p>Please Enter Your Email:</p></label>

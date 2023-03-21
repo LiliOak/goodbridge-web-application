@@ -84,6 +84,9 @@ router-link {
 h1, h2 {
   font-weight: normal;
 }
+#time_diff_label {
+  font-size: 0.85em;
+}
 
 .profile_picture {
   border-radius: 50%;

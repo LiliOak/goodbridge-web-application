@@ -9,5 +9,4 @@ describe('ContactUsPage.vue', () => {
     })
     expect(wrapper.find('h1').text()).toBe('Contact us')
   })
-
 })

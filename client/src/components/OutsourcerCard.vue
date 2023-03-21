@@ -3,9 +3,9 @@
   <div class="container_for_content">
     <h1 v-if="job_context_dict.outsourcer">Outsourcers</h1>
     <div v-if="job_context_dict === 'Freelancer matching query does not exist.'" >
-      <p> You're not a freelancer!</p>
+      <p> You're not signed up as a freelancer!</p>
       <button class="button_for_buttoning" @click="$router.push('/freelancer-form')">
-        Become one!
+        Sign up now!
       </button>
     </div>
 
@@ -63,13 +63,13 @@ export default {
     },
     methods: {
       async acceptMatch() {
-        await AcceptWorkMatch(this.job_context_dict.user_id, this.job_context_dict.job_id, 'freelancer').then(this.$router.go(0))
+        await AcceptWorkMatch(this.job_context_dict.user_id, this.job_context_dict.job_id, 'freelancer').then(this.$router.push('/outsourcer_matches'))
       },
       async rejectMatch() {
-        await RejectWorkMatch(this.job_context_dict.user_id, this.job_context_dict.job_id, 'freelancer').then(this.$router.go(0))
+        await RejectWorkMatch(this.job_context_dict.user_id, this.job_context_dict.job_id, 'freelancer').then(this.$router.push('/outsourcer_matches'))
       },
       async maybeMatch() {
-        await MaybeWorkMatch(this.job_context_dict.user_id, this.job_context_dict.job_id, 'freelancer').then(this.$router.go(0))
+        await MaybeWorkMatch(this.job_context_dict.user_id, this.job_context_dict.job_id, 'freelancer').then(this.$router.push('/outsourcer_matches'))
       },
       async sendMail(to, subject){
         SendMail(to, subject);
