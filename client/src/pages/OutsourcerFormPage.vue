@@ -127,7 +127,7 @@
       },
       async loadUser(){
         this.user_email = sessionStorage.getItem("email");
-        GetUser(this.user_email).then(response => {
+        await GetUser(this.user_email).then(response => {
             let user = response;
             this.selectedLocation = fixLocation(user.location);
             let regex_pattern = /\[|\]|'/g;

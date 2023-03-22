@@ -66,17 +66,17 @@ export default {
       });
     },
     async sendMail(to, subject) {
-      SendMail(to, subject);
+      await SendMail(to, subject);
     },
     async displayImage(key, email) {
-      GetUserPicture(email).then(response => {
+      await GetUserPicture(email).then(response => {
             this.friends[key].profile_picture = response;
             document.getElementById("profile_picture").src = response;
           }
       )
     },
     async unfriend(email1, email2){
-      Unfriend(email1, email2).then(this.$router.push('/matching-goodfriends'));
+      await Unfriend(email1, email2).then(this.$router.push('/matching-goodfriends'));
     }
   },
   created(){
