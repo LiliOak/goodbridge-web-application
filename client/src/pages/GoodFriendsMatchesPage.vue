@@ -76,7 +76,7 @@ export default {
       )
     },
     async unfriend(email1, email2){
-      Unfriend(email1, email2).then(window.location.reload());
+      Unfriend(email1, email2).then(this.$router.push('/matching-goodfriends'));
     }
   },
   created(){
